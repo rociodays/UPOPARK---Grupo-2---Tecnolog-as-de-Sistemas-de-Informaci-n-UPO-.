@@ -121,6 +121,6 @@ class Reserva(models.Model):
     #Regla Negocio 5
 
     @api.model
-    def vincular_historial(self, reserva, historiales):
-        if historiales:
-            reserva.write({'historial_ids': [(6, 0, (reserva.historial_ids | historiales).ids)]})
+    def vincular_historial(self, reserva, historial):
+        if historial:
+            reserva.write({'historial_ids': [(6, 0, (reserva.historial_ids | historial).ids)]})
