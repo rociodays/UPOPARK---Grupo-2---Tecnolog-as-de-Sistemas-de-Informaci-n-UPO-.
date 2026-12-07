@@ -9,19 +9,21 @@ class RestriccionAcceso(models.Model):
     name = fields.Char(string='Matrícula', required=True)
     fecha_inicio = fields.Datetime(string='Inicio', required=True)
     fecha_fin = fields.Datetime(string='Fin', required=True)
-    activo = fields.Boolean(string='Activa', compute='_compute_activo')
+    
 
     vehiculo_id = fields.Many2one('upopark.vehiculo', string='Vehículo', required=True)
     motivo_restriccion_id = fields.Many2one('upopark.motivo_restriccion', string='Motivo', required=True)
+    
+    activo = fields.Boolean(string='Activa', compute='_activo',store=False)
 
     @api.depends('fecha_inicio', 'fecha_fin')
-    def _compute_activo(self):
+    def _activo(self):
         ahora = fields.Datetime.now()
         for record in self:
-            record.activo = bool(
-                record.fecha_inicio and record.fecha_fin
-                and record.fecha_inicio <= ahora <= record.fecha_fin
-            )
+            if record.fecha_inicio and record.fecha_fin and record.fecha_inicio <= ahora <= record.fecha_fin:
+                record.activo = True
+            else:
+                record.activo = False
 
     @api.onchange('fecha_inicio')
     def _onchange_fecha_inicio(self):
