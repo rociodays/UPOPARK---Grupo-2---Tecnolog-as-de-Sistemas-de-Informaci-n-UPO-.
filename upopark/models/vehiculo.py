@@ -6,8 +6,8 @@ class Vehiculo(models.Model):
     _name = 'upopark.vehiculo'
     _description = 'Vehiculo'
 
-    name = fields.Char(string='Matrícula', required=True)
-    pais_matricula = fields.Char(string='País Matrícula', required=True)
+    name = fields.Char(string='Matricula', required=True)
+    pais_matricula = fields.Char(string='País Matricula', required=True)
     numero_puertas = fields.Integer(string='Número de Puertas')
     tiene_remolque = fields.Boolean(string='Tiene Remolque')
 
@@ -60,7 +60,7 @@ class Vehiculo(models.Model):
     @api.constrains('pais_matricula')
     def _check_pais_matricula(self):
         for record in self:
-            if record.pais_matricula and re.match(r'^[A-Z]{1,3}$', record.pais_matricula) == False:
+            if record.pais_matricula and re.match(r'^[A-Z]{1,3}$', record.pais_matricula) == None:
                 raise ValidationError('El pais de la matricula debe ser un codigo de una a tres letras mayusculas.')
 
     #Validacion 5
@@ -91,23 +91,25 @@ class Vehiculo(models.Model):
     @api.model
     def cambiar_contacto_vehiculo(self, vehiculo_id, nuevo_contacto_id):
         vehiculo = self.browse(vehiculo_id)
-        if vehiculo.exists() == False:
+        if not vehiculo.exists():
             raise ValidationError('El vehiculo no existe.')
-
-        vehiculo.contacto_id = nuevo_contacto_id
-
+        
         for reserva in vehiculo.reserva_ids:
-            reserva.contacto_id = nuevo_contacto_id
+            reserva.write({'contacto_id': nuevo_contacto_id})
+
+        vehiculo.write({'contacto_id': nuevo_contacto_id})
+
+        
 
     #Regla Negocio 4
 
     @api.model
     def cambiar_color_vehiculo(self, vehiculo_id, nuevo_color_id):
         vehiculo = self.browse(vehiculo_id)
-        if vehiculo.exists() == False:
+        if not vehiculo.exists():
             raise ValidationError('El vehiculo no existe.')
 
-        vehiculo.color_vehiculo_id = nuevo_color_id
+        vehiculo.write({'color_vehiculo_id': nuevo_color_id})
 
     #Regla Negocio 5
 

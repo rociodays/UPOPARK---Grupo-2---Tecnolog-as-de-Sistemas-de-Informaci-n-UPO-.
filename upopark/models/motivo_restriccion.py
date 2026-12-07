@@ -6,10 +6,8 @@ class MotivoRestriccion(models.Model):
     _description = 'Motivo de Restriccion'
 
     name = fields.Selection(
-        [('impago', 'Impago'), ('sancion', 'Sancion'),
-         ('no_autorizado', 'Vehículo no autorizado'),
-         ('mantenimiento', 'Mantenimiento'), ('otro', 'Otro motivo')],
-        string='Motivo de Restriccion', required=True)
+        [('impago', 'Impago'), ('sancion', 'Sancion'),('no_autorizado', 'Vehículo no autorizado'), ('otro', 'Otro motivo')],
+        string='Motivo Restriccion', required=True)
     descripcion = fields.Text(string='Descripcion')
 
     restriccion_ids = fields.One2many(
