@@ -13,7 +13,7 @@ class RestriccionAcceso(models.Model):
     vehiculo_id = fields.Many2one('upopark.vehiculo', string='Vehiculo', required=True)
     motivo_restriccion_id = fields.Many2one('upopark.motivo_restriccion', string='Motivo', required=True)
 
-    duracion = fields.Float(string='Duración (horas)', compute='_duracionTotal', store=True)
+    duracion = fields.Float(string='Duracion', compute='_duracionTotal', store=True)
     activo = fields.Boolean(string='Activa', compute='_activo',store=False)
 
     #Validacion 1

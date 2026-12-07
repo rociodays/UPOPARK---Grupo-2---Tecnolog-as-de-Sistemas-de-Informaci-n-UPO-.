@@ -21,7 +21,7 @@ class Reserva(models.Model):
 
     _sql_constraints = [('name_uniq', 'UNIQUE(name)', 'La referencia de la reserva ya está registrada.')]
 
-    duracion = fields.Float(string='Duración (horas)', compute='_duracionTotal', store=True)
+    duracion = fields.Float(string='Duracion', compute='_duracionTotal', store=True)
     vigente = fields.Boolean(string='Esta Vigente', compute='_vigente', store=False)
 
     #Validacion 1
