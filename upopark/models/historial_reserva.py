@@ -99,4 +99,8 @@ class HistorialReserva(models.Model):
         historial = self.browse(historial_id)
         if not historial.exists():
             raise ValidationError('El historial de reserva no existe.')
+
+        if historial.reserva_id:
+            raise ValidationError('El historial esta asociado a una reserva.')
+        
         historial.unlink()

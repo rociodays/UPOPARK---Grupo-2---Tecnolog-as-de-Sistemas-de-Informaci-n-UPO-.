@@ -96,6 +96,9 @@ class RestriccionAcceso(models.Model):
         restriccion = self.browse(restriccion_id)
         if not restriccion.exists():
             raise ValidationError('La restriccion no existe.')
+
+        if restriccion.activo:
+            raise ValidationError('La restriccion esta activa.')
         
         restriccion.unlink()
 

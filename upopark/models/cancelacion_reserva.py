@@ -103,5 +103,9 @@ class CancelacionReserva(models.Model):
         cancelacion = self.browse(cancelacion_id)
         if not cancelacion.exists():
             raise ValidationError('La cancelacion no existe.')
+
+        if cancelacion.reserva_id:
+            raise ValidationError('La cancelacion esta asociada a una reserva.')
+
         cancelacion.unlink()
                     

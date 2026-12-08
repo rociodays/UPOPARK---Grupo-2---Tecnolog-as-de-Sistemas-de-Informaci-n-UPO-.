@@ -106,4 +106,7 @@ class PoliticaReserva(models.Model):
         politica = self.browse(politica_id)
         if not politica.exists():
             raise ValidationError('La politica no existe.')
+
+        if politica.reserva_ids:
+            raise ValidationError('La politica tiene reservas asociadas.')
         politica.unlink()
