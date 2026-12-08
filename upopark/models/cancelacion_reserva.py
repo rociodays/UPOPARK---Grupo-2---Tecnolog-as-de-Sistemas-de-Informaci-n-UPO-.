@@ -28,7 +28,7 @@ class CancelacionReserva(models.Model):
     @api.constrains('nota')
     def _check_nota_cancelacion(self):
         for record in self:
-            if not record.nota or len(record.nota.strip()) < 10:
+            if not record.nota or len(record.nota) < 10:
                 raise ValidationError('La nota debe tener al menos 10 caracteres.')
 
     #Validacion 3

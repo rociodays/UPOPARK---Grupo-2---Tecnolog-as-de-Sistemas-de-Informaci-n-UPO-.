@@ -20,7 +20,6 @@ class HistorialReserva(models.Model):
     def _check_fecha_cambio(self):
         for record in self:
             if record.fecha_cambio and record.fecha_cambio > fields.Datetime.now():
-                record.fecha_cambio = fields.Datetime.now()
                 raise ValidationError('El cambio de estado no puede ocurrir en el futuro.')
 
     #Validacion 2
@@ -36,7 +35,7 @@ class HistorialReserva(models.Model):
     @api.constrains('nota')
     def _check_longitud_nota(self):
         for record in self:
-            if record.nota and len(record.nota.strip()) > 500:
+            if record.nota and len(record.nota) > 500:
                 raise ValidationError('La nota no puede superar los 500 caracteres.')
 
     #Validacion 4

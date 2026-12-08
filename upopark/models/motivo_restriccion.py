@@ -15,8 +15,10 @@ class MotivoRestriccion(models.Model):
 
     _sql_constraints = [('name_uniq', 'UNIQUE(name)', 'El motivo de restriccion ya esta registrado.')]
 
+    #Validacion 1
+
     @api.constrains('descripcion')
     def _check_longitud_descripcion_motivo(self):
         for record in self:
             if record.descripcion and not 5 <= len(record.descripcion) <= 250:
-                raise ValidationError('La descripción del motivo debe tener entre 5 y 250 caracteres.')
+                raise ValidationError('La descripcion del motivo debe tener entre 5 y 250 caracteres.')
