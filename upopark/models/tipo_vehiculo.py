@@ -13,7 +13,7 @@ class TipoVehiculo(models.Model):
 
     vehiculo_ids = fields.One2many('upopark.vehiculo', 'tipo_vehiculo_id', string='Vehiculos Registrados')
 
-    _sql_constraints = [('name_uniq', 'UNIQUE(name)', 'El tipo de vehículo ya está registrado.')]
+    _sql_constraints = [('name_uniq', 'UNIQUE(name)', 'El tipo de vehiculo ya esta registrado.')]
 
     nVehiculos = fields.Integer(string='Numero Vehiculos', compute='_nVehiculos', store=True)
     bActivo = fields.Boolean(string='Activo', compute='_bActivo', store=True)
