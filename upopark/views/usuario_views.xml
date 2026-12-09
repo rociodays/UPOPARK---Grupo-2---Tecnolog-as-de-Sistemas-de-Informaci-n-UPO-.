@@ -9,13 +9,13 @@
             <field name="name" />
             <field name="dni" />
             <field name="email" />
-            <field name="organizacion_id"  />
-            <field name="permiso_ids"  />
-            <field name="sesion_ids"  />
-            <field name="alegacion_ids"  />
+            <field name="organizacion_id" />
             <field name="num_permisos" readonly="1" />
             <field name="num_sesiones" readonly="1" />
             <field name="total_kw_consumidos" readonly="1" />
+            <field name="permiso_ids" />
+            <field name="sesion_ids" />
+            <field name="alegacion_ids" />
           </group>
         </sheet>
       </form>
@@ -30,7 +30,9 @@
         <field name="name" />
         <field name="dni" />
         <field name="email" />
-        <field name="organizacion_id"  />
+        <field name="organizacion_id" />
+        <field name="num_permisos" />
+        <field name="total_kw_consumidos" />
       </list>
     </field>
   </record>

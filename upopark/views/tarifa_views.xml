@@ -9,11 +9,11 @@
             <field name="name" />
             <field name="precio_kw" />
             <field name="precio_minuto" />
-            <field name="linea_cargo_ids"  />
             <field name="moneda_id" />
             <field name="tipo_servicio_tarifa_id" />
             <field name="num_cargos_aplicados" readonly="1" />
             <field name="total_facturado" readonly="1" />
+            <field name="linea_cargo_ids" />
           </group>
         </sheet>
       </form>
@@ -28,6 +28,8 @@
         <field name="name" />
         <field name="precio_kw" />
         <field name="precio_minuto" />
+        <field name="num_cargos_aplicados" />
+        <field name="total_facturado" />
       </list>
     </field>
   </record>

@@ -8,10 +8,10 @@
           <group>
             <field name="name" />
             <field name="argumento" />
-            <field name="estado" />
-            <field name="usuario_id"  />
             <field name="longitud_argumento" readonly="1" />
+            <field name="estado" />
             <field name="pendiente_resolucion" readonly="1" />
+            <field name="usuario_id" />
           </group>
         </sheet>
       </form>
@@ -25,7 +25,8 @@
       <list string="list_string">
         <field name="name" />
         <field name="estado" />
-        <field name="usuario_id"  />
+        <field name="pendiente_resolucion" />
+        <field name="usuario_id" />
       </list>
     </field>
   </record>

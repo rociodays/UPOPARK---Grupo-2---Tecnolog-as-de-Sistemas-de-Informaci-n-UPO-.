@@ -8,13 +8,13 @@
           <group>
             <field name="name" />
             <field name="potencia_kw" />
-            <field name="estacion_id"  />
-            <field name="sesion_ids"  />
+            <field name="estacion_id" />
             <field name="tipo_conector_id" />
             <field name="estado_conector_id" />
             <field name="fabricante_hardware_id" />
             <field name="num_sesiones" readonly="1" />
             <field name="energia_total_kw" readonly="1" />
+            <field name="sesion_ids" />
           </group>
         </sheet>
       </form>
@@ -28,7 +28,10 @@
       <list string="list_string">
         <field name="name" />
         <field name="potencia_kw" />
-        <field name="estacion_id"  />
+        <field name="estacion_id" />
+        <field name="tipo_conector_id" />
+        <field name="num_sesiones" />
+        <field name="energia_total_kw" />
       </list>
     </field>
   </record>

@@ -9,10 +9,10 @@
             <field name="name" />
             <field name="fecha_inicio" />
             <field name="fecha_fin" />
-            <field name="usuario_id"  />
-            <field name="punto_acceso_id"  />
             <field name="duracion_horas" readonly="1" />
             <field name="vigente" readonly="1" />
+            <field name="usuario_id" />
+            <field name="punto_acceso_id" />
           </group>
         </sheet>
       </form>
@@ -27,12 +27,13 @@
         <field name="name" />
         <field name="fecha_inicio" />
         <field name="fecha_fin" />
-        <field name="usuario_id"  />
-        <field name="punto_acceso_id"  />
+        <field name="duracion_horas" />
+        <field name="vigente" />
+        <field name="usuario_id" />
+        <field name="punto_acceso_id" />
       </list>
     </field>
   </record>
-
 
   <record id="upopark_permiso_acceso_calendar_view" model="ir.ui.view">
     <field name="name">upopark.permiso_acceso.calendar</field>

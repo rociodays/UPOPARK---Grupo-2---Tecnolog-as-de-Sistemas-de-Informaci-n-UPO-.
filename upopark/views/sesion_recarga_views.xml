@@ -9,11 +9,11 @@
             <field name="name" />
             <field name="fecha" />
             <field name="kw_consumidos" />
-            <field name="usuario_id"  />
-            <field name="conector_id"  />
-            <field name="linea_cargo_ids"  />
             <field name="duracion_estimada_min" readonly="1" />
             <field name="importe_facturado" readonly="1" />
+            <field name="usuario_id" />
+            <field name="conector_id" />
+            <field name="linea_cargo_ids" />
           </group>
         </sheet>
       </form>
@@ -28,7 +28,10 @@
         <field name="name" />
         <field name="fecha" />
         <field name="kw_consumidos" />
-        <field name="usuario_id"  />
+        <field name="duracion_estimada_min" />
+        <field name="importe_facturado" />
+        <field name="usuario_id" />
+        <field name="conector_id" />
       </list>
     </field>
   </record>

@@ -9,9 +9,9 @@
             <field name="name" />
             <field name="ubicacion" />
             <field name="tipo" />
-            <field name="permiso_ids"  />
             <field name="estado_punto_acceso_id" />
             <field name="num_permisos" readonly="1" />
+            <field name="permiso_ids" />
           </group>
         </sheet>
       </form>
@@ -26,6 +26,8 @@
         <field name="name" />
         <field name="ubicacion" />
         <field name="tipo" />
+        <field name="estado_punto_acceso_id" />
+        <field name="num_permisos" />
       </list>
     </field>
   </record>

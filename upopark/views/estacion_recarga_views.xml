@@ -8,10 +8,10 @@
           <group>
             <field name="name" />
             <field name="estado" />
-            <field name="conector_ids"  />
             <field name="estado_estacion_id" />
             <field name="num_conectores" readonly="1" />
             <field name="potencia_total_kw" readonly="1" />
+            <field name="conector_ids" />
           </group>
         </sheet>
       </form>
@@ -25,7 +25,9 @@
       <list string="list_string">
         <field name="name" />
         <field name="estado" />
-        <field name="conector_ids"  />
+        <field name="num_conectores" />
+        <field name="potencia_total_kw" />
+        <field name="conector_ids" />
       </list>
     </field>
   </record>
