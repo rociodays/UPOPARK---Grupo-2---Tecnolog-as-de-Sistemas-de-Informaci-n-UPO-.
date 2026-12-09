@@ -9,7 +9,7 @@ class RestriccionAcceso(models.Model):
     name = fields.Char(string='Matrícula', required=True)
     fecha_inicio = fields.Datetime(string='Inicio', required=True)
     fecha_fin = fields.Datetime(string='Fin', required=True)
-    activo = fields.Boolean(string='Activa', compute='_compute_activo')
+    activo = fields.Boolean(string='Activa', compute='_compute_activo', store=True)
 
     vehiculo_id = fields.Many2one('upopark.vehiculo', string='Vehículo', required=True)
     motivo_restriccion_id = fields.Many2one('upopark.motivo_restriccion', string='Motivo', required=True)
