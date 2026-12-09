@@ -60,9 +60,47 @@
         </field>
     </record>
 
+    <record id="view_infraccion_graph" model="ir.ui.view">
+        <field name="name">upopark.infraccion.graph</field>
+        <field name="model">upopark.infraccion</field>
+        <field name="arch" type="xml">
+            <graph string="Infracciones" type="bar">
+                <field name="tipo_infraccion_id"/>
+                <field name="importe" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_infraccion_pivot" model="ir.ui.view">
+        <field name="name">upopark.infraccion.pivot</field>
+        <field name="model">upopark.infraccion</field>
+        <field name="arch" type="xml">
+            <pivot string="Infracciones">
+                <field name="aparcamiento_id" type="row"/>
+                <field name="tipo_infraccion_id" type="col"/>
+                <field name="importe" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_infraccion_calendar" model="ir.ui.view">
+        <field name="name">upopark.infraccion.calendar</field>
+        <field name="model">upopark.infraccion</field>
+        <field name="arch" type="xml">
+            <calendar string="Infracciones"
+                      date_start="fecha"
+                      color="tipo_infraccion_id"
+                      mode="month">
+                <field name="vehiculo_id"/>
+                <field name="aparcamiento_id"/>
+                <field name="importe"/>
+            </calendar>
+        </field>
+    </record>
+
     <record id="action_infraccion" model="ir.actions.act_window">
         <field name="name">Infracciones</field>
         <field name="res_model">upopark.infraccion</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,graph,pivot,calendar</field>
     </record>
 </odoo>

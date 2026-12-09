@@ -80,9 +80,44 @@
         </field>
     </record>
 
+    <record id="view_cargo_graph" model="ir.ui.view">
+        <field name="name">upopark.cargo.graph</field>
+        <field name="model">upopark.cargo</field>
+        <field name="arch" type="xml">
+            <graph string="Cargos" type="bar">
+                <field name="estado_cargo_id"/>
+                <field name="importe" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_cargo_pivot" model="ir.ui.view">
+        <field name="name">upopark.cargo.pivot</field>
+        <field name="model">upopark.cargo</field>
+        <field name="arch" type="xml">
+            <pivot string="Cargos">
+                <field name="tipo_servicio_cargo_id" type="row"/>
+                <field name="estado_cargo_id" type="col"/>
+                <field name="importe" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_cargo_calendar" model="ir.ui.view">
+        <field name="name">upopark.cargo.calendar</field>
+        <field name="model">upopark.cargo</field>
+        <field name="arch" type="xml">
+            <calendar string="Cargos" date_start="emision" color="estado_cargo_id" mode="month">
+                <field name="referencia"/>
+                <field name="contacto_id"/>
+                <field name="importe"/>
+            </calendar>
+        </field>
+    </record>
+
     <record id="action_cargo" model="ir.actions.act_window">
         <field name="name">Cargos</field>
         <field name="res_model">upopark.cargo</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,graph,pivot,calendar</field>
     </record>
 </odoo>

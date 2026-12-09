@@ -48,9 +48,33 @@
         </field>
     </record>
 
+    <record id="view_resolucion_alegacion_graph" model="ir.ui.view">
+        <field name="name">upopark.resolucion_alegacion.graph</field>
+        <field name="model">upopark.resolucion_alegacion</field>
+        <field name="arch" type="xml">
+            <graph string="Resoluciones" type="pie">
+                <field name="dictamen_final"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_resolucion_alegacion_calendar" model="ir.ui.view">
+        <field name="name">upopark.resolucion_alegacion.calendar</field>
+        <field name="model">upopark.resolucion_alegacion</field>
+        <field name="arch" type="xml">
+            <calendar string="Resoluciones"
+                      date_start="fecha_resolucion"
+                      color="dictamen_final"
+                      mode="month">
+                <field name="alegacion_id"/>
+                <field name="administrador_responsable"/>
+            </calendar>
+        </field>
+    </record>
+
     <record id="action_resolucion_alegacion" model="ir.actions.act_window">
         <field name="name">Resoluciones de Alegación</field>
         <field name="res_model">upopark.resolucion_alegacion</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,graph,calendar</field>
     </record>
 </odoo>
