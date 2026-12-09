@@ -6,8 +6,9 @@
       <form string="Tipo de Documento">
         <sheet layout="auto">
           <group>
-            <field name="nombre" />
-            <field name="descripcion" />
+            <field name="nombre"/>
+            <field name="descripcion"/>
+            <field name="num_contactos" readonly="1"/>
           </group>
         </sheet>
       </form>
@@ -19,8 +20,9 @@
     <field name="model">upopark.tipo_doc</field>
     <field name="arch" type="xml">
       <list string="list_string">
-        <field name="nombre" />
-        <field name="descripcion" />
+        <field name="nombre"/>
+        <field name="descripcion"/>
+        <field name="num_contactos" readonly="1"/>
       </list>
     </field>
   </record>
