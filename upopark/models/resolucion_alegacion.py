@@ -3,6 +3,7 @@
 class ResolucionAlegacion(models.Model):
     _name = 'upopark.resolucion_alegacion'
     _description = 'Resolución de Alegación'
+    _rec_name = 'administrador_responsable'
 
     fecha_resolucion = fields.Datetime(string='Fecha de resolucion', required=True, default=fields.Datetime.now)
     dictamen_final = fields.Selection(
