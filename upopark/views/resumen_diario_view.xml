@@ -6,11 +6,12 @@
       <form string="Resumen Diario">
         <sheet layout="auto">
           <group>
-            <field name="dia" />
-            <field name="min_ocup" />
-            <field name="pico_ocup" />
-            <field name="ratio_med" />
-            <field name="estancia_id"  />
+            <field name="dia"/>
+            <field name="min_ocup"/>
+            <field name="pico_ocup"/>
+            <field name="ratio_med"/>
+            <field name="estancia_id"/>
+            <field name="rango_ocupacion" readonly="1"/>
           </group>
         </sheet>
       </form>
@@ -22,11 +23,12 @@
     <field name="model">upopark.resumen_diario</field>
     <field name="arch" type="xml">
       <list string="list_string">
-        <field name="dia" />
-        <field name="min_ocup" />
-        <field name="pico_ocup" />
-        <field name="ratio_med" />
-        <field name="estancia_id"  />
+        <field name="dia"/>
+        <field name="min_ocup"/>
+        <field name="pico_ocup"/>
+        <field name="ratio_med"/>
+        <field name="estancia_id"/>
+        <field name="rango_ocupacion"/>
       </list>
     </field>
   </record>
