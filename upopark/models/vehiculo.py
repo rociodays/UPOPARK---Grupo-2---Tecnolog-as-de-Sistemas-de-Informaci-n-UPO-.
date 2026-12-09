@@ -6,8 +6,8 @@ class Vehiculo(models.Model):
     _name = 'upopark.vehiculo'
     _description = 'Vehiculo'
 
-    name = fields.Char(string='Matrícula', required=True)
-    pais_matricula = fields.Char(string='País Matrícula', required=True)
+    name = fields.Char(string='Matricula', required=True)
+    pais_matricula = fields.Char(string='País Matricula', required=True)
     numero_puertas = fields.Integer(string='Número de Puertas')
     tiene_remolque = fields.Boolean(string='Tiene Remolque')
 
@@ -27,21 +27,93 @@ class Vehiculo(models.Model):
 
     _sql_constraints = [('name_uniq', 'UNIQUE(name)', 'La matrícula del vehículo ya está registrada.')]
 
+    nReservas = fields.Integer(string='Numero Reservas', compute='_numeroReservas', store=True)
+    nInfracciones = fields.Integer(string='Numero Infracciones', compute='_numeroInfracciones', store=True)
+
+    #Validacion 1
+
     @api.constrains('name')
     def _check_formato_matricula(self):
         for record in self:
             if record.name and not re.match(r'^[A-Z0-9]{4,10}$', record.name):
-                raise ValidationError('El formato de la matrícula es incorrecto.')
+                raise ValidationError('El formato de la matricula es incorrecto.')
+
+    #Validacion 2
 
     @api.constrains('numero_puertas')
     def _check_rango_puertas(self):
         for record in self:
             if record.numero_puertas and not 0 <= record.numero_puertas <= 5:
-                raise ValidationError('El vehículo no puede tener menos de 0 ni más de 5 puertas.')
+                raise ValidationError('El vehiculo no puede tener menos de 0 ni mas de 5 puertas.')
+
+    #Validacion 3
 
     @api.constrains('tipo_combustible_id', 'conector_ids')
     def _check_combustible_conectores(self):
         for record in self:
             if record.tipo_combustible_id and record.conector_ids:
-                if record.tipo_combustible_id.nombre.lower() != 'electrico':
-                    raise ValidationError('Solo los vehículos eléctricos pueden tener conectores asignados.')
+                if record.tipo_combustible_id.name.lower() != 'electrico':
+                    raise ValidationError('Solo los vehiculos electricos pueden tener conectores asignados.')
+
+    #Validacion 4
+
+    @api.constrains('pais_matricula')
+    def _check_pais_matricula(self):
+        for record in self:
+            if record.pais_matricula and re.match(r'^[A-Z]{1,3}$', record.pais_matricula) == None:
+                raise ValidationError('El pais de la matricula debe ser un codigo de una a tres letras mayusculas.')
+
+    #Validacion 5
+
+    @api.constrains('contacto_id', 'reserva_ids')
+    def _check_contacto_reserva(self):
+        for record in self:
+            for reserva in record.reserva_ids:
+                if reserva.contacto_id.id != record.contacto_id.id:
+                    raise ValidationError('El contacto del vehiculo debe coincidir con el contacto de todas sus reservas.')
+
+    #Regla Negocio 1
+
+    @api.depends('reserva_ids')
+    def _numeroReservas(self):
+        for record in self:
+            record.nReservas = len(record.reserva_ids)
+
+    #Regla Negocio 2
+
+    @api.depends('infraccion_ids')
+    def _numeroInfracciones(self):
+        for record in self:
+            record.nInfracciones = len(record.infraccion_ids)
+
+    #Regla Negocio 3
+
+    @api.model
+    def cambiar_contacto_vehiculo(self, vehiculo_id, nuevo_contacto_id):
+        vehiculo = self.browse(vehiculo_id)
+        if not vehiculo.exists():
+            raise ValidationError('El vehiculo no existe.')
+        
+        for reserva in vehiculo.reserva_ids:
+            reserva.write({'contacto_id': nuevo_contacto_id})
+
+        vehiculo.write({'contacto_id': nuevo_contacto_id})
+
+        
+
+    #Regla Negocio 4
+
+    @api.model
+    def cambiar_color_vehiculo(self, vehiculo_id, nuevo_color_id):
+        vehiculo = self.browse(vehiculo_id)
+        if not vehiculo.exists():
+            raise ValidationError('El vehiculo no existe.')
+
+        vehiculo.write({'color_vehiculo_id': nuevo_color_id})
+
+    #Regla Negocio 5
+
+    @api.model
+    def vincular_conector(self, vehiculo, conector):
+        if conector:
+            vehiculo.write({'conector_ids': [(6, 0, (vehiculo.conector_ids | conector).ids)]})

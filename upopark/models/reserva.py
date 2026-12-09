@@ -21,19 +21,28 @@ class Reserva(models.Model):
 
     _sql_constraints = [('name_uniq', 'UNIQUE(name)', 'La referencia de la reserva ya está registrada.')]
 
+    duracion = fields.Float(string='Duracion', compute='_duracionTotal', store=True)
+    vigente = fields.Boolean(string='Esta Vigente', compute='_vigente', store=False)
+
+    #Validacion 1
+
     @api.constrains('name')
     def _check_formato_referencia(self):
         for record in self:
             if record.name and not re.match(r'^RES-\d{4}-\d{3,6}$', record.name):
                 raise ValidationError('La referencia debe seguir el formato RES-YYYY-XXXX.')
 
-    @api.onchange('fecha_inicio')
-    def _onchange_fecha_inicio_reserva(self):
-        if self.fecha_inicio:
-            ahora = fields.Datetime.now()
-            if self.fecha_inicio < ahora:
-                self.fecha_inicio = ahora
-                raise ValidationError('No puedes crear una reserva en el pasado.')
+    #Validacion 2
+
+    @api.constrains('fecha_inicio')
+    def _check_fecha_inicio(self):
+        for record in self:
+            if record.fecha_inicio:
+                ahora = fields.Datetime.now()
+                if record.fecha_inicio < ahora:
+                    raise ValidationError('No puedes crear una reserva en el pasado.')
+
+    #Validacion 3
 
     @api.constrains('fecha_inicio', 'fecha_fin', 'politica_reserva_id')
     def _check_logica_fechas_y_politica(self):
@@ -49,8 +58,69 @@ class Reserva(models.Model):
                             f'{record.politica_reserva_id.duracion_maxima} días.'
                         )
 
+    #Validacion 4
+
     @api.constrains('contacto_id', 'vehiculo_id')
     def _check_propietario_vehiculo(self):
         for record in self:
             if record.contacto_id and record.vehiculo_id and record.vehiculo_id.contacto_id.id != record.contacto_id.id:
                 raise ValidationError('El contacto debe ser el propietario del vehículo.')
+
+    #Validacion 5
+
+    @api.constrains('fecha_inicio', 'fecha_fin', 'vehiculo_id', 'politica_reserva_id', 'contacto_id')
+    def _check_restriccion_modificacion(self):
+        for record in self:
+            if record.estado_reserva_id and record.estado_reserva_id.name == 'finalizada':
+                raise ValidationError('No se puede modificar una reserva que este finalizada.')
+
+    #Regla Negocio 1
+
+    @api.depends('fecha_inicio', 'fecha_fin')
+    def _duracionTotal(self):
+        for record in self:
+            if record.fecha_inicio and record.fecha_fin:
+                diferencia = record.fecha_fin - record.fecha_inicio
+                record.duracion = diferencia.total_seconds() / 3600.0
+            else:
+                record.duracion = 0.0
+
+    #Regla Negocio 2
+
+    @api.depends('fecha_inicio', 'fecha_fin')
+    def _vigente(self):
+        for record in self:
+            if record.fecha_inicio and record.fecha_fin:
+                if record.fecha_inicio <= fields.Datetime.now() <= record.fecha_fin:
+                    record.vigente = True
+                else:
+                    record.vigente = False
+            else:
+                record.vigente = False
+
+    #Regla Negocio 3
+
+    @api.model
+    def extender_reserva(self, reserva, horas_extra):
+        reserva.ensure_one()
+        if horas_extra and horas_extra > 0 and reserva.fecha_fin:
+            nueva_fin = fields.Datetime.add(reserva.fecha_fin, hours=horas_extra)
+            reserva.write({'fecha_fin': nueva_fin})
+
+    #Regla Negocio 4
+
+    @api.model
+    def cambiar_estado_reserva(self, reserva, nuevo_estado):
+        if nuevo_estado:
+            ahora = fields.Datetime.now()
+            if nuevo_estado and nuevo_estado.name in ('finalizada', 'cancelada'):
+                if reserva.fecha_fin and reserva.fecha_fin > ahora:
+                    reserva.write({'fecha_fin': ahora})
+            reserva.write({'estado_reserva_id': nuevo_estado.id})
+
+    #Regla Negocio 5
+
+    @api.model
+    def vincular_historial(self, reserva, historial):
+        if historial:
+            reserva.write({'historial_ids': [(6, 0, (reserva.historial_ids | historial).ids)]})
