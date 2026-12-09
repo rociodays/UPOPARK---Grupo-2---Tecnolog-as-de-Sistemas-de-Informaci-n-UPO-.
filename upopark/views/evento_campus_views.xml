@@ -20,7 +20,7 @@
               <field name="nombre"/>
               <field name="fecha_inicio"/>
               <field name="fecha_fin"/>
-            </group>
+            <field name="duracion_horas" readonly="1"/><field name="calendario_id"/></group>
           </sheet>
         </form>
       </field>

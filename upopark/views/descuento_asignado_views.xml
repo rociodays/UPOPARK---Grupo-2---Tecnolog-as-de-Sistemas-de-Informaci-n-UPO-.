@@ -25,14 +25,14 @@
         </header>
         <sheet>
           <group>
-            <field name="codigo_tipo_descuento"/>
+            <field name="codigo_tipo_descuento" readonly="1"/>
             <field name="tipo_doc"/>
             <field name="num_doc"/>
             <field name="fecha_inicio"/>
             <field name="fecha_fin"/>
-            <field name="activo"/>
+            <field name="activo" readonly="1"/>
             <field name="tipo_descuento_id"/>
-          </group>
+          <field name="porcentaje_aplicado" readonly="1"/></group>
         </sheet>
       </form>
     </field>

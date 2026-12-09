@@ -26,11 +26,11 @@
         </header>
         <sheet>
           <group>
-            <field name="tipo_sancion_id"/>
-            <field name="contacto_id"/>
-            <field name="fecha_inicio"/>
-            <field name="fecha_fin"/>
-            <field name="motivos"/>
+            <field name="tipo_sancion_id" readonly="estado != 'pendiente'"/>
+            <field name="contacto_id" readonly="estado != 'pendiente'"/>
+            <field name="fecha_inicio" readonly="estado != 'pendiente'"/>
+            <field name="fecha_fin" readonly="estado != 'pendiente'"/>
+            <field name="duracion_dias" readonly="1"/><field name="motivos" readonly="estado != 'pendiente'"/>
           </group>
         </sheet>
       </form>
