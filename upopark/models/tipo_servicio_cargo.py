@@ -8,3 +8,5 @@ class TipoServicioCargo(models.Model):
     descripcion = fields.Char(string='Descripcion')
 
     cargo_ids = fields.One2many('upopark.cargo', 'tipo_servicio_cargo_id', string='Cargos')
+
+    _sql_constraints = [('tipo_uniq', 'unique(tipo)', 'El tipo de servicio debe ser único.')]

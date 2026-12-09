@@ -9,3 +9,5 @@ class FabricanteHardware(models.Model):
     web = fields.Char(string='Sitio Web')
 
     conector_ids = fields.One2many('upopark.conector', 'fabricante_hardware_id', string='Conectores')
+
+    _sql_constraints = [('nombre_uniq', 'unique(nombre)', 'El nombre del fabricante debe ser único.')]

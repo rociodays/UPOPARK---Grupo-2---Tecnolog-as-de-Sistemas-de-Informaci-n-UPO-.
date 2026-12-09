@@ -22,7 +22,7 @@
         <field name="arch" type="xml">
             <form string="Cargo">
                 <header>
-                    <field name="estado_cargo_id" widget="statusbar" options="{'clickable': '1'}"/>
+                    <field name="estado_cargo_id" />
                 </header>
                 <sheet>
                     <group>

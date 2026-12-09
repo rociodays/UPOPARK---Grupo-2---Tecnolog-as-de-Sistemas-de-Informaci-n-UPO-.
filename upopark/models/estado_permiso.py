@@ -9,4 +9,4 @@ class EstadoPermiso(models.Model):
         string='Estado', required=True, default='aprobado')
     descripcion = fields.Char(string='Descripcion')
 
-    permiso_acceso_id = fields.Many2one('upopark.permiso_acceso', string='Permiso de Acceso', required=True)
+    permiso_acceso_id = fields.Many2one('upopark.permiso_acceso', string='Permiso de Acceso', required=True, ondelete='cascade')

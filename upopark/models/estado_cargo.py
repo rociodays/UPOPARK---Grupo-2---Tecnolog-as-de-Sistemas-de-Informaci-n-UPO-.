@@ -6,3 +6,5 @@ class EstadoCargo(models.Model):
 
     estado = fields.Selection([('pagado', 'Pagado'), ('pendiente', 'Pendiente')], string='Estado', required=True, default='pendiente')
     descripcion = fields.Char(string='Descripción')
+
+    _sql_constraints = [('estado_uniq', 'unique(estado)', 'Solo puede existir un registro por estado.')]
