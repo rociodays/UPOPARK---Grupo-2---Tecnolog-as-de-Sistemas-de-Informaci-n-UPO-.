@@ -6,8 +6,9 @@
             <form string="Estado Estación de Recarga">
                 <sheet layout="auto">
                     <group>
-                        <field name="name" />
-                        <field name="descripcion" />
+                        <field name="name"/>
+                        <field name="descripcion"/>
+                        <field name="total_estaciones" readonly="1"/>
                     </group>
                     <notebook>
                         <page string="Estaciones de Recarga">
@@ -23,8 +24,9 @@
         <field name="model">upopark.estado_estacion_recarga</field>
         <field name="arch" type="xml">
             <list string="Estados Estaciones Recarga">
-                <field name="name" />
-                <field name="descripcion" />
+                <field name="name"/>
+                <field name="descripcion"/>
+                <field name="total_estaciones" readonly="1"/>
             </list>
         </field>
     </record>

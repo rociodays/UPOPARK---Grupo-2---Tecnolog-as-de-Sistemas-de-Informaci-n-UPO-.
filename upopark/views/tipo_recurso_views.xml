@@ -6,9 +6,10 @@
             <form string="Tipo de Recurso">
                 <sheet layout="auto">
                     <group>
-                        <field name="name" />
-                        <field name="nombre" />
-                        <field name="descripcion" />
+                        <field name="name"/>
+                        <field name="nombre"/>
+                        <field name="descripcion"/>
+                        <field name="total_recursos" readonly="1"/>
                     </group>
                     <notebook>
                         <page string="Recursos">
@@ -24,8 +25,9 @@
         <field name="model">upopark.tipo_recurso</field>
         <field name="arch" type="xml">
             <list string="Tipos de Recurso">
-                <field name="name" />
-                <field name="nombre" />
+                <field name="name"/>
+                <field name="nombre"/>
+                <field name="total_recursos" readonly="1"/>
             </list>
         </field>
     </record>

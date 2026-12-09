@@ -9,6 +9,7 @@
             <field name="name" />
             <field name="cif" />
             <field name="usuario_ids"  />
+            <field name="num_usuarios" readonly="1" />
           </group>
         </sheet>
       </form>
@@ -23,6 +24,7 @@
         <field name="name" />
         <field name="cif" />
         <field name="usuario_ids"  />
+        <field name="num_usuarios" />
       </list>
     </field>
   </record>

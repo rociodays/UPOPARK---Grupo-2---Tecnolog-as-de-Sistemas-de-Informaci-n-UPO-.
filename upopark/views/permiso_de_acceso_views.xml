@@ -11,6 +11,8 @@
             <field name="fecha_fin" />
             <field name="usuario_id"  />
             <field name="punto_acceso_id"  />
+            <field name="duracion_horas" readonly="1" />
+            <field name="vigente" readonly="1" />
           </group>
         </sheet>
       </form>

@@ -10,6 +10,8 @@
             <field name="ubicacion" />
             <field name="tipo" />
             <field name="permiso_ids"  />
+            <field name="estado_punto_acceso_id" />
+            <field name="num_permisos" readonly="1" />
           </group>
         </sheet>
       </form>

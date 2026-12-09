@@ -6,9 +6,10 @@
             <form string="Etiqueta Ambiental">
                 <sheet layout="auto">
                     <group>
-                        <field name="name" />
-                        <field name="color_distintivo" />
-                        <field name="descripcion" />
+                        <field name="name"/>
+                        <field name="color_distintivo"/>
+                        <field name="descripcion"/>
+                        <field name="total_vehiculos" readonly="1"/>
                     </group>
                     <notebook>
                         <page string="Vehículos">
@@ -24,8 +25,9 @@
         <field name="model">upopark.etiqueta_ambiental</field>
         <field name="arch" type="xml">
             <list string="Etiquetas Ambientales">
-                <field name="name" />
-                <field name="color_distintivo" />
+                <field name="name"/>
+                <field name="color_distintivo"/>
+                <field name="total_vehiculos" readonly="1"/>
             </list>
         </field>
     </record>

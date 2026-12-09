@@ -10,6 +10,8 @@
             <field name="argumento" />
             <field name="estado" />
             <field name="usuario_id"  />
+            <field name="longitud_argumento" readonly="1" />
+            <field name="pendiente_resolucion" readonly="1" />
           </group>
         </sheet>
       </form>

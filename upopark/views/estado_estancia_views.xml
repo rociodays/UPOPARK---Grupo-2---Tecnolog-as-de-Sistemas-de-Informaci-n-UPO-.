@@ -6,8 +6,9 @@
             <form string="Estado de Estancia">
                 <sheet layout="auto">
                     <group>
-                        <field name="name" />
-                        <field name="descripcion" />
+                        <field name="name"/>
+                        <field name="descripcion"/>
+                        <field name="total_estancias" readonly="1"/>
                     </group>
                     <notebook>
                         <page string="Estancias">
@@ -23,8 +24,9 @@
         <field name="model">upopark.estado_estancia</field>
         <field name="arch" type="xml">
             <list string="Estados de Estancia">
-                <field name="name" />
-                <field name="descripcion" />
+                <field name="name"/>
+                <field name="descripcion"/>
+                <field name="total_estancias" readonly="1"/>
             </list>
         </field>
     </record>

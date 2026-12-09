@@ -6,8 +6,9 @@
             <form string="Estado de Conector">
                 <sheet layout="auto">
                     <group>
-                        <field name="name" />
-                        <field name="descripcion" />
+                        <field name="name"/>
+                        <field name="descripcion"/>
+                        <field name="total_conectores" readonly="1"/>
                     </group>
                     <notebook>
                         <page string="Conectores">
@@ -23,8 +24,9 @@
         <field name="model">upopark.estado_conector</field>
         <field name="arch" type="xml">
             <list string="Estados de Conectores">
-                <field name="name" />
-                <field name="descripcion" />
+                <field name="name"/>
+                <field name="descripcion"/>
+                <field name="total_conectores" readonly="1"/>
             </list>
         </field>
     </record>

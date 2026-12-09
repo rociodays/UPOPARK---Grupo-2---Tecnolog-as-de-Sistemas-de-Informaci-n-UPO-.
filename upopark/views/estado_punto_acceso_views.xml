@@ -6,8 +6,9 @@
             <form string="Estado Punto Acceso">
                 <sheet layout="auto">
                     <group>
-                        <field name="name" />
-                        <field name="descripcion" />
+                        <field name="name"/>
+                        <field name="descripcion"/>
+                        <field name="total_puntos_acceso" readonly="1"/>
                     </group>
                     <notebook>
                         <page string="Puntos de Acceso">
@@ -23,8 +24,9 @@
         <field name="model">upopark.estado_punto_acceso</field>
         <field name="arch" type="xml">
             <list string="Estados Puntos de Acceso">
-                <field name="name" />
-                <field name="descripcion" />
+                <field name="name"/>
+                <field name="descripcion"/>
+                <field name="total_puntos_acceso" readonly="1"/>
             </list>
         </field>
     </record>

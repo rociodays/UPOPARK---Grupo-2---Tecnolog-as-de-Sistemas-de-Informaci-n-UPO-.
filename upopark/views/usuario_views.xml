@@ -13,6 +13,9 @@
             <field name="permiso_ids"  />
             <field name="sesion_ids"  />
             <field name="alegacion_ids"  />
+            <field name="num_permisos" readonly="1" />
+            <field name="num_sesiones" readonly="1" />
+            <field name="total_kw_consumidos" readonly="1" />
           </group>
         </sheet>
       </form>

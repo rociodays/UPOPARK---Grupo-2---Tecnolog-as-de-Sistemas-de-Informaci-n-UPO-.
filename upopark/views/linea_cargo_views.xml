@@ -10,6 +10,7 @@
             <field name="importe_total" />
             <field name="sesion_id"  />
             <field name="tarifa_id"  />
+            <field name="importe_calculado" readonly="1" />
           </group>
         </sheet>
       </form>
@@ -24,6 +25,7 @@
         <field name="name" />
         <field name="importe_total" />
         <field name="tarifa_id"  />
+        <field name="importe_calculado" />
       </list>
     </field>
   </record>

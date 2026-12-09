@@ -6,9 +6,12 @@
             <form string="Moneda">
                 <sheet layout="auto">
                     <group>
-                        <field name="name" />
-                        <field name="simbolo" />
-                        <field name="tasa_cambio" />
+                        <field name="name"/>
+                        <field name="nombre"/>
+                        <field name="simbolo"/>
+                        <field name="tasa_cambio"/>
+                        <field name="redondeo"/>
+                        <field name="total_tarifas" readonly="1"/>
                     </group>
                     <notebook>
                         <page string="Tarifas">
@@ -24,9 +27,12 @@
         <field name="model">upopark.moneda</field>
         <field name="arch" type="xml">
             <list string="Monedas">
-                <field name="name" />
-                <field name="simbolo" />
-                <field name="tasa_cambio" />
+                <field name="name"/>
+                <field name="nombre"/>
+                <field name="simbolo"/>
+                <field name="tasa_cambio"/>
+                <field name="redondeo"/>
+                <field name="total_tarifas" readonly="1"/>
             </list>
         </field>
     </record>

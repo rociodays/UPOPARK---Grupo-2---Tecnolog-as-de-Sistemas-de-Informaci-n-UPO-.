@@ -6,8 +6,10 @@
             <form string="Tipo de Combustible">
                 <sheet layout="auto">
                     <group>
-                        <field name="name" />
-                        <field name="nombre" />
+                        <field name="name"/>
+                        <field name="nombre"/>
+                        <field name="descripcion"/>
+                        <field name="total_vehiculos" readonly="1"/>
                     </group>
                     <notebook>
                         <page string="Vehículos">
@@ -23,8 +25,9 @@
         <field name="model">upopark.tipo_combustible</field>
         <field name="arch" type="xml">
             <list string="Tipos de Combustible">
-                <field name="name" />
-                <field name="nombre" />
+                <field name="name"/>
+                <field name="nombre"/>
+                <field name="total_vehiculos" readonly="1"/>
             </list>
         </field>
     </record>
