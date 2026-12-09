@@ -6,9 +6,10 @@
             <form string="Tipo de Conector">
                 <sheet layout="auto">
                     <group>
-                        <field name="name" />
-                        <field name="nombre" />
-                        <field name="corriente" />
+                        <field name="name"/>
+                        <field name="nombre"/>
+                        <field name="corriente"/>
+                        <field name="total_conectores" readonly="1"/>
                     </group>
                     <notebook>
                         <page string="Conectores">
@@ -24,9 +25,10 @@
         <field name="model">upopark.tipo_conector</field>
         <field name="arch" type="xml">
             <list string="Tipos de Conectores">
-                <field name="name" />
-                <field name="nombre" />
-                <field name="corriente" />
+                <field name="name"/>
+                <field name="nombre"/>
+                <field name="corriente"/>
+                <field name="total_conectores" readonly="1"/>
             </list>
         </field>
     </record>

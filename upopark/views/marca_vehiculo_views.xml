@@ -6,8 +6,10 @@
             <form string="Marca de Vehículo">
                 <sheet layout="auto">
                     <group>
-                        <field name="name" />
-                        <field name="pais_origen" />
+                        <field name="name"/>
+                        <field name="codigo"/>
+                        <field name="pais_origen"/>
+                        <field name="total_vehiculos" readonly="1"/>
                     </group>
                     <notebook>
                         <page string="Vehículos">
@@ -23,8 +25,10 @@
         <field name="model">upopark.marca_vehiculo</field>
         <field name="arch" type="xml">
             <list string="Marcas de Vehículos">
-                <field name="name" />
-                <field name="pais_origen" />
+                <field name="name"/>
+                <field name="codigo"/>
+                <field name="pais_origen"/>
+                <field name="total_vehiculos" readonly="1"/>
             </list>
         </field>
     </record>
