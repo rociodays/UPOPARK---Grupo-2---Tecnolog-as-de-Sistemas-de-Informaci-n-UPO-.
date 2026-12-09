@@ -1,4 +1,4 @@
-﻿from odoo import models, fields
+﻿from odoo import api, models, fields
 
 class Cargo(models.Model):
     _name = 'upopark.cargo'
