@@ -13,6 +13,7 @@
             <field name="tipo_doc_id"  />
             <field name="usuario_id"  />
             <field name="organizacion_id"  />
+            <field name="num_vehiculos" readonly="1" />
           </group>
           <notebook>
             <page string="Vehículos"><field name="vehiculo_ids"/></page>
@@ -58,6 +59,7 @@
         <field name="num_doc" />
         <field name="telefono" />
         <field name="organizacion_id"  />
+        <field name="num_vehiculos" />
       </list>
     </field>
   </record>
