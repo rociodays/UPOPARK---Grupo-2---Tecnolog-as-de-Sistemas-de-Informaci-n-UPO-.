@@ -6,10 +6,11 @@
       <form string="Sensor Ocupación">
         <sheet layout="auto">
           <group>
-            <field name="cod_ext" />
-            <field name="ult_conex" />
-            <field name="estado_sensor_id"  />
-            <field name="estancia_id"  />
+            <field name="cod_ext"/>
+            <field name="ult_conex"/>
+            <field name="estado_sensor_id"/>
+            <field name="estancia_id"/>
+            <field name="dias_inactivo" readonly="1"/>
           </group>
         </sheet>
       </form>
@@ -21,9 +22,10 @@
     <field name="model">upopark.sensor_ocupacion</field>
     <field name="arch" type="xml">
       <list string="list_string">
-        <field name="cod_ext" />
-        <field name="ult_conex" />
-        <field name="estado_sensor_id"  />
+        <field name="cod_ext"/>
+        <field name="ult_conex"/>
+        <field name="estado_sensor_id"/>
+        <field name="dias_inactivo"/>
       </list>
     </field>
   </record>

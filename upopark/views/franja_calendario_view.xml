@@ -10,6 +10,7 @@
             <field name="hora_desde" />
             <field name="hora_hasta" />
             <field name="calendario_id"  />
+            <field name="duracion_horas" readonly="1" />
           </group>
         </sheet>
       </form>
@@ -25,6 +26,7 @@
         <field name="hora_desde" />
         <field name="hora_hasta" />
         <field name="calendario_id"  />
+        <field name="duracion_horas" />
       </list>
     </field>
   </record>
