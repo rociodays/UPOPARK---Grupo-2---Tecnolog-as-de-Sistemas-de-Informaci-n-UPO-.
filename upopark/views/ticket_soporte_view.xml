@@ -6,12 +6,13 @@
       <form string="Ticket Soporte">
         <sheet layout="auto">
           <group>
-            <field name="referencia" />
-            <field name="asunto" />
-            <field name="descripcion" />
-            <field name="fecha_creacion" />
-            <field name="prioridad_id"  />
-            <field name="contacto_id"  />
+            <field name="referencia"/>
+            <field name="asunto"/>
+            <field name="descripcion"/>
+            <field name="fecha_creacion"/>
+            <field name="prioridad_id"/>
+            <field name="contacto_id"/>
+            <field name="num_mensajes" readonly="1"/>
           </group>
           <notebook>
             <page string="Mensajes">
@@ -28,10 +29,11 @@
     <field name="model">upopark.ticket_soporte</field>
     <field name="arch" type="xml">
       <list string="list_string">
-        <field name="referencia" />
-        <field name="asunto" />
-        <field name="fecha_creacion" />
-        <field name="prioridad_id"  />
+        <field name="referencia"/>
+        <field name="asunto"/>
+        <field name="fecha_creacion"/>
+        <field name="prioridad_id"/>
+        <field name="num_mensajes"/>
       </list>
     </field>
   </record>
