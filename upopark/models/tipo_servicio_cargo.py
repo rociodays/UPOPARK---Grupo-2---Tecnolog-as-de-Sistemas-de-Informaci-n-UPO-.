@@ -3,6 +3,7 @@
 class TipoServicioCargo(models.Model):
     _name = 'upopark.tipo_servicio_cargo'
     _description = 'Tipo de servicio de Cargo'
+    _rec_name = 'tipo'
 
     tipo = fields.Char(string='Tipo', required=True)
     descripcion = fields.Char(string='Descripcion')

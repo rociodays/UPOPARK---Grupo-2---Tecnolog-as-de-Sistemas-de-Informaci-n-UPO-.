@@ -31,12 +31,12 @@ class TipoVehiculo(models.Model):
     @api.constrains('descripcion')
     def _check_descripcion_tipo(self):
         for record in self:
-            if record.descripcion and record.descripcion == record.name:
+            if record.descripcion and record.descripcion == dict(record._fields['name'].selection).get(record.name):
                 raise ValidationError('La descripcion no puede ser idéntica al tipo.')
 
     #Validacion 3
 
-    @api.constrains('descripcion')
+    @api.constrains('descripcion', 'vehiculo_ids')
     def _check_descripcion_uso(self):
         for record in self:
             if record.vehiculo_ids and not record.descripcion:

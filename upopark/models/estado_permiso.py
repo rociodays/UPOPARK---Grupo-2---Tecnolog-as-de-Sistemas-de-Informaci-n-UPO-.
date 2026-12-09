@@ -3,6 +3,7 @@
 class EstadoPermiso(models.Model):
     _name = 'upopark.estado_permiso'
     _description = 'Estado Permiso'
+    _rec_name = 'estado'
 
     estado = fields.Selection(
         [('aprobado', 'Aprobado'), ('denegado', 'Denegado'), ('pendiente', 'Pendiente')],

@@ -14,10 +14,10 @@ class PuntoAcceso(models.Model):
         required=True,
         default='vehiculo'
     )
-
-    estancia_comienza_id = fields.Many2one('upopark.estancia', string='Estancia que comienza')
-    estancia_finaliza_id = fields.Many2one('upopark.estancia', string='Estancia que finaliza')
+    
     estado_punto_acceso_id = fields.Many2one('upopark.estado_punto_acceso', string='Estado del Punto de Acceso')
+    estancia_entrada_ids = fields.One2many('upopark.estancia', 'punto_acceso_entrada_id', string='Estancias que entran aquí')
+    estancia_salida_ids = fields.One2many('upopark.estancia', 'punto_acceso_salida_id', string='Estancias que salen aquí')
 
     permiso_ids = fields.One2many('upopark.permiso_acceso', 'punto_acceso_id', string='Permisos Vinculados')
 

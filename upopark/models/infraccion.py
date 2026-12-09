@@ -8,10 +8,10 @@ class Infraccion(models.Model):
     descripcion = fields.Char(string='Descripción')
     importe = fields.Monetary(string='Importe', required=True, currency_field='currency_id')
 
-    currency_id = fields.Many2one('res.currency', string='Moneda', required=True)
+    currency_id = fields.Many2one('res.currency', string='Moneda', required=True, default=lambda self: self.env.company.currency_id)
     tipo_infraccion_id = fields.Many2one('upopark.tipo_infraccion', string='Tipo de Infracción', required=True, ondelete='restrict')
     aparcamiento_id = fields.Many2one('upopark.aparcamiento', string='Aparcamiento', required=True, ondelete='restrict')
-    vehiculo_id = fields.Many2one('upopark.vehiculo', string='Vehículo', required=True, ondelete='restrict')
+    vehiculo_id = fields.Many2one('upopark.vehiculo', string='Vehículo', ondelete='restrict')
     alegacion_id = fields.Many2one('upopark.alegacion', string='Alegación', ondelete='set null')
     sancion_id = fields.Many2one('upopark.sancion', string='Sanción', ondelete='set null')
 

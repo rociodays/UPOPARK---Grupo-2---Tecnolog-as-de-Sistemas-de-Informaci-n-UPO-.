@@ -3,6 +3,7 @@
 class ModeloVehiculo(models.Model):
     _name = 'upopark.modelo_vehiculo'
     _description = 'Modelo de vehiculo'
+    _rec_name = 'nombre_modelo'
 
     nombre_modelo = fields.Char(string='Nombre del modelo', required=True)
     descripcion = fields.Char(string='Descripcion')

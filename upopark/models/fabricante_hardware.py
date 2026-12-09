@@ -3,6 +3,7 @@
 class FabricanteHardware(models.Model):
     _name = 'upopark.fabricante_hardware'
     _description = 'Fabricante de Hardware'
+    _rec_name = 'nombre'
 
     nombre = fields.Char(string='Nombre', required=True)
     soporte_tecnico = fields.Char(string='Soporte Tecnico', required=True)

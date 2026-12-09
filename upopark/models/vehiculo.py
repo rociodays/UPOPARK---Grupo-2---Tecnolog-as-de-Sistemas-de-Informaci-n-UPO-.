@@ -72,6 +72,13 @@ class Vehiculo(models.Model):
                 if reserva.contacto_id.id != record.contacto_id.id:
                     raise ValidationError('El contacto del vehiculo debe coincidir con el contacto de todas sus reservas.')
 
+    @api.constrains('tipo_vehiculo_id')
+    def _check_tipo_descripcion(self):
+        for rec in self:
+            if rec.tipo_vehiculo_id and not rec.tipo_vehiculo_id.descripcion:
+                raise ValidationError(
+                    'El tipo de vehículo debe tener descripción antes de asociarle vehículos.')
+
     #Regla Negocio 1
 
     @api.depends('reserva_ids')
