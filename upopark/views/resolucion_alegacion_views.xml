@@ -19,6 +19,11 @@
         <field name="model">upopark.resolucion_alegacion</field>
         <field name="arch" type="xml">
             <form string="Resolución de Alegación">
+                <header>
+                    <button name="action_estimar_y_resolver" string="Estimar y Resolver" type="object" class="btn-primary"/>
+                    <button name="action_desestimar_y_resolver" string="Desestimar y Resolver" type="object" class="btn-danger"/>
+                    <button name="action_aplicar_dictamen" string="Cerrar Alegación" type="object" class="btn-secondary"/>
+                </header>
                 <sheet>
                     <group>
                         <group>
