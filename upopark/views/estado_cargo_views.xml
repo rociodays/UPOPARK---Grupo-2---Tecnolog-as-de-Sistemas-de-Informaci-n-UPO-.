@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="upopark_estado_cargo_form_view" model="ir.ui.view">
+    <field name="name">upopark.estado_cargo.form</field>
+    <field name="model">upopark.estado_cargo</field>
+    <field name="arch" type="xml">
+      <form string="Estado de cargo">
+        <sheet>
+          <group>
+            <field name="estado"/>
+            <field name="descripcion"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="upopark_estado_cargo_list_view" model="ir.ui.view">
+    <field name="name">upopark.estado_cargo.list</field>
+    <field name="model">upopark.estado_cargo</field>
+    <field name="arch" type="xml">
+      <list string="Estados de cargo">
+        <field name="estado"/>
+        <field name="descripcion"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="action_estado_cargo" model="ir.actions.act_window">
+    <field name="name">Estados de cargo</field>
+    <field name="res_model">upopark.estado_cargo</field>
+    <field name="view_mode">list,form</field>
+  </record>
+</odoo>

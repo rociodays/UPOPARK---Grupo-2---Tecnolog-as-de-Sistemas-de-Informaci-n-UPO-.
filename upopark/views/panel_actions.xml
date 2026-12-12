@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_reserva_en_curso" model="ir.actions.act_window">
+    <field name="name">Reservas en curso y futuras</field>
+    <field name="res_model">upopark.reserva</field>
+    <field name="view_mode">calendar,list,form,graph</field>
+    <field name="domain">[('fecha_fin', '&gt;=', context_today().strftime('%Y-%m-%d'))]</field>
+  </record>
+
+  <record id="action_bloqueo_activos" model="ir.actions.act_window">
+    <field name="name">Bloqueos activos</field>
+    <field name="res_model">upopark.bloqueo_plaza</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('activo', '=', True)]</field>
+  </record>
+
+  <record id="action_cargo_pendientes" model="ir.actions.act_window">
+    <field name="name">Cargos pendientes de pago</field>
+    <field name="res_model">upopark.cargo</field>
+    <field name="view_mode">list,form,pivot,graph</field>
+    <field name="domain">[('estado_cargo_id.estado', '=', 'pendiente')]</field>
+  </record>
+
+  <record id="action_alegacion_pendientes" model="ir.actions.act_window">
+    <field name="name">Alegaciones pendientes</field>
+    <field name="res_model">upopark.alegacion</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('estado', '=', 'pendiente')]</field>
+  </record>
+</odoo>

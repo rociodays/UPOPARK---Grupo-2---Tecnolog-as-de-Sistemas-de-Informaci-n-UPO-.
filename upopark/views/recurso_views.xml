@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="upopark_recurso_form_view" model="ir.ui.view">
+    <field name="name">upopark.recurso.form</field>
+    <field name="model">upopark.recurso</field>
+    <field name="arch" type="xml">
+      <form string="Recurso">
+        <sheet>
+          <widget name="web_ribbon" title="Archivado" bg_color="text-bg-danger" invisible="active"/>
+          <div class="oe_title"><h1><field name="nombre" placeholder="Nombre del recurso"/></h1></div>
+          <group>
+            <group>
+              <field name="codigo"/>
+              <field name="tipo_recurso_id"/>
+              <field name="active"/>
+            </group>
+            <group>
+              <field name="organizacion_id"/>
+              <field name="calendario_id"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="upopark_recurso_list_view" model="ir.ui.view">
+    <field name="name">upopark.recurso.list</field>
+    <field name="model">upopark.recurso</field>
+    <field name="arch" type="xml">
+      <list string="Recursos">
+        <field name="codigo"/>
+        <field name="nombre"/>
+        <field name="tipo_recurso_id"/>
+        <field name="organizacion_id"/>
+        <field name="calendario_id" optional="show"/>
+        <field name="active" optional="hide"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="upopark_recurso_search_view" model="ir.ui.view">
+    <field name="name">upopark.recurso.search</field>
+    <field name="model">upopark.recurso</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="nombre"/>
+        <field name="codigo"/>
+        <field name="tipo_recurso_id"/>
+        <filter name="archivados" string="Archivados" domain="[('active','=',False)]"/>
+        <group expand="0" string="Agrupar por">
+          <filter name="g_tipo" string="Tipo de recurso" context="{'group_by':'tipo_recurso_id'}"/>
+          <filter name="g_org" string="Organización" context="{'group_by':'organizacion_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="action_recurso" model="ir.actions.act_window">
+    <field name="name">Recursos</field>
+    <field name="res_model">upopark.recurso</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="upopark_recurso_search_view"/>
+  </record>
+</odoo>
