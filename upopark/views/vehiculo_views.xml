@@ -81,7 +81,8 @@
       <search>
         <filter name="vehiculos_reservas_activas" string="Reservas Activas" domain="[('reserva_ids.estado_reserva_id.name', 'ilike', 'activa')]" />
         <separator orientation="vertical" />
-        <group expand="0" string="Agrupar por...">
+        <separator string="Agrupar por"/>
+        <group>
           <filter name="group_by_combustible" string="Combustible" context="{'group_by':'tipo_combustible_id'}" />
         </group>
       </search>

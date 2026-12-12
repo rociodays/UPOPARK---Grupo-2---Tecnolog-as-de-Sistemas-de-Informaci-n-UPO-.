@@ -84,7 +84,8 @@
       <search>
         <filter name="reservas_vehiculos_electricos" string="Vehiculos Electricos" domain="[('vehiculo_id.tipo_combustible_id.name', 'ilike', 'electrico')]" />
         <separator orientation="vertical" />
-        <group expand="0" string="Agrupar por...">
+        <separator string="Agrupar por"/>
+        <group>
           <filter name="group_by_estado" string="Estado" context="{'group_by':'estado_reserva_id'}" />
         </group>
       </search>

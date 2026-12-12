@@ -9,14 +9,19 @@ class RestriccionAcceso(models.Model):
     name = fields.Char(string='Matrícula', required=True)
     fecha_inicio = fields.Datetime(string='Inicio', required=True)
     fecha_fin = fields.Datetime(string='Fin', required=True)
-    activo = fields.Boolean(string='Activa', compute='_compute_activo', store=True)
-
+    
     vehiculo_id = fields.Many2one('upopark.vehiculo', string='Vehículo', required=True)
     motivo_restriccion_id = fields.Many2one('upopark.motivo_restriccion', string='Motivo', required=True)
 
-    @api.depends('fecha_inicio', 'fecha_fin')
-    def _compute_activo(self):
-        ahora = fields.Datetime.now()
+
+    
+    duracion = fields.Float(string='Duracion', compute='_duracionTotal', store=True)
+    activo = fields.Boolean(string='Activa', compute='_activo',store=True)
+
+    #Validacion 1
+
+    @api.constrains('fecha_inicio')
+    def _check_fecha_inicio(self):
         for record in self:
             record.activo = bool(
                 record.fecha_inicio and record.fecha_fin
