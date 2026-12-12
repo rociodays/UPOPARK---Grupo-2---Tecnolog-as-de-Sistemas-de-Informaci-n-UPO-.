@@ -22,7 +22,9 @@
         <field name="arch" type="xml">
             <form string="Cargo">
                 <header>
-                    <field name="estado_cargo_id" />
+                    <button name="action_marcar_pagado" string="Marcar Pagado" type="object" class="btn-primary"/>
+                    <button name="action_marcar_pendiente" string="Marcar Pendiente" type="object" class="btn-secondary"/>
+                    <button name="action_sincronizar_importe" string="Sincronizar con Línea" type="object" class="btn-secondary"/>
                 </header>
                 <sheet>
                     <group>
