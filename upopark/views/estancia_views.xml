@@ -20,7 +20,8 @@
         <field name="arch" type="xml">
             <form string="Estancia">
                 <header>
-                    <field name="estado_estancia_id"/>
+                    <button name="action_registrar_salida_ahora" string="Registrar Salida Ahora" type="object" class="btn-primary" invisible="salida != False"/>
+                    <button name="action_vincular_conector_sesion" string="Vincular Conector de Sesión" type="object" class="btn-secondary"/>
                 </header>
                 <sheet>
                     <group>
