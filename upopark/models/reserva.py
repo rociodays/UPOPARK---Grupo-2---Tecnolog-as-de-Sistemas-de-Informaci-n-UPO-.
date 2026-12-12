@@ -124,3 +124,22 @@ class Reserva(models.Model):
     def vincular_historial(self, reserva, historial):
         if historial:
             reserva.write({'historial_ids': [(6, 0, (reserva.historial_ids | historial).ids)]})
+
+    #Informe
+
+    def action_print_reserva(self):
+        self.ensure_one()
+        report = self.env.ref('upopark.action_upopark_reserva_report', raise_if_not_found=False)
+        if not report:
+            report = self.env['ir.actions.report'].search(
+                [('report_name','=','upopark.upopark_reserva_template')], limit=1
+            )
+        
+        if not report:
+            from odoo.exceptions import UserError
+            raise UserError(
+                "No se encontró la accion del informe 'upopark.action_upopark_reserva_report' "
+                "ni un reporte con report_name='upopark.upopark_reserva_template'."
+            )
+        
+        return report.report_action(self)
