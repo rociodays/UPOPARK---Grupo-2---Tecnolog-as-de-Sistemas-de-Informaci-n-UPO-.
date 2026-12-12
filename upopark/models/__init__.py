@@ -70,3 +70,13 @@ from . import estado_reserva
 from . import politica_reserva
 from . import historial_reserva
 from . import cancelacion_reserva
+from . import tipo_incidencia
+from . import estado_incidencia
+from . import resultado
+from . import incidencia
+from . import orden_trabajo
+from . import tarea
+from . import indisponibilidad
+from . import inspeccion
+from . import elemento_inspeccionado
+from . import plan_preventivo
