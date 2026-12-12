@@ -4,6 +4,9 @@
     <field name="model">upopark.vehiculo</field>
     <field name="arch" type="xml">
       <form string="Vehiculo">
+        <header>
+          <button name="action_print_vehiculo" string="Imprimir vehiculo (PDF)" type="object" class="btn-primary" />
+        </header>
         <sheet layout="auto">
           <div class="oe_title">
             <h1>
@@ -81,7 +84,8 @@
       <search>
         <filter name="vehiculos_reservas_activas" string="Reservas Activas" domain="[('reserva_ids.estado_reserva_id.name', 'ilike', 'activa')]" />
         <separator orientation="vertical" />
-        <group expand="0" string="Agrupar por...">
+        <separator string="Agrupar por"/>
+        <group>
           <filter name="group_by_combustible" string="Combustible" context="{'group_by':'tipo_combustible_id'}" />
         </group>
       </search>

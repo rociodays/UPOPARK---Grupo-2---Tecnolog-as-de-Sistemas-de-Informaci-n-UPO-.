@@ -124,3 +124,22 @@ class Vehiculo(models.Model):
     def vincular_conector(self, vehiculo, conector):
         if conector:
             vehiculo.write({'conector_ids': [(6, 0, (vehiculo.conector_ids | conector).ids)]})
+
+    #Informe
+
+    def action_print_vehiculo(self):
+            self.ensure_one()
+            report = self.env.ref('upopark.action_upopark_vehiculo_report', raise_if_not_found=False)
+            if not report:
+                report = self.env['ir.actions.report'].search(
+                    [('report_name','=','upopark.upopark_vehiculo_template')], limit=1
+                )
+            
+            if not report:
+                from odoo.exceptions import UserError
+                raise UserError(
+                    "No se encontró la accion del informe 'upopark.action_upopark_vehiculo_report' "
+                    "ni un reporte con report_name='upopark.upopark_vehiculo_template'."
+                )
+            
+            return report.report_action(self)

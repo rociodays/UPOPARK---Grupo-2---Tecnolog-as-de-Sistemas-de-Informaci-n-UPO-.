@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upopark_vehiculo_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure" />
+                        <div class="row" style="font-size: 24px; margin-bottom: 20px;">
+                            <span style="font-weight: bold; text-decoration: underline;">Matricula:</span>
+                            <span style="color: #999999; margin-left: 8px;" t-field="o.name" />
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-3" style="padding: 15px; border: 1px solid #dddddd; border-radius: 4px; background-color: #fafafa;">
+                                <p style="font-size: 12px; color: #777777; margin-bottom: 4px;">Tipo de Vehiculo</p>
+                                <p t-field="o.tipo_vehiculo_id" style="font-size: 16px; font-weight: bold;" />
+                                <p style="font-size: 12px; color: #777777; margin-top: 12px; margin-bottom: 4px;">Color</p>
+                                <p t-field="o.color_vehiculo_id" style="font-size: 16px; font-weight: bold;" />
+                                <p style="font-size: 12px; margin-top: 12px;">
+                                    <strong>Reservas: </strong><span t-field="o.nReservas" /><br />
+                                    <strong>Infracciones: </strong><span t-field="o.nInfracciones" />
+                                </p>
+                            </div>
+                            <div class="col-xs-9">
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Titular:</strong></td>
+                                        <td style="padding: 4px 0;"><p t-field="o.contacto_id" /></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Marca:</strong></td>
+                                        <td style="padding: 4px 0;"><p t-field="o.marca_vehiculo_id" /> </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Modelo:</strong></td>
+                                        <td style="padding: 4px 0;"><p t-field="o.modelo_vehiculo_id" /></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Pais Matricula:</strong></td>
+                                        <td style="padding: 4px 0;"><p t-field="o.pais_matricula" /></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Combustible:</strong></td>
+                                        <td style="padding: 4px 0;"><p t-field="o.tipo_combustible_id" /></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Etiqueta Medioambiental:</strong></td>
+                                        <td style="padding: 4px 0;"><p t-field="o.etiqueta_ambiental_id" /></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Numero Puertas:</strong></td>
+                                        <td style="padding: 4px 0;"><p t-field="o.numero_puertas" /></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Remolque:</strong></td>
+                                        <td style="padding: 4px 0;">
+                                            <p t-if="o.tiene_remolque" style="color: #00ff0d; font-weight: bold;">Si</p>
+                                            <p t-if="not o.tiene_remolque" style="color: #ff0000;">No</p>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="o.conector_ids">
+                                        <td style="padding: 4px 0;"><strong>Conectores Compatibles:</strong></td>
+                                        <td style="padding: 4px 0;">
+                                            <t t-foreach="o.conector_ids" t-as="con">
+                                                <p t-field="con.name"/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div t-if="o.reserva_ids" class="row" style="margin-top:40px; font-weight: bold; font-size: 19px;">
+                            Reservas de <span t-field="o.name" />
+                        </div>
+                        <div t-if="o.reserva_ids" id="reservas_vehiculo" class="row" style="margin-top: 10px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Referencia</th>
+                                        <th>Plaza</th>
+                                        <th>Inicio</th>
+                                        <th>Fin</th>
+                                        <th>Duración (h)</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.reserva_ids" t-as="res">
+                                        <tr>
+                                            <td><p t-field="res.name" /></td>
+                                            <td><p t-field="res.plaza_id" /></td>
+                                            <td><p t-field="res.fecha_inicio" /></td>
+                                            <td><p t-field="res.fecha_fin" /></td>
+                                            <td><p t-field="res.duracion" /></td>
+                                            <td><p t-field="res.estado_reserva_id" /></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div t-if="o.restriccion_ids" class="row" style="margin-top:40px; font-weight: bold; font-size: 19px;">
+                            Restricciones de Acceso de <span t-field="o.name" />
+                        </div>
+                        <div t-if="o.restriccion_ids" id="restricciones_vehiculo" class="row" style="margin-top: 10px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Motivo</th>
+                                        <th>Fecha Inicio</th>
+                                        <th>Fecha Fin</th>
+                                        <th>Vigente</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.restriccion_ids" t-as="rest">
+                                        <tr>
+                                            <td><p t-field="rest.motivo_restriccion_id" /></td>
+                                            <td><p t-field="rest.fecha_inicio" /></td>
+                                            <td><p t-field="rest.fecha_fin" /></td>
+                                            <td>
+                                                <p t-if="rest.vigente" style="color: #ff0000;">Activa</p>
+                                                <p t-if="not rest.vigente">No vigente</p>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

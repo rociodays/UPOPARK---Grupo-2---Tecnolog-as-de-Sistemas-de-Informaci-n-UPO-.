@@ -10,6 +10,9 @@
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
+        'reports/reports.xml',
+        'reports/reserva_report.xml',
+        'reports/vehiculo_report.xml',
         'views/festivo_views.xml',
         'views/evento_campus_views.xml',
         'views/entidad_bancaria_views.xml',
