@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_upopark_reserva_report" model="ir.actions.report">
+        <field name="name">Informe</field>
+        <field name="model">upopark.reserva</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upopark.upopark_reserva_template</field>
+        <field name="print_report_name">'Reserva - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_upopark_reserva" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_upopark_vehiculo_report" model="ir.actions.report">
+        <field name="name">Informe</field>
+        <field name="model">upopark.vehiculo</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upopark.upopark_vehiculo_template</field>
+        <field name="print_report_name">'Vehículo - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_upopark_vehiculo" />
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upopark_reserva_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure" />
+                        <div class="row" style="font-size: 24px; margin-bottom: 20px;">
+                            <span style="font-weight: bold; text-decoration: underline;">Reserva:</span>
+                            <span style="color: #999999; margin-left: 8px;" t-field="o.name" />
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-3" style="padding: 15px; border: 1px solid #dddddd; border-radius: 4px; background-color: #fafafa;">
+                                <p style="font-size: 12px; color: #777777; margin-bottom: 4px;">Estado</p>
+                                <p t-field="o.estado_reserva_id" style="font-size: 16px; font-weight: bold;" />
+                                <p style="font-size: 12px; color: #777777; margin-top: 12px; margin-bottom: 4px;">Duracion</p>
+                                <p t-field="o.duracion" style="font-size: 16px; font-weight: bold;" />
+                                <p style="font-size: 12px; margin-top: 8px;">
+                                    <strong>Vigente: </strong>
+                                    <span t-if="o.vigente" style="color: #00ff0d; font-weight: bold;">Si</span>
+                                    <span t-if="not o.vigente" style="color: #ff0000;">No</span>
+                                </p>
+                            </div>
+                            <div class="col-xs-9">
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Titular:</strong></td>
+                                        <td style="padding: 4px 0;"><p t-field="o.contacto_id" /></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Vehiculo:</strong></td>
+                                        <td style="padding: 4px 0;"><p t-field="o.vehiculo_id" /></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Plaza Asignada:</strong></td>
+                                        <td style="padding: 4px 0;"><p t-field="o.plaza_id" /></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Politica Aplicada:</strong></td>
+                                        <td style="padding: 4px 0;"><p t-field="o.politica_reserva_id" /></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Fecha Inicio:</strong></td>
+                                        <td style="padding: 4px 0;"><p t-field="o.fecha_inicio" /></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Fecha Fin:</strong></td>
+                                        <td style="padding: 4px 0;"><p t-field="o.fecha_fin" /></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div t-if="o.historial_ids" class="row" style="margin-top:40px; font-weight: bold; font-size: 19px;">
+                            Historial de cambios de <span t-field="o.name" />
+                        </div>
+                        <div t-if="o.historial_ids" id="historial_cambios" class="row" style="margin-top: 10px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha Cambio</th>
+                                        <th>Estado Anterior</th>
+                                        <th>Estado Nuevo</th>
+                                        <th>Tiempo desde Inicio</th>
+                                        <th>Nota</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.historial_ids" t-as="hist">
+                                        <tr>
+                                            <td><p t-field="hist.fecha_cambio" /></td>
+                                            <td><p t-field="hist.estado_anterior_id" /></td>
+                                            <td><p t-field="hist.estado_nuevo_id" /></td>
+                                            <td><p t-field="hist.tiempoInicio" /></td>
+                                            <td><p t-field="hist.nota" /></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div t-if="o.cancelacion_ids" class="row" style="margin-top:40px; font-weight: bold; font-size: 19px;">
+                            Registro de Cancelaciones de <span t-field="o.name" />
+                        </div>
+                        <div t-if="o.cancelacion_ids" id="cancelacion_reserva" class="row" style="margin-top: 10px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha Cancelacion</th>
+                                        <th>Tramitado por</th>
+                                        <th>Antelacion</th>
+                                        <th>Motivo / Nota</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.cancelacion_ids" t-as="canc">
+                                        <tr>
+                                            <td><p t-field="canc.fecha_cancelacion" /></td>
+                                            <td><p t-field="canc.usuario_id" /></td>
+                                            <td><p t-field="canc.tiempoAntelacion" /></td>
+                                            <td><p t-field="canc.nota" /></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
