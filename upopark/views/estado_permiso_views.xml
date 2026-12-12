@@ -1,52 +1,70 @@
 ﻿<odoo>
+  <data>
     <record id="view_estado_permiso_list" model="ir.ui.view">
-        <field name="name">upopark.estado_permiso.list</field>
-        <field name="model">upopark.estado_permiso</field>
-        <field name="arch" type="xml">
-            <list string="Estados de Permiso">
-                <field name="permiso_acceso_id"/>
-                <field name="estado" widget="badge"
-                       decoration-success="estado == 'aprobado'"
-                       decoration-danger="estado == 'denegado'"
-                       decoration-warning="estado == 'pendiente'"/>
-                <field name="descripcion"/>
-            </list>
-        </field>
+      <field name="name">upopark.estado_permiso.list</field>
+      <field name="model">upopark.estado_permiso</field>
+      <field name="arch" type="xml">
+        <list string="Estados de Permiso" decoration-success="estado == 'aprobado'" decoration-danger="estado == 'denegado'" decoration-warning="estado == 'pendiente'">
+          <field name="permiso_acceso_id"/>
+          <field name="estado" widget="badge" decoration-success="estado == 'aprobado'" decoration-danger="estado == 'denegado'" decoration-warning="estado == 'pendiente'"/>
+          <field name="descripcion"/>
+        </list>
+      </field>
     </record>
 
     <record id="view_estado_permiso_form" model="ir.ui.view">
-        <field name="name">upopark.estado_permiso.form</field>
-        <field name="model">upopark.estado_permiso</field>
-        <field name="arch" type="xml">
-            <form string="Estado de Permiso">
-                <sheet>
-                    <group>
-                        <field name="permiso_acceso_id"/>
-                        <field name="estado"/>
-                        <field name="descripcion"/>
-                    </group>
-                </sheet>
-            </form>
-        </field>
+      <field name="name">upopark.estado_permiso.form</field>
+      <field name="model">upopark.estado_permiso</field>
+      <field name="arch" type="xml">
+        <form string="Estado de Permiso">
+          <header>
+            <button name="action_aprobar" string="Aprobar Permiso" type="object" class="btn-primary" invisible="estado == 'aprobado'"/>
+            <button name="action_denegar" string="Denegar Permiso" type="object" class="btn-danger" invisible="estado == 'denegado'"/>
+            <button name="action_dejar_pendiente" string="Dejar Pendiente" type="object" class="btn-secondary" invisible="estado == 'pendiente'"/>
+            <field name="estado" widget="statusbar" statusbar_visible="pendiente,aprobado,denegado"/>
+          </header>
+          <sheet>
+            <group>
+              <field name="permiso_acceso_id"/>
+              <field name="estado"/>
+              <field name="descripcion"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
     </record>
 
     <record id="view_estado_permiso_search" model="ir.ui.view">
-        <field name="name">upopark.estado_permiso.search</field>
-        <field name="model">upopark.estado_permiso</field>
-        <field name="arch" type="xml">
-            <search>
-                <field name="permiso_acceso_id"/>
-                <field name="estado"/>
-                <filter name="filter_aprobado" string="Aprobados" domain="[('estado','=','aprobado')]"/>
-                <filter name="filter_denegado" string="Denegados" domain="[('estado','=','denegado')]"/>
-                <filter name="filter_pendiente" string="Pendientes" domain="[('estado','=','pendiente')]"/>
-            </search>
-        </field>
+      <field name="name">upopark.estado_permiso.search</field>
+      <field name="model">upopark.estado_permiso</field>
+      <field name="arch" type="xml">
+        <search string="Buscar Estados de Permiso">
+          <field name="permiso_acceso_id"/>
+          <field name="descripcion"/>
+          <filter name="pendientes" string="Pendientes" domain="[('estado', '=', 'pendiente')]"/>
+          <filter name="aprobados" string="Aprobados" domain="[('estado', '=', 'aprobado')]"/>
+          <filter name="denegados" string="Denegados" domain="[('estado', '=', 'denegado')]"/>
+          <group expand="0" string="Agrupar por">
+            <filter name="g_estado" string="Estado" context="{'group_by': 'estado'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+
+    <record id="view_estado_permiso_graph" model="ir.ui.view">
+      <field name="name">upopark.estado_permiso.graph</field>
+      <field name="model">upopark.estado_permiso</field>
+      <field name="arch" type="xml">
+        <graph string="Permisos por Estado" type="pie">
+          <field name="estado"/>
+        </graph>
+      </field>
     </record>
 
     <record id="action_estado_permiso" model="ir.actions.act_window">
-        <field name="name">Estados de Permiso</field>
-        <field name="res_model">upopark.estado_permiso</field>
-        <field name="view_mode">list,form</field>
+      <field name="name">Estados de Permiso</field>
+      <field name="res_model">upopark.estado_permiso</field>
+      <field name="view_mode">list,form,graph</field>
     </record>
+  </data>
 </odoo>
