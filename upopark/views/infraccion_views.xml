@@ -20,6 +20,11 @@
         <field name="model">upopark.infraccion</field>
         <field name="arch" type="xml">
             <form string="Infracción">
+                <header>
+                    <button name="action_aplicar_importe_sugerido" string="Aplicar Importe Sugerido" type="object" class="btn-secondary"/>
+                    <button name="action_generar_sancion" string="Generar Sanción" type="object" class="btn-primary" invisible="sancion_id != False"/>
+                    <button name="action_anular_importe_por_alegacion" string="Anular por Alegación Resuelta" type="object" class="btn-secondary"/>
+                </header>
                 <sheet>
                     <group>
                         <group>
