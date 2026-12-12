@@ -1,21 +1,43 @@
-# from odoo import http
+import json
+from odoo import http
+from odoo.http import request
 
+class UpoParkController(http.Controller):
+    @http.route('/upopark/disponibilidad', type='http', auth='public', website=False)
+    def disponibilidad_parking(self, **kw):
+        aparcamientos = request.env['upopark.aparcamiento'].sudo().search([('activo', '=', True)])
+        filas = ''
+        for apk in aparcamientos:
+            libres = len(apk.aparcamiento_plaza.filtered(lambda p: p.plaza_estado_plaza.estado.lower() == 'libre'))
+            filas += f"<tr><td>{apk.nombre}</td><td>{apk.capacidad}</td><td>{libres}</td></tr>"
+        return (
+            "<h2>Disponibilidad en Tiempo Real - UpoPark</h2>"
+            "<table border='1' cellpadding='6'><tr><th>Parking</th><th>Capacidad</th><th>Plazas Libres</th></tr>"
+            f"{filas}</table>"
+        )
 
-# class Upopark(http.Controller):
-#     @http.route('/upopark/upopark', auth='public')
-#     def index(self, **kw):
-#         return "Hello, world"
+    @http.route('/upopark/api/plazas', type='http', auth='public', methods=['GET'], csrf=False)
+    def api_plazas_json(self, **kw):
+        plazas = request.env['upopark.plaza'].sudo().search([])
+        resultado = [{
+            'codigo': p.codigo,
+            'aparcamiento': p.plaza_aparcamiento.nombre,
+            'tipo': p.tipo_plaza_id.nombre,
+            'estado': p.plaza_estado_plaza.estado,
+        } for p in plazas]
+        return request.make_response(
+            json.dumps(resultado, ensure_ascii=False),
+            headers=[('Content-Type', 'application/json; charset=utf-8')]
+        )
 
-#     @http.route('/upopark/upopark/objects', auth='public')
-#     def list(self, **kw):
-#         return http.request.render('upopark.listing', {
-#             'root': '/upopark/upopark',
-#             'objects': http.request.env['upopark.upopark'].search([]),
-#         })
-
-#     @http.route('/upopark/upopark/objects/<model("upopark.upopark"):obj>', auth='public')
-#     def object(self, obj, **kw):
-#         return http.request.render('upopark.object', {
-#             'object': obj
-#         })
-
+    @http.route('/upopark/cargo/<string:referencia>', type='http', auth='user', website=False)
+    def detalle_cargo(self, referencia, **kw):
+        cargo = request.env['upopark.cargo'].sudo().search([('referencia', '=', referencia.upper())], limit=1)
+        if not cargo:
+            return "<h3>Cargo no encontrado</h3>"
+        return (
+            f"<h2>Detalle de Cargo {cargo.referencia}</h2>"
+            f"<p><b>Titular:</b> {cargo.contacto_id.nombre}</p>"
+            f"<p><b>Importe:</b> {cargo.importe} €</p>"
+            f"<p><b>Estado:</b> {cargo.estado_cargo_id.estado}</p>"
+        )
