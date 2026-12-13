@@ -8,30 +8,63 @@
                 <field name="strNombre"/>
                 <field name="inspeccion_id"/>
                 <field name="selResultado"/>
+                <field name="bConforme"/>
             </list>
         </field>
     </record>
-
     <record id="view_mantenimiento_elemento_inspeccionado_form" model="ir.ui.view">
         <field name="name">upopark.elemento_inspeccionado.form</field>
         <field name="model">upopark.elemento_inspeccionado</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_marcar_conforme" type="object" string="Conforme" invisible="not id"/>
+                    <button name="action_marcar_no_conforme" type="object" string="No conforme" invisible="not id"/>
+                    <button name="action_marcar_pendiente" type="object" string="Pendiente" invisible="not id"/>
+                    <button name="action_ver_padre" type="object" string="Ver inspección" invisible="not id"/>
+                </header>
                 <sheet>
                     <group>
                         <field name="inspeccion_id" options="{'no_create': True}"/>
                         <field name="strNombre"/>
                         <field name="iSecuencia"/>
                         <field name="selResultado"/>
+                        <field name="bConforme" readonly="1"/>
                     </group>
                 </sheet>
             </form>
         </field>
     </record>
-
+    <record id="view_mantenimiento_elemento_inspeccionado_search" model="ir.ui.view">
+        <field name="name">upopark.elemento_inspeccionado.search</field>
+        <field name="model">upopark.elemento_inspeccionado</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="strNombre"/>
+                <field name="inspeccion_id"/>
+                <field name="selResultado"/>
+                <filter name="pendiente" string="Pendiente" domain="[('selResultado','=','pending')]"/>
+                <filter name="no_conforme" string="No conforme" domain="[('selResultado','=','failed')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="por_selResultado" string="Resultado" context="{'group_by': 'selResultado'}"/>
+                    <filter name="por_inspeccion_id" string="Inspección" context="{'group_by': 'inspeccion_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_mantenimiento_elemento_inspeccionado_graph" model="ir.ui.view">
+        <field name="name">upopark.elemento_inspeccionado.graph</field>
+        <field name="model">upopark.elemento_inspeccionado</field>
+        <field name="arch" type="xml">
+            <graph string="Distribución de registros" type="bar">
+                <field name="selResultado"/>
+            </graph>
+        </field>
+    </record>
     <record id="action_mantenimiento_elemento_inspeccionado" model="ir.actions.act_window">
         <field name="name">Puntos de comprobación</field>
         <field name="res_model">upopark.elemento_inspeccionado</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,graph</field>
+        <field name="search_view_id" ref="view_mantenimiento_elemento_inspeccionado_search"/>
     </record>
 </odoo>

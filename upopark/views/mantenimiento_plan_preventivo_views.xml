@@ -7,6 +7,7 @@
                 <field name="strCodigo"/>
                 <field name="recurso_id"/>
                 <field name="strDescripcion"/>
+                <field name="active"/>
             </list>
         </field>
     </record>
@@ -15,10 +16,17 @@
         <field name="model">upopark.plan_preventivo</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_ver_indisponibilidades" type="object" string="Historial del recurso" invisible="not id"/>
+                    <button name="action_archivar_plan" type="object" string="Archivar" invisible="not id or not active"/>
+                    <button name="action_reactivar_plan" type="object" string="Reactivar" invisible="not id or active"/>
+                </header>
                 <sheet>
                     <group>
                         <field name="strCodigo"/>
                         <field name="recurso_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="active"/>
+                        <field name="iNumeroIndisponibilidades" readonly="1"/>
                     </group>
                     <group>
                         <field name="strDescripcion"/>
@@ -35,6 +43,7 @@
                 <field name="strCodigo"/>
                 <field name="recurso_id"/>
                 <field name="strDescripcion"/>
+                <filter name="archivados" string="Archivados" domain="[('active','=',False)]"/>
                 <group expand="0" string="Agrupar por">
                     <filter name="por_recurso" string="Recurso" context="{'group_by': 'recurso_id'}"/>
                 </group>

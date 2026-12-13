@@ -1,0 +1,43 @@
+<templates xml:space="preserve">
+    <t t-name="owl.PlanPreventivoMantenimientoComponente">
+        <div class="o_action p-4 bg-light h-100 overflow-auto">
+            <h2 class="text-primary fw-bold">Gestor de mantenimiento preventivo</h2>
+            <p class="text-muted">Planes asociados a recursos</p>
+            <div class="d-flex gap-2 mb-3">
+                <input type="text" placeholder="Buscar..." class="form-control w-50" t-ref="search-input"/>
+                <button class="btn btn-outline-primary" t-on-click="buscar" t-att-disabled="state.cargando">Buscar / actualizar</button>
+                <button class="btn btn-primary" t-on-click="abrirListado">Abrir listado completo</button>
+            </div>
+            <p class="text-muted">Se muestran hasta 100 registros. Utiliza el listado completo para consultar todos.</p>
+            <p t-if="state.cargando">Cargando…</p>
+            <div class="card shadow-sm border-0 table-responsive">
+                <table class="table table-striped table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Código</th>
+                            <th>Recurso</th>
+                            <th>Actuación</th>
+                            <th>Historial de indisponibilidades</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="state.registros" t-as="r" t-key="r.id">
+                            <td class="align-middle" t-esc="r.strCodigo || &quot;—&quot;"/>
+                            <td class="align-middle" t-esc="r.recurso_id ? r.recurso_id[1] : &quot;—&quot;"/>
+                            <td class="align-middle" t-esc="r.strDescripcion || &quot;—&quot;"/>
+                            <td class="align-middle" t-esc="r.iNumeroIndisponibilidades"/>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary" t-on-click="() =&gt; this.abrirRegistro(r)">Abrir</button>
+                                <button class="btn btn-sm btn-outline-secondary ms-1" t-on-click="() =&gt; this.accionRelacionada(r)">Historial</button>
+                            </td>
+                        </tr>
+                        <tr t-if="!state.cargando &amp;&amp; !state.registros.length">
+                            <td colspan="5" class="text-center text-muted p-3">No hay registros.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </t>
+</templates>
