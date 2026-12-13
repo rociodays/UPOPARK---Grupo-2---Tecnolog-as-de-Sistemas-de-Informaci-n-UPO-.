@@ -99,9 +99,20 @@
         'views/mantenimiento_plan_preventivo_views.xml',
         'views/menu.xml',
         'views/mantenimiento_menu.xml',
+        'demo/demo.xml', 
+        'demo/upopark.tipo_vehiculo.csv', 
+        'demo/upopark.color_vehiculo.csv', 
+        'demo/upopark.motivo_restriccion.csv', 
+        'demo/upopark.estado_reserva.csv', 
+        'demo/upopark.politica_reserva.csv',
+        'demo/upopark.vehiculo.csv', 
+        'demo/upopark.restriccion_acceso.csv', 
+        'demo/upopark.reserva.csv', 
+        'demo/upopark.historial_reserva.csv', 
+        'demo/upopark.cancelacion_reserva.csv',
     ],
     'demo': [
-        'demo/demo.xml',
+        
     ],
     'assets': {
         'web.assets_backend': [
