@@ -101,7 +101,8 @@ class Reserva(models.Model):
     #Regla Negocio 3
 
     @api.model
-    def extender_reserva(self, reserva, horas_extra):
+    def extender_reserva(self, reserva_id, horas_extra):
+        reserva = self.browse(reserva_id)
         reserva.ensure_one()
         if horas_extra and horas_extra > 0 and reserva.fecha_fin:
             nueva_fin = fields.Datetime.add(reserva.fecha_fin, hours=horas_extra)

@@ -104,4 +104,9 @@
       <p>Crea la primera reserva en el sistema</p>
     </field>
   </record>
+
+  <record id="action_owl_ReservaComponente_js" model="ir.actions.client">
+    <field name="name">Consola de Reservas</field>
+    <field name="tag">owl.action_ReservaComponente_js</field>
+  </record>
 </odoo>

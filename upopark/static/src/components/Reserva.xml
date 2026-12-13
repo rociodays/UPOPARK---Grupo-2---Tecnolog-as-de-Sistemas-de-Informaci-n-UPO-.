@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.ReservaComponente" owl="1">
+        <div class="ReservaComponente-container">
+
+            <div class="row mx-2 mt-3">
+                <div class="col-lg-6 offset-lg-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Buscar por referencia (RES-...)..." t-ref="search-input" t-on-keyup="searchReservas"/>
+                        <button class="btn btn-outline-primary" t-on-click="searchReservas">Search</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row m-2">
+                <div class="col">
+                    <table class="table table-striped table-hover border">
+                        <thead>
+                            <tr>
+                                <th scope="col">Referencia</th>
+                                <th scope="col">Vehiculo</th>
+                                <th scope="col">Plaza</th>
+                                <th scope="col">Inicio</th>
+                                <th scope="col">Fin</th>
+                                <th scope="col" class="text-center">Duracion</th>
+                                <th scope="col" class="text-center">Estado</th>
+                                <th scope="col" class="text-center">Vigencia</th>
+                                <th scope="col">Ampliar tiempo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="state.reservaList" t-as="reserva" t-key="reserva.id">
+                                <td class="align-middle">
+                                    <span class="fw-bold" t-esc="reserva.name"/>
+                                </td>
+                                <td class="align-middle">
+                                    <span t-esc="reserva.vehiculo_id ? reserva.vehiculo_id[1] : '-'"/>
+                                </td>
+                                <td class="align-middle">
+                                    <span t-esc="reserva.plaza_id ? reserva.plaza_id[1] : '-'"/>
+                                </td>
+                                <td class="align-middle">
+                                    <span t-esc="reserva.fecha_inicio || '-'"/>
+                                </td>
+                                <td class="align-middle">
+                                    <span t-esc="reserva.fecha_fin || '-'"/>
+                                </td>
+                                <td class="align-middle text-center">
+                                    <span class="badge bg-primary" t-esc="(reserva.duracion || 0).toFixed(1) + ' h'"/>
+                                </td>
+                                <td class="align-middle text-center">
+                                    <span class="badge bg-info text-dark" t-esc="reserva.estado_reserva_id ? reserva.estado_reserva_id[1] : '-'"/>
+                                </td>
+                                <td class="align-middle text-center">
+                                    <span t-if="reserva.vigente" class="badge bg-success">Vigente</span>
+                                    <span t-if="!reserva.vigente" class="badge bg-secondary">No vigente</span>
+                                </td>
+                                <td class="align-middle">
+                                    <select class="form-select" t-on-change="(e) => this.extenderReserva(e, reserva)">
+                                        <option value="" selected="selected">Extender...</option>
+                                        <option value="1">+1 hora</option>
+                                        <option value="2">+2 horas</option>
+                                        <option value="3">+3 horas</option>
+                                        <option value="24">+24 horas</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </t>
+</templates>
