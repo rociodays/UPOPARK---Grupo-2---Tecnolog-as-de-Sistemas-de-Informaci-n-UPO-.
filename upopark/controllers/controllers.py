@@ -57,3 +57,70 @@ class UpoParkController(http.Controller):
             "<tr><th>Referencia</th><th>Entrada</th><th>Conector</th><th>Cargo</th><th>Duración</th></tr>"
             f"{filas or '<tr><td colspan=\"5\">No hay estancias activas</td></tr>'}</table>"
         )
+
+    @http.route('/upopark/estaciones', type='http', auth='public', website=False)
+    def estado_estaciones_ev(self, **kw):
+        estaciones = request.env['upopark.estacion_recarga'].sudo().search([])
+        filas = ''
+        for est in estaciones:
+            color = '#198754' if est.estado == 'operativa' else '#dc3545'
+            filas += (
+                f"<tr>"
+                f"<td><b>{est.name}</b></td>"
+                f"<td style='color:{color}; font-weight:bold;'>{est.estado.upper()}</td>"
+                f"<td>{est.num_conectores}</td>"
+                f"<td>{est.potencia_total_kw} kW</td>"
+                f"</tr>"
+            )
+        return (
+            "<h2>Estado de Estaciones de Recarga EV - UpoPark</h2>"
+            "<table border='1' cellpadding='8' style='border-collapse:collapse; font-family:sans-serif;'>"
+            "<tr style='background:#f1f3f5;'><th>Estación</th><th>Estado</th><th>Conectores</th><th>Potencia Total</th></tr>"
+            f"{filas or '<tr><td colspan=\"4\">No hay estaciones registradas</td></tr>'}</table>"
+        )
+
+    @http.route('/upopark/api/tarifas', type='http', auth='public', methods=['GET'], csrf=False)
+    def api_tarifas_json(self, **kw):
+        tarifas = request.env['upopark.tarifa'].sudo().search([])
+        datos = [{
+            'id': t.id,
+            'nombre': t.name,
+            'precio_kw': t.precio_kw,
+            'precio_minuto': t.precio_minuto,
+            'moneda': t.moneda_id.name or 'EUR',
+            'cargos_aplicados': t.num_cargos_aplicados,
+            'total_facturado': t.total_facturado,
+        } for t in tarifas]
+        return request.make_response(
+            json.dumps(datos, ensure_ascii=False),
+            headers=[('Content-Type', 'application/json; charset=utf-8')]
+        )
+
+    @http.route('/upopark/usuario/<string:dni>', type='http', auth='user', website=False)
+    def ficha_usuario_web(self, dni, **kw):
+        usuario = request.env['upopark.usuario'].sudo().search([('dni', '=', dni.strip().upper())], limit=1)
+        if not usuario:
+            return f"<h3>No se encontró ningún usuario con DNI {dni}</h3>"
+        return (
+            f"<h2>Portal de Usuario UpoPark</h2>"
+            f"<p><b>Nombre:</b> {usuario.name} ({usuario.dni})</p>"
+            f"<p><b>Email:</b> {usuario.email}</p>"
+            f"<p><b>Organización:</b> {usuario.organizacion_id.name or 'Sin organización'}</p>"
+            f"<p><b>Permisos vinculados:</b> {usuario.num_permisos} | "
+            f"<b>Sesiones EV:</b> {usuario.num_sesiones} ({usuario.total_kw_consumidos} kW)</p>"
+        )
+
+    @http.route('/upopark/api/puntos-acceso', type='http', auth='public', methods=['GET'], csrf=False)
+    def api_puntos_acceso_json(self, **kw):
+        puntos = request.env['upopark.punto_acceso'].sudo().search([])
+        datos = [{
+            'codigo': pa.name,
+            'ubicacion': pa.ubicacion,
+            'tipo': pa.tipo,
+            'estado': pa.estado_punto_acceso_id.name or 'Sin estado',
+            'permisos_activos': pa.num_permisos,
+        } for pa in puntos]
+        return request.make_response(
+            json.dumps(datos, ensure_ascii=False),
+            headers=[('Content-Type', 'application/json; charset=utf-8')]
+        )
