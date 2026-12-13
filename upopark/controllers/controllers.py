@@ -41,3 +41,19 @@ class UpoParkController(http.Controller):
             f"<p><b>Importe:</b> {cargo.importe} €</p>"
             f"<p><b>Estado:</b> {cargo.estado_cargo_id.estado}</p>"
         )
+
+    @http.route('/upopark/estancias/activas', type='http', auth='user', website=False)
+    def estancias_activas_web(self, **kw):
+        estancias = request.env['upopark.estancia'].sudo().search([('salida', '=', False)])
+        filas = ''.join(
+            f"<tr><td>{e.referencia}</td><td>{e.entrada}</td>"
+            f"<td>{e.conector_id.name or '-'}</td><td>{e.cargo_id.referencia}</td>"
+            f"<td>{e.obtener_minutos_estancia()} min</td></tr>"
+            for e in estancias
+        )
+        return (
+            "<h2>Estancias Activas en Campus — UpoPark</h2>"
+            "<table border='1' cellpadding='6'>"
+            "<tr><th>Referencia</th><th>Entrada</th><th>Conector</th><th>Cargo</th><th>Duración</th></tr>"
+            f"{filas or '<tr><td colspan=\"5\">No hay estancias activas</td></tr>'}</table>"
+        )
