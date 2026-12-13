@@ -145,7 +145,7 @@ class UpoParkController(http.Controller):
             f"{filas or '<tr><td colspan="3">No hay festivos ni eventos registrados</td></tr>'}</table>"
         )
 
-@http.route('/upopark/api/sanciones', type='http', auth='public', methods=['GET'], csrf=False)
+    @http.route('/upopark/api/sanciones', type='http', auth='public', methods=['GET'], csrf=False)
     def api_sanciones_json(self, **kw):
         sanciones = request.env['upopark.sancion'].sudo().search([])
         datos = [{
