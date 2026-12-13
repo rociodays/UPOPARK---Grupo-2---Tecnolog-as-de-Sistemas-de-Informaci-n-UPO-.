@@ -65,6 +65,7 @@
             sequence="30"
             groups="upopark.group_upopark_security"/>
 
+
   <!-- =================================================================== -->
   <!-- MI PARKING                                                          -->
   <!-- =================================================================== -->
@@ -191,10 +192,12 @@
   <menuitem id="menu_tipo_sancion" name="Tipos de Sanción" parent="cfg_sanciones" action="action_tipo_sancion" sequence="10"/>
   <menuitem id="menu_tipo_infraccion" name="Tipos de Infracción" parent="cfg_sanciones" action="action_tipo_infraccion" sequence="20"/>
   <menuitem id="motivo_restriccion_menu" name="Motivos de Restricción" parent="cfg_sanciones" action="motivo_restriccion_list_action" sequence="30"/>
+  <menuitem name="Motivos Restricción OWL" id="motivo_restriccion_menu_owl" parent="cfg_sanciones" groups="upopark.group_upopark_manager" action="action_owl_MotivoRestriccionComponente_js"/>
 
   <menuitem id="cfg_general" name="General y soporte" parent="menu_configuracion" sequence="60"/>
   <menuitem id="menu_tipo_doc" name="Tipos de Documento" parent="cfg_general" action="tipo_doc_list_action" sequence="10"/>
   <menuitem id="estado_reserva_menu" name="Estados de Reserva" parent="cfg_general" action="estado_reserva_list_action" sequence="20"/>
+  <menuitem name="Estados Reserva OWL" id="estado_reserva_menu_owl" parent="cfg_general" groups="upopark.group_upopark_manager" action="action_owl_EstadoReservaComponente_js"/>
   <menuitem id="estado_estancia_menu" name="Estados de Estancia" parent="cfg_general" action="estado_estancia_list_action" sequence="30"/>
   <menuitem id="menu_prioridad" name="Prioridades" parent="cfg_general" action="prioridad_list_action" sequence="40"/>
 </odoo>

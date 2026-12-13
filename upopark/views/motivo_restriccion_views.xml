@@ -61,4 +61,9 @@
       <p>Crea el primer motivo de restriccion en el sistema</p>
     </field>
   </record>
+
+  <record id="action_owl_MotivoRestriccionComponente_js" model="ir.actions.client">
+    <field name="name">Gestor de Motivos de Restriccion</field>
+    <field name="tag">owl.action_MotivoRestriccionComponente_js</field>
+  </record>
 </odoo>
