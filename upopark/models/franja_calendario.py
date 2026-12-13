@@ -58,4 +58,55 @@ class FranjaCalendario(models.Model):
                 if h1 >= h2:
                     raise ValidationError('La hora de inicio debe ser anterior a la hora de fin.')
             except ValueError:
-                raise ValidationError('El formato de las horas debe ser HH:MM (ejemplo: 08:30).')
+                raise ValidationError('El formato debe ser HH:MM.')
+
+    @api.constrains('hora_desde', 'hora_hasta')
+    def _check_horas_iguales(self):
+        for record in self:
+            if record.hora_desde == record.hora_hasta:
+                raise ValidationError('La hora de inicio y fin no pueden ser idénticas.')
+
+    @api.constrains('duracion_horas')
+    def _check_duracion_positiva(self):
+        for record in self:
+            if record.duracion_horas <= 0:
+                raise ValidationError('La duración debe ser mayor a 0 horas.')
+
+    @api.constrains('calendario_id')
+    def _check_calendario_activo(self):
+        for record in self:
+            if record.calendario_id and not record.calendario_id.activo:
+                raise ValidationError('No puedes añadir franjas a un calendario inactivo.')
+
+    @api.constrains('hora_desde')
+    def _check_formato_hora_desde(self):
+        for record in self:
+            if record.hora_desde:
+                try:
+                    datetime.strptime(record.hora_desde, '%H:%M')
+                except ValueError:
+                    raise ValidationError('Formato incorrecto en Hora Desde. Use HH:MM.')
+
+    @api.model
+    def cambiar_hora_inicio(self, franja_id, nueva_hora):
+        franja = self.browse(franja_id)
+        if franja.exists():
+            franja.write({'hora_desde': nueva_hora})
+
+    @api.model
+    def eliminar_franja_seguro(self, franja_id):
+        franja = self.browse(franja_id)
+        if not franja.exists():
+            raise ValidationError('La franja no existe.')
+        franja.unlink()
+
+    @api.model
+    def obtener_duracion_total_calendario(self, calendario_id):
+        franjas = self.search([('calendario_id', '=', calendario_id)])
+        return sum(franjas.mapped('duracion_horas'))
+
+    @api.model
+    def cambiar_dia_semana(self, franja_id, nuevo_dia):
+        franja = self.browse(franja_id)
+        if franja.exists():
+            franja.write({'dia_semana': nuevo_dia})
