@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.SesionRecargaComponente">
+        <div class="o_action p-4 bg-light h-100 overflow-auto">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h2 class="text-primary fw-bold mb-0">Consola de Sesiones de Recarga EV</h2>
+                    <p class="text-muted mb-0">Total energía suministrada en vista: <strong class="text-success"><t t-esc="totalKwh"/> kWh</strong></p>
+                </div>
+                <button class="btn btn-success" t-on-click="abrirModal">+ Registrar Recarga</button>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Buscar por referencia SES-..." t-ref="search-input" t-on-keyup="buscar"/>
+                        <button class="btn btn-outline-primary" t-on-click="buscar">Buscar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Referencia</th>
+                                <th>Fecha y Hora</th>
+                                <th>Usuario</th>
+                                <th>Conector</th>
+                                <th class="text-center">Consumo</th>
+                                <th class="text-center">Duración Est.</th>
+                                <th class="text-end">Facturado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="state.sesiones" t-as="ses" t-key="ses.id">
+                                <td class="fw-bold" t-esc="ses.name"/>
+                                <td t-esc="ses.fecha"/>
+                                <td t-esc="ses.usuario_id ? ses.usuario_id[1] : '-'"/>
+                                <td t-esc="ses.conector_id ? ses.conector_id[1] : '-'"/>
+                                <td class="text-center"><span class="badge bg-primary"><t t-esc="ses.kw_consumidos"/> kWh</span></td>
+                                <td class="text-center"><t t-esc="ses.duracion_estimada_min.toFixed(1)"/> min</td>
+                                <td class="text-end fw-bold"><t t-esc="ses.importe_facturado.toFixed(2)"/> €</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div t-if="state.showModal" class="modal d-block" style="background: rgba(0,0,0,0.5);">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Registrar Nueva Sesión de Recarga</h5>
+                            <button type="button" class="btn-close" t-on-click="() => state.showModal = false"/>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-2">
+                                <label class="form-label">Referencia</label>
+                                <input type="text" class="form-control" t-model="state.form.name"/>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label">Usuario</label>
+                                <select class="form-select" t-model="state.form.usuario_id">
+                                    <t t-foreach="state.usuarios" t-as="u" t-key="u.id">
+                                        <option t-att-value="u.id"><t t-esc="u.name"/> (<t t-esc="u.dni"/>)</option>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label">Conector</label>
+                                <select class="form-select" t-model="state.form.conector_id">
+                                    <t t-foreach="state.conectores" t-as="c" t-key="c.id">
+                                        <option t-att-value="c.id"><t t-esc="c.name"/></option>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label">Energía Consumida (kWh)</label>
+                                <input type="number" step="0.5" class="form-control" t-model="state.form.kw_consumidos"/>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" t-on-click="() => state.showModal = false">Cerrar</button>
+                            <button class="btn btn-primary" t-on-click="registrarSesion">Registrar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

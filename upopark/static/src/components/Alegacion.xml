@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.AlegacionComponente">
+        <div class="o_action p-4 bg-light h-100 overflow-auto">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h2 class="text-primary fw-bold mb-0">Bandeja de Tramitación de Alegaciones</h2>
+                    <p class="text-muted mb-0">Revisión y resolución rápida de recursos presentados por usuarios</p>
+                </div>
+                <div class="btn-group">
+                    <button t-attf-class="btn #{state.filtroEstado === 'todos' ? 'btn-primary' : 'btn-outline-primary'}"
+                            t-on-click="() => this.cambiarFiltro('todos')">Todas</button>
+                    <button t-attf-class="btn #{state.filtroEstado === 'pendiente' ? 'btn-warning' : 'btn-outline-warning'}"
+                            t-on-click="() => this.cambiarFiltro('pendiente')">Pendientes</button>
+                    <button t-attf-class="btn #{state.filtroEstado === 'resuelta' ? 'btn-success' : 'btn-outline-success'}"
+                            t-on-click="() => this.cambiarFiltro('resuelta')">Resueltas</button>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Nº Registro</th>
+                                <th>Usuario</th>
+                                <th>Argumento</th>
+                                <th class="text-center">Caracteres</th>
+                                <th class="text-center">Estado</th>
+                                <th class="text-end">Resolución</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="state.alegaciones" t-as="alg" t-key="alg.id">
+                                <td class="fw-bold align-middle" t-esc="alg.name"/>
+                                <td class="align-middle" t-esc="alg.usuario_id ? alg.usuario_id[1] : '-'"/>
+                                <td class="align-middle" style="max-width: 350px;" t-esc="alg.argumento"/>
+                                <td class="text-center align-middle"><span class="badge bg-light text-dark border" t-esc="alg.longitud_argumento"/></td>
+                                <td class="text-center align-middle">
+                                    <span t-if="alg.estado === 'pendiente'" class="badge bg-warning text-dark">Pendiente</span>
+                                    <span t-else="" class="badge bg-success">Resuelta</span>
+                                </td>
+                                <td class="text-end align-middle">
+                                    <button t-if="alg.estado === 'pendiente'" class="btn btn-sm btn-success"
+                                            t-on-click="() => this.cambiarEstadoAlegacion(alg, 'resuelta')">
+                                        Marcar Resuelta
+                                    </button>
+                                    <button t-else="" class="btn btn-sm btn-outline-secondary"
+                                            t-on-click="() => this.cambiarEstadoAlegacion(alg, 'pendiente')">
+                                        Reabrir
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

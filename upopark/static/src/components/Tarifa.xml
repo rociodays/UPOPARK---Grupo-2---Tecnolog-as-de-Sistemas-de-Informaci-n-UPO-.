@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.TarifaComponente">
+        <div class="o_action p-4 bg-light h-100 overflow-auto">
+            <h2 class="text-primary fw-bold mb-1">Gestión de Tarifas y Simulador de Facturación</h2>
+            <p class="text-muted mb-4">Edición directa de precios por kWh/minuto y cálculo dinámico de recargas</p>
+
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-white fw-bold">Tarifas Vigentes en Campus</div>
+                        <div class="card-body p-0">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Tarifa</th>
+                                        <th>Precio kW (€)</th>
+                                        <th>Precio Minuto (€)</th>
+                                        <th class="text-center">Usos</th>
+                                        <th class="text-end">Total Facturado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="state.tarifas" t-as="tar" t-key="tar.id">
+                                        <td class="fw-bold align-middle" t-esc="tar.name"/>
+                                        <td style="width: 140px;">
+                                            <input type="number" step="0.01" class="form-control form-control-sm"
+                                                   t-att-value="tar.precio_kw"
+                                                   t-on-change="(e) => this.actualizarPrecioKw(tar, e.target.value)"/>
+                                        </td>
+                                        <td class="align-middle"><t t-esc="tar.precio_minuto.toFixed(2)"/> €/min</td>
+                                        <td class="text-center align-middle"><span class="badge bg-secondary" t-esc="tar.num_cargos_aplicados"/></td>
+                                        <td class="text-end align-middle fw-bold text-success"><t t-esc="tar.total_facturado.toFixed(2)"/> €</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card shadow-sm border-primary">
+                        <div class="card-header bg-primary text-white fw-bold">Simulador de Coste EV</div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label">Seleccionar Tarifa</label>
+                                <select class="form-select" t-model="state.simTarifaId">
+                                    <t t-foreach="state.tarifas" t-as="t" t-key="t.id">
+                                        <option t-att-value="t.id" t-esc="t.name"/>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Energía a cargar (kWh)</label>
+                                <input type="number" class="form-control" t-model="state.simKw"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Tiempo estacionado (minutos)</label>
+                                <input type="number" class="form-control" t-model="state.simMinutos"/>
+                            </div>
+                            <div class="alert alert-info text-center mb-0">
+                                <div class="small text-uppercase fw-bold">Importe Estimado</div>
+                                <div class="display-6 fw-bold"><t t-esc="costeSimulado"/> €</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

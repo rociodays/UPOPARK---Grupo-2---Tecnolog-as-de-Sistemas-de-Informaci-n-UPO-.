@@ -30,6 +30,31 @@
     <field name="domain">[('estado_cargo_id.estado', '=', 'pendiente')]</field>
   </record>
 
+  <record id="action_owl_estacion_recarga" model="ir.actions.client">
+    <field name="name">OWL · Estaciones EV</field>
+    <field name="tag">owl.action_EstacionRecargaComponente_js</field>
+  </record>
+
+  <record id="action_owl_conector" model="ir.actions.client">
+    <field name="name">OWL · Monitor Conectores</field>
+    <field name="tag">owl.action_ConectorComponente_js</field>
+  </record>
+
+  <record id="action_owl_sesion_recarga" model="ir.actions.client">
+    <field name="name">OWL · Sesiones de Recarga</field>
+    <field name="tag">owl.action_SesionRecargaComponente_js</field>
+  </record>
+
+  <record id="action_owl_tarifa" model="ir.actions.client">
+    <field name="name">OWL · Tarifas y Simulador</field>
+    <field name="tag">owl.action_TarifaComponente_js</field>
+  </record>
+
+  <record id="action_owl_alegacion" model="ir.actions.client">
+    <field name="name">OWL · Bandeja Alegaciones</field>
+    <field name="tag">owl.action_AlegacionComponente_js</field>
+  </record>
+
   <!-- =================================================================== -->
   <!-- MENÚ PRINCIPAL Y PANELES INTERACTIVOS OWL                           -->
   <!-- =================================================================== -->
