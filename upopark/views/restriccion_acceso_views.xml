@@ -81,4 +81,9 @@
       <p>Crea la primera restriccion de acceso</p>
     </field>
   </record>
+
+  <record id="action_owl_RestriccionAccesoComponente_js" model="ir.actions.client">
+    <field name="name">Monitor de Restricciones de Acceso</field>
+    <field name="tag">owl.action_RestriccionAccesoComponente_js</field>
+  </record>
 </odoo>

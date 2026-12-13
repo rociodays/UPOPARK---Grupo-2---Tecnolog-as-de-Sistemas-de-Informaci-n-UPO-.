@@ -129,6 +129,7 @@
   <menuitem id="menu_alegaciones_pendientes" name="Alegaciones pendientes" parent="menu_sanciones" action="action_alegacion_pendientes" sequence="40"/>
   <menuitem id="menu_resolucion_alegacion" name="Resoluciones de Alegación" parent="menu_sanciones" action="action_resolucion_alegacion" sequence="50"/>
   <menuitem id="restriccion_acceso_menu" name="Restricciones de Acceso" parent="menu_sanciones" action="restriccion_acceso_list_action" sequence="60"/>
+  <menuitem name="Restricciones Acceso OWL" id="restriccion_acceso_menu_owl" parent="menu_sanciones" groups="upopark.group_upopark_security" action="action_owl_RestriccionAccesoComponente_js"/>
   <menuitem id="permisodeacceso_menu" name="Permisos de Acceso" parent="menu_sanciones" action="permisodeacceso_list_action" sequence="70"/>
 
   <!-- =================================================================== -->

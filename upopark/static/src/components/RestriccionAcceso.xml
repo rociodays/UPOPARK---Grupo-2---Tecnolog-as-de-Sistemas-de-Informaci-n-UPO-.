@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.RestriccionAccesoComponente" owl="1">
+        <div class="RestriccionAccesoComponente-container">
+
+            <div class="row mx-2 mt-3">
+                <div class="col-lg-6 offset-lg-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Buscar por matrícula..." t-ref="search-input" t-on-keyup="searchRestricciones"/>
+                        <button class="btn btn-outline-primary" t-on-click="searchRestricciones">Buscar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row m-2">
+                <div class="col">
+                    <table class="table table-striped table-hover border">
+                        <thead>
+                            <tr>
+                                <th scope="col">Matricula</th>
+                                <th scope="col">Vehiculo</th>
+                                <th scope="col">Motivo</th>
+                                <th scope="col">Inicio</th>
+                                <th scope="col">Fin</th>
+                                <th scope="col" class="text-center">Duracion</th>
+                                <th scope="col" class="text-center">Estado</th>
+                                <th scope="col" class="text-end"> </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="state.restriccionList" t-as="restriccion" t-key="restriccion.id">
+                                <td class="align-middle">
+                                    <span class="fw-bold" t-esc="restriccion.name"/>
+                                </td>
+                                <td class="align-middle">
+                                    <span t-esc="restriccion.vehiculo_id ? restriccion.vehiculo_id[1] : '-'"/>
+                                </td>
+                                <td class="align-middle">
+                                    <span t-esc="restriccion.motivo_restriccion_id ? restriccion.motivo_restriccion_id[1] : '-'"/>
+                                </td>
+                                <td class="align-middle">
+                                    <span t-esc="restriccion.fecha_inicio || '-'"/>
+                                </td>
+                                <td class="align-middle">
+                                    <span t-esc="restriccion.fecha_fin || '-'"/>
+                                </td>
+                                <td class="align-middle text-center">
+                                    <span class="badge bg-primary" t-esc="(restriccion.duracion || 0).toFixed(1) + ' h'"/>
+                                </td>
+                                <td class="align-middle text-center">
+                                    <span t-if="restriccion.activo" class="badge bg-danger">Activa</span>
+                                    <span t-if="!restriccion.activo" class="badge bg-secondary">Inactiva</span>
+                                </td>
+                                <td class="align-middle text-end">
+                                    <button class="btn btn-danger" t-on-click="() => this.deleteRestriccion(restriccion)">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </t>
+</templates>
