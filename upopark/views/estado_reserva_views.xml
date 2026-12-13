@@ -61,4 +61,9 @@
       <p>Crea el primer estado de reserva en el sistema</p>
     </field>
   </record>
+
+  <record id="action_owl_EstadoReservaComponente_js" model="ir.actions.client">
+    <field name="name">Gestor de Estados de Reserva</field>
+    <field name="tag">owl.action_EstadoReservaComponente_js</field>
+  </record>
 </odoo>

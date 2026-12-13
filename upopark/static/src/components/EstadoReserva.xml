@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.EstadoReservaComponente" owl="1">
+        <div class="EstadoReservaComponente-container">
+
+            <div class="row mx-2 mt-3">
+                <div class="col-lg-6">
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalEstadoReserva" t-on-click="addEstado">New</button>
+                </div>
+                <div class="col-lg-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Buscar por estado o descripción..." t-ref="search-input" t-on-keyup="searchEstados"/>
+                        <button class="btn btn-outline-primary" t-on-click="searchEstados">Search</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row m-2">
+                <div class="col">
+                    <table class="table table-striped table-hover border">
+                        <thead>
+                            <tr>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Descripción</th>
+                                <th scope="col" class="text-center">Nº Reservas</th>
+                                <th scope="col" class="text-center">Situacion</th>
+                                <th scope="col"> </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="state.estadoList" t-as="estado" t-key="estado.id">
+                                <td class="align-middle">
+                                    <span class="fw-bold" t-esc="getNombreEstado(estado.name)" />
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control" t-att-value="estado.descripcion || ''" t-on-change="(e)=>this.updateDescripcion(e, estado)"/>
+                                </td>
+                                <td class="align-middle text-center">
+                                    <span class="badge bg-secondary" t-esc="estado.nReservas" />
+                                </td>
+                                <td class="align-middle text-center">
+                                    <span t-if="estado.bActivo" class="badge bg-success">En uso</span>
+                                    <span t-if="!estado.bActivo" class="badge bg-light text-dark border">Sin uso</span>
+                                </td>
+                                <td class="align-middle text-end">
+                                    <button class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#modalEstadoReserva" t-on-click="()=>this.editEstado(estado)">Edit</button>
+                                    <button class="btn btn-danger" t-on-click="()=>this.deleteEstado(estado)">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Modal -->
+            <div class="modal fade" id="modalEstadoReserva" tabindex="-1" aria-labelledby="modalEstadoReservaLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="modalEstadoReservaLabel">
+                                <t t-if="!state.isEdit">Añadir estado de reserva</t>
+                                <t t-if="state.isEdit">Editar estado de reserva</t>
+                            </h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3 row">
+                                <label class="col-sm-3 col-form-label">Estado</label>
+                                <div class="col-sm-9">
+                                    <select class="form-select" id="name" t-model="state.estado.name">
+                                        <option value="borrador">Borrador</option>
+                                        <option value="confirmada">Confirmada</option>
+                                        <option value="activa">Activa</option>
+                                        <option value="finalizada">Finalizada</option>
+                                        <option value="cancelada">Cancelada</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 row">
+                                <label class="col-sm-3 col-form-label">Descripcion</label>
+                                <div class="col-sm-9">
+                                    <input type="text" class="form-control" id="descripcion" placeholder="Entre 5 y 250 caracteres..." t-model="state.estado.descripcion"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                            <button type="button" class="btn btn-primary" t-on-click="saveEstado">Guardar cambios</button>
+                        </div>
+                    </div>
+                </div>
+            </div>  <!-- /modal -->
+
+        </div>
+    </t>
+</templates>
