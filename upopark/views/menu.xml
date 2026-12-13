@@ -80,6 +80,31 @@
     <field name="tag">owl.action_PlazoPagoComponente_js</field>
   </record>
 
+  <record id="action_tickets_kpi" model="ir.actions.client">
+    <field name="name">KPI Tickets</field>
+    <field name="tag">upopark.tickets_kpi</field>
+  </record>
+  
+  <record id="action_sensores_kpi" model="ir.actions.client">
+    <field name="name">KPI Sensores Inactivos</field>
+    <field name="tag">upopark.sensores_kpi</field>
+  </record>
+  
+  <record id="action_prioridades_panel" model="ir.actions.client">
+    <field name="name">Panel Prioridades</field>
+    <field name="tag">upopark.prioridades_panel</field>
+  </record>
+  
+  <record id="action_mensajes_panel" model="ir.actions.client">
+    <field name="name">Últimos Mensajes</field>
+    <field name="tag">upopark.mensajes_panel</field>
+  </record>
+  
+  <record id="action_calendarios_panel" model="ir.actions.client">
+    <field name="name">Panel Calendarios</field>
+    <field name="tag">upopark.calendarios_panel</field>
+  </record>
+
   <!-- =================================================================== -->
   <!-- MENÚ PRINCIPAL Y PANELES INTERACTIVOS OWL                           -->
   <!-- =================================================================== -->
@@ -133,6 +158,7 @@
   <!-- APARCAMIENTOS Y PLAZAS                                              -->
   <!-- =================================================================== -->
   <menuitem id="menu_aparcamientos" name="Aparcamientos y plazas" parent="main_upopark_menu" sequence="20" groups="upopark.group_upopark_user"/>
+  <menuitem id="menu_sensores_kpi" name="KPI Sensores Inactivos (OWL)" parent="menu_aparcamientos" action="action_sensores_kpi" sequence="60" groups="upopark.group_upopark_user"/>
   <menuitem id="aparcamiento_menu" name="Aparcamientos" parent="menu_aparcamientos" action="aparcamiento_list_action" sequence="10"/>
   <menuitem id="plaza_menu" name="Plazas" parent="menu_aparcamientos" action="plaza_list_action" sequence="20"/>
   <menuitem id="bloqueo_plaza_menu" name="Bloqueos de Plaza" parent="menu_aparcamientos" action="bloqueo_plaza_list_action" sequence="30"/>
@@ -143,6 +169,7 @@
   <!-- CALENDARIO Y EVENTOS                                                -->
   <!-- =================================================================== -->
   <menuitem id="menu_operaciones" name="Calendario y eventos" parent="main_upopark_menu" sequence="30" groups="upopark.group_upopark_user"/>
+  <menuitem id="menu_calendarios_panel" name="Panel Calendarios (OWL)" parent="menu_operaciones" action="action_calendarios_panel" sequence="50" groups="upopark.group_upopark_user"/>
   <menuitem id="menu_calendario" name="Calendarios" parent="menu_operaciones" action="calendario_list_action" sequence="10"/>
   <menuitem id="menu_franja_calendario" name="Franjas de Calendario" parent="menu_operaciones" action="franja_calendario_list_action" sequence="20"/>
   <menuitem id="menu_festivo" name="Festivos" parent="menu_operaciones" action="action_festivo" sequence="30"/>
@@ -196,6 +223,9 @@
   <menuitem id="menu_soporte_usuario" name="Soporte al usuario" parent="main_upopark_menu" sequence="80" groups="upopark.group_upopark_support"/>
   <menuitem id="menu_ticket_soporte" name="Tickets" parent="menu_soporte_usuario" action="ticket_soporte_list_action" sequence="10"/>
   <menuitem id="menu_mensaje_ticket" name="Mensajes de Ticket" parent="menu_soporte_usuario" action="mensaje_ticket_list_action" sequence="20"/>
+  <menuitem id="menu_tickets_kpi" name="KPI Tickets (OWL)" parent="menu_soporte_usuario" action="action_tickets_kpi" sequence="30" groups="upopark.group_upopark_support"/>
+  <menuitem id="menu_mensajes_panel" name="Últimos Mensajes (OWL)" parent="menu_soporte_usuario" action="action_mensajes_panel" sequence="40" groups="upopark.group_upopark_support"/>
+  <menuitem id="menu_prioridades_panel" name="Panel Prioridades (OWL)" parent="menu_soporte_usuario" action="action_prioridades_panel" sequence="50" groups="upopark.group_upopark_support"/>
 
   <!-- =================================================================== -->
   <!-- CONFIGURACIÓN                                                       -->
