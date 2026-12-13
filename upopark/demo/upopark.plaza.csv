@@ -1,0 +1,6 @@
+id,codigo,longitud,anchura,plaza_bloqueo_plaza/id ,plaza_aparcamiento/id,plaza_estado_conservacion/id ,tipo_plaza_id/id 
+plaza1,plaza1,4,2,,aparcamiento1,optimo,normal
+plaza2,plaza2,2,1,,aparcamiento1,mejorable,normal
+plaza3,plaza3,4,2,,aparcamiento2,optimo,adaptada
+plaza4,plaza4,2,1,,aparcamiento2,inusable,normal
+plaza5,plaza5,4,2,,aparcamiento3,dañado,normal

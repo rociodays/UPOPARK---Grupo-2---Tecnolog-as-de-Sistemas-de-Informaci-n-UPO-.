@@ -1,0 +1,3 @@
+id,referencia,inicio,fin,activo,,,aparcamiento_zona/id,aparcamiento_campus/id,aparcamiento_plaza/id
+bloqueo1,bloqueo1,2026-08-12 09:00:00,,True,,,campus1,zona1,"plaza1,plaza2"
+bloqueo2,bloqueo2,2026-10-06 12:00:00,2026-11-08 12:00:00,False,,,campus1,zona2,"plaza4,plaza5"

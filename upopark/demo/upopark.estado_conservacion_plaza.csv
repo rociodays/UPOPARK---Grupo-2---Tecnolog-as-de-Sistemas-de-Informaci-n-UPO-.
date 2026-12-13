@@ -1,0 +1,5 @@
+id,estado,activo,plaza_ids/id
+optimo,�ptimo,True,"plaza1,plaza3"
+mejorable,Mejorable,True,plaza2
+da�ado,Danyado,True,plaza5
+inusable,Inusable,False,plaza4

@@ -105,6 +105,31 @@
     <field name="tag">upopark.calendarios_panel</field>
   </record>
 
+  <record id="action_owl_AparcamientoComponente_js" model="ir.actions.client">
+    <field name="name">Gestor OWL de Aparcamientos</field>
+    <field name="tag">owl.action_AparcamientoComponente_js</field>
+  </record>
+
+  <record id="action_owl_PlazaComponente_js" model="ir.actions.client">
+    <field name="name">Gestor OWL de Plazas</field>
+    <field name="tag">owl.action_PlazaComponente_js</field>
+  </record>
+
+  <record id="action_owl_CampusZonaComponente_js" model="ir.actions.client">
+    <field name="name">Gestor OWL de Campus y Zonas</field>
+    <field name="tag">owl.action_CampusZonaComponente_js</field>
+  </record>
+
+  <record id="action_owl_BloqueoPlazaComponente_js" model="ir.actions.client">
+    <field name="name">Gestor OWL de Bloqueos de Plaza</field>
+    <field name="tag">owl.action_BloqueoPlazaComponente_js</field>
+  </record>
+
+  <record id="action_owl_CatalogosParkingComponente_js" model="ir.actions.client">
+    <field name="name">Catálogos OWL de Parking</field>
+    <field name="tag">owl.action_CatalogosParkingComponente_js</field>
+  </record>
+
   <!-- =================================================================== -->
   <!-- MENÚ PRINCIPAL Y PANELES INTERACTIVOS OWL                           -->
   <!-- =================================================================== -->
@@ -140,6 +165,40 @@
             sequence="30"
             groups="upopark.group_upopark_security"/>
 
+  <menuitem id="menu_owl_aparcamientos"
+            name="Aparcamientos mediante OWL"
+            parent="menu_aparcamientos"
+            action="action_owl_AparcamientoComponente_js"
+            sequence="11"
+            groups="upopark.group_upopark_user"/>
+
+  <menuitem id="menu_owl_plazas"
+            name="Plazas mediante OWL"
+            parent="menu_aparcamientos"
+            action="action_owl_PlazaComponente_js"
+            sequence="21"
+            groups="upopark.group_upopark_user"/>
+
+  <menuitem id="menu_owl_campus_zonas"
+            name="Campus y Zonas mediante OWL"
+            parent="menu_aparcamientos"
+            action="action_owl_CampusZonaComponente_js"
+            sequence="25"
+            groups="upopark.group_upopark_user"/>
+
+  <menuitem id="menu_owl_bloqueos_plaza"
+            name="Bloqueos de Plaza mediante OWL"
+            parent="menu_aparcamientos"
+            action="action_owl_BloqueoPlazaComponente_js"
+            sequence="31"
+            groups="upopark.group_upopark_user"/>
+
+  <menuitem id="menu_owl_catalogos_parking"
+            name="Tipos de Plaza mediante OWL"
+            parent="menu_aparcamientos"
+            action="action_owl_CatalogosParkingComponente_js"
+            sequence="50"
+            groups="upopark.group_upopark_user"/>
 
   <!-- =================================================================== -->
   <!-- MI PARKING                                                          -->
@@ -158,12 +217,12 @@
   <!-- APARCAMIENTOS Y PLAZAS                                              -->
   <!-- =================================================================== -->
   <menuitem id="menu_aparcamientos" name="Aparcamientos y plazas" parent="main_upopark_menu" sequence="20" groups="upopark.group_upopark_user"/>
-  <menuitem id="menu_sensores_kpi" name="KPI Sensores Inactivos (OWL)" parent="menu_aparcamientos" action="action_sensores_kpi" sequence="60" groups="upopark.group_upopark_user"/>
   <menuitem id="aparcamiento_menu" name="Aparcamientos" parent="menu_aparcamientos" action="aparcamiento_list_action" sequence="10"/>
   <menuitem id="plaza_menu" name="Plazas" parent="menu_aparcamientos" action="plaza_list_action" sequence="20"/>
   <menuitem id="bloqueo_plaza_menu" name="Bloqueos de Plaza" parent="menu_aparcamientos" action="bloqueo_plaza_list_action" sequence="30"/>
   <menuitem id="menu_bloqueos_activos" name="Bloqueos activos" parent="menu_aparcamientos" action="action_bloqueo_activos" sequence="40"/>
   <menuitem id="menu_resumen_diario" name="Resúmenes Diarios" parent="menu_aparcamientos" action="resumen_diario_list_action" sequence="50"/>
+  <menuitem id="menu_sensores_kpi" name="KPI Sensores Inactivos (OWL)" parent="menu_aparcamientos" action="action_sensores_kpi" sequence="61" groups="upopark.group_upopark_user"/>
 
   <!-- =================================================================== -->
   <!-- CALENDARIO Y EVENTOS                                                -->
@@ -185,6 +244,7 @@
   <menuitem id="puntodeacceso_menu" name="Puntos de Acceso" parent="menu_infraestructura" action="puntodeacceso_list_action" sequence="40"/>
   <menuitem id="menu_sensor_ocupacion" name="Sensores de Ocupación" parent="menu_infraestructura" action="sensor_ocupacion_list_action" sequence="50"/>
   <menuitem id="menu_recurso" name="Recursos" parent="menu_infraestructura" action="action_recurso" sequence="60"/>
+  <menuitem id="menu_sensores_kpi" name="KPI Sensores Inactivos (OWL)" parent="menu_aparcamientos" action="action_sensores_kpi" sequence="61" groups="upopark.group_upopark_user"/>
 
   <!-- =================================================================== -->
   <!-- FACTURACIÓN                                                         -->

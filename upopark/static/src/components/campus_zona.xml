@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.CampusZonaComponente" owl="1">
+        <div class="CampusZonaComponente-container p-3">
+            <h4 class="mb-3">Campus Universitarios</h4>
+            <div class="row g-2 mb-3">
+                <div class="col-md-2"><input type="text" class="form-control" placeholder="Código" t-model="state.campusForm.codigo"/></div>
+                <div class="col-md-3"><input type="text" class="form-control" placeholder="Nombre campus" t-model="state.campusForm.nombre"/></div>
+                <div class="col-md-3"><input type="text" class="form-control" placeholder="Dirección" t-model="state.campusForm.direccion"/></div>
+                <div class="col-md-2">
+                    <select class="form-select" t-model="state.campusForm.campus_organizacion">
+                        <option value="">-- Organización --</option>
+                        <t t-foreach="state.organizacionList" t-as="o" t-key="o.id">
+                            <option t-att-value="o.id" t-esc="o.name"/>
+                        </t>
+                    </select>
+                </div>
+                <div class="col-md-2"><button class="btn btn-primary w-100" t-on-click="crearCampus">Añadir Campus</button></div>
+            </div>
+            <table class="table table-sm table-bordered mb-4">
+                <thead>
+                    <tr><th>Código</th><th>Nombre</th><th>Dirección</th><th>Coords</th><th>Organización</th><th class="text-center">Aparcamientos</th></tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="state.campusList" t-as="c" t-key="c.id">
+                        <td class="fw-bold" t-esc="c.codigo"/>
+                        <td t-esc="c.nombre"/>
+                        <td t-esc="c.direccion"/>
+                        <td><t t-esc="c.latitud"/>, <t t-esc="c.longitud"/></td>
+                        <td t-esc="c.campus_organizacion ? c.campus_organizacion[1] : '-'"/>
+                        <td class="text-center"><span class="badge bg-primary" t-esc="c.num_aparcamientos"/></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4 class="mb-3">Zonas y Niveles de Acceso</h4>
+            <div class="row g-2 mb-3">
+                <div class="col-md-2"><input type="text" class="form-control" placeholder="Código" t-model="state.zonaForm.codigo"/></div>
+                <div class="col-md-4"><input type="text" class="form-control" placeholder="Nombre zona" t-model="state.zonaForm.nombre"/></div>
+                <div class="col-md-4">
+                    <select class="form-select" t-model="state.zonaForm.zona_nivel_acceso">
+                        <option value="">-- Nivel de acceso --</option>
+                        <t t-foreach="state.nivelAccesoList" t-as="n" t-key="n.id">
+                            <option t-att-value="n.id">Nivel <t t-esc="n.nivel"/> - <t t-esc="n.descripcion"/></option>
+                        </t>
+                    </select>
+                </div>
+                <div class="col-md-2"><button class="btn btn-success w-100" t-on-click="crearZona">Añadir Zona</button></div>
+            </div>
+            <table class="table table-sm table-bordered">
+                <thead>
+                    <tr><th>Código</th><th>Nombre</th><th>Nivel de Acceso</th><th class="text-center">Aparcamientos</th></tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="state.zonaList" t-as="z" t-key="z.id">
+                        <td class="fw-bold" t-esc="z.codigo"/>
+                        <td t-esc="z.nombre"/>
+                        <td t-esc="z.zona_nivel_acceso ? z.zona_nivel_acceso[1] : '-'"/>
+                        <td class="text-center"><span class="badge bg-info text-dark" t-esc="z.num_aparcamientos"/></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </t>
+</templates>

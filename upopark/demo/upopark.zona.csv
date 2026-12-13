@@ -1,0 +1,4 @@
+id,nombre,codigo,zona_nivel_acceso /id,zona_aparcamiento /id
+zona1,Primera Zona,zona1,nivel1,aparcamiento1
+zona2,Segunda Zona,zona2,nivel2,"aparcamiento2, aparcamiento3"
+zona3,Tercera Zona,zona3,nivel3,

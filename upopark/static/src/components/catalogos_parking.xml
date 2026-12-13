@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.CatalogosParkingComponente" owl="1">
+        <div class="CatalogosParkingComponente-container p-3">
+            <ul class="nav nav-tabs mb-3">
+                <li class="nav-item"><button t-attf-class="nav-link #{state.tab === 'tipo_plaza' ? 'active' : ''}" t-on-click="() => state.tab = 'tipo_plaza'">Tipos de Plaza</button></li>
+                <li class="nav-item"><button t-attf-class="nav-link #{state.tab === 'estado_plaza' ? 'active' : ''}" t-on-click="() => state.tab = 'estado_plaza'">Estados de Plaza</button></li>
+                <li class="nav-item"><button t-attf-class="nav-link #{state.tab === 'conservacion' ? 'active' : ''}" t-on-click="() => state.tab = 'conservacion'">Conservación</button></li>
+                <li class="nav-item"><button t-attf-class="nav-link #{state.tab === 'pavimento' ? 'active' : ''}" t-on-click="() => state.tab = 'pavimento'">Pavimentos</button></li>
+                <li class="nav-item"><button t-attf-class="nav-link #{state.tab === 'motivo_bloqueo' ? 'active' : ''}" t-on-click="() => state.tab = 'motivo_bloqueo'">Motivos Bloqueo</button></li>
+                <li class="nav-item"><button t-attf-class="nav-link #{state.tab === 'nivel_acceso' ? 'active' : ''}" t-on-click="() => state.tab = 'nivel_acceso'">Niveles Acceso</button></li>
+            </ul>
+
+            <div t-if="state.tab === 'tipo_plaza'">
+                <div class="row g-2 mb-3">
+                    <div class="col-md-2"><input type="text" class="form-control" placeholder="Código" maxlength="9" t-model="state.nuevo.tp_codigo"/></div>
+                    <div class="col-md-3"><input type="text" class="form-control" placeholder="Nombre" maxlength="9" t-model="state.nuevo.tp_nombre"/></div>
+                    <div class="col-md-2 d-flex align-items-center"><input type="checkbox" class="form-check-input me-1" t-model="state.nuevo.tp_ev"/> EV</div>
+                    <div class="col-md-2 d-flex align-items-center"><input type="checkbox" class="form-check-input me-1" t-model="state.nuevo.tp_pmr"/> PMR</div>
+                    <div class="col-md-3"><button class="btn btn-primary w-100" t-on-click="() => this.crearRegistro('upopark.tipo_plaza', {codigo: state.nuevo.tp_codigo, nombre: state.nuevo.tp_nombre, requiere_vehiculo_electrico: state.nuevo.tp_ev, accesible: state.nuevo.tp_pmr})">Añadir Tipo</button></div>
+                </div>
+                <table class="table table-bordered">
+                    <thead><tr><th>Código</th><th>Nombre</th><th>EV</th><th>PMR</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="state.tiposPlaza" t-as="item" t-key="item.id">
+                            <td t-esc="item.codigo"/><td t-esc="item.nombre"/>
+                            <td t-esc="item.requiere_vehiculo_electrico ? 'Sí' : 'No'"/><td t-esc="item.accesible ? 'Sí' : 'No'"/>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div t-if="state.tab === 'estado_plaza'">
+                <div class="row g-2 mb-3">
+                    <div class="col-md-6"><input type="text" class="form-control" placeholder="Estado (ej. Libre)" maxlength="9" t-model="state.nuevo.ep_estado"/></div>
+                    <div class="col-md-3"><button class="btn btn-primary w-100" t-on-click="() => this.crearRegistro('upopark.estado_plaza', {estado: state.nuevo.ep_estado})">Añadir Estado</button></div>
+                </div>
+                <table class="table table-bordered">
+                    <thead><tr><th>Estado</th></tr></thead>
+                    <tbody><tr t-foreach="state.estadosPlaza" t-as="item" t-key="item.id"><td t-esc="item.estado"/></tr></tbody>
+                </table>
+            </div>
+
+            <div t-if="state.tab === 'conservacion'">
+                <div class="row g-2 mb-3">
+                    <div class="col-md-5"><input type="text" class="form-control" placeholder="Estado conservación" maxlength="60" t-model="state.nuevo.ec_estado"/></div>
+                    <div class="col-md-2 d-flex align-items-center"><input type="checkbox" class="form-check-input me-1" t-model="state.nuevo.ec_activo"/> Activo</div>
+                    <div class="col-md-3"><button class="btn btn-primary w-100" t-on-click="() => this.crearRegistro('upopark.estado_conservacion_plaza', {estado: state.nuevo.ec_estado, activo: state.nuevo.ec_activo})">Añadir</button></div>
+                </div>
+                <table class="table table-bordered">
+                    <thead><tr><th>Estado</th><th>Activo</th></tr></thead>
+                    <tbody><tr t-foreach="state.conservaciones" t-as="item" t-key="item.id"><td t-esc="item.estado"/><td t-esc="item.activo ? 'Sí' : 'No'"/></tr></tbody>
+                </table>
+            </div>
+
+            <div t-if="state.tab === 'pavimento'">
+                <div class="row g-2 mb-3">
+                    <div class="col-md-4"><input type="text" class="form-control" placeholder="Material" maxlength="60" t-model="state.nuevo.mp_material"/></div>
+                    <div class="col-md-5"><input type="text" class="form-control" placeholder="Descripción" maxlength="60" t-model="state.nuevo.mp_descripcion"/></div>
+                    <div class="col-md-3"><button class="btn btn-primary w-100" t-on-click="() => this.crearRegistro('upopark.material_pavimento', {material: state.nuevo.mp_material, descripcion: state.nuevo.mp_descripcion})">Añadir Pavimento</button></div>
+                </div>
+                <table class="table table-bordered">
+                    <thead><tr><th>Material</th><th>Descripción</th></tr></thead>
+                    <tbody><tr t-foreach="state.pavimentos" t-as="item" t-key="item.id"><td t-esc="item.material"/><td t-esc="item.descripcion"/></tr></tbody>
+                </table>
+            </div>
+
+            <div t-if="state.tab === 'motivo_bloqueo'">
+                <div class="row g-2 mb-3">
+                    <div class="col-md-4"><input type="text" class="form-control" placeholder="Motivo" maxlength="60" t-model="state.nuevo.mb_motivo"/></div>
+                    <div class="col-md-5"><input type="text" class="form-control" placeholder="Descripción" maxlength="60" t-model="state.nuevo.mb_descripcion"/></div>
+                    <div class="col-md-3"><button class="btn btn-primary w-100" t-on-click="() => this.crearRegistro('upopark.motivo_bloqueo', {motivo: state.nuevo.mb_motivo, descripcion: state.nuevo.mb_descripcion})">Añadir Motivo</button></div>
+                </div>
+                <table class="table table-bordered">
+                    <thead><tr><th>Motivo</th><th>Descripción</th></tr></thead>
+                    <tbody><tr t-foreach="state.motivosBloqueo" t-as="item" t-key="item.id"><td t-esc="item.motivo"/><td t-esc="item.descripcion"/></tr></tbody>
+                </table>
+            </div>
+
+            <div t-if="state.tab === 'nivel_acceso'">
+                <div class="row g-2 mb-3">
+                    <div class="col-md-3"><input type="number" class="form-control" placeholder="Nivel" min="0" t-model="state.nuevo.na_nivel"/></div>
+                    <div class="col-md-6"><input type="text" class="form-control" placeholder="Descripción" maxlength="60" t-model="state.nuevo.na_descripcion"/></div>
+                    <div class="col-md-3"><button class="btn btn-primary w-100" t-on-click="() => this.crearRegistro('upopark.nivel_acceso', {nivel: Number(state.nuevo.na_nivel), descripcion: state.nuevo.na_descripcion})">Añadir Nivel</button></div>
+                </div>
+                <table class="table table-bordered">
+                    <thead><tr><th>Nivel</th><th>Descripción</th></tr></thead>
+                    <tbody><tr t-foreach="state.nivelesAcceso" t-as="item" t-key="item.id"><td t-esc="item.nivel"/><td t-esc="item.descripcion"/></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </t>
+</templates>

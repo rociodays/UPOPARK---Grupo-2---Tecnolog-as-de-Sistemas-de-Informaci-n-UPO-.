@@ -1,0 +1,2 @@
+id,nombre,codigo,direccion,latidud,longitud,campus_organizacion/id ,campus_aparcamiento/id 
+campus1,Campus 1,campus1,Calle Campus 12,"37°21'18""","5°56'17""",organizacion1,"aparcamiento1, aparcamiento2, aparcamiento3"

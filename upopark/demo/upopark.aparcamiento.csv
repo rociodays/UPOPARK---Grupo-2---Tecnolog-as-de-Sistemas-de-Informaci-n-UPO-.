@@ -1,0 +1,4 @@
+material_pavimento_id,material_pavimento_id,material_pavimento_id,material_pavimento_id,material_pavimento_id,material_pavimento_id/id,aparcamiento_campus/id,aparcamiento_zona/id,aparcamiento_plaza/id
+aparcamiento1,Aparcamiento,aparcamiento1,aparcamiento1,True,material_pavimento_id,campus1,zona1,"plaza1,plaza2"
+aparcamiento2,Aparcamiento,aparcamiento2,aparcamiento2,False,material_pavimento_id,campus1,zona2,"plaza3,plaza4"
+aparcamiento3,Aparcamiento,aparcamiento3,aparcamiento3,True,material_pavimento_id,campus1,zona3,plaza5
