@@ -1,0 +1,276 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <data noupdate="1">
+        <record id="demo_mant_tipo_recarga" model="upopark.tipo_incidencia">
+            <field name="strNombre">Fallo de recarga</field>
+            <field name="strDescripcion">El equipo no inicia o interrumpe la recarga.</field>
+        </record>
+        <record id="demo_mant_tipo_acceso" model="upopark.tipo_incidencia">
+            <field name="strNombre">Fallo de acceso</field>
+            <field name="strDescripcion">El equipo de acceso no funciona correctamente.</field>
+        </record>
+        <record id="demo_mant_tipo_sensor" model="upopark.tipo_incidencia">
+            <field name="strNombre">Fallo de sensor</field>
+            <field name="strDescripcion">El sensor informa de una ocupación incorrecta.</field>
+        </record>
+        <record id="demo_mant_estado_revision" model="upopark.estado_incidencia">
+            <field name="strNombre">En revisión</field>
+            <field name="strDescripcion">Avería en diagnóstico o reparación.</field>
+        </record>
+        <record id="demo_mant_estado_resuelta" model="upopark.estado_incidencia">
+            <field name="strNombre">Resuelta</field>
+            <field name="strDescripcion">Intervención completada.</field>
+        </record>
+        <record id="demo_mant_estado_pendiente" model="upopark.estado_incidencia">
+            <field name="strNombre">Pendiente</field>
+            <field name="strDescripcion">Pendiente de asignación o diagnóstico.</field>
+        </record>
+        <record id="demo_mant_resultado_no" model="upopark.resultado">
+            <field name="strNombre">No conforme</field>
+            <field name="strDescripcion">Se ha detectado una comprobación insatisfactoria.</field>
+        </record>
+        <record id="demo_mant_resultado_si" model="upopark.resultado">
+            <field name="strNombre">Conforme</field>
+            <field name="strDescripcion">Comprobaciones satisfactorias.</field>
+        </record>
+        <record id="demo_mant_resultado_parcial" model="upopark.resultado">
+            <field name="strNombre">Con observaciones</field>
+            <field name="strDescripcion">Requiere seguimiento adicional.</field>
+        </record>
+        <record id="demo_mant_contacto_estudiante" model="res.partner">
+            <field name="name">Lucía Martín (demo)</field>
+        </record>
+        <record id="demo_mant_contacto_tecnico" model="res.partner">
+            <field name="name">Daniel Ruiz (demo)</field>
+        </record>
+        <record id="demo_mant_contacto_encargado" model="res.partner">
+            <field name="name">Elena García (demo)</field>
+        </record>
+        <record id="demo_mant_contacto_inspectora" model="res.partner">
+            <field name="name">Marta López (demo)</field>
+        </record>
+        <record id="demo_mant_organizacion" model="upopark.organizacion">
+            <field name="name">UPOPARK - Universidad (demo mantenimiento)</field>
+            <field name="cif">A12345678</field>
+        </record>
+        <record id="demo_mant_tipo_recurso_recarga" model="upopark.tipo_recurso">
+            <field name="name">DEMO_MANT_RECARGA</field>
+            <field name="nombre">Conector de recarga</field>
+            <field name="descripcion">Tipo de recurso ficticio de mantenimiento.</field>
+        </record>
+        <record id="demo_mant_recurso_recarga" model="upopark.recurso">
+            <field name="codigo">C-12</field>
+            <field name="nombre">Conector C-12</field>
+            <field name="organizacion_id" ref="demo_mant_organizacion"/>
+            <field name="tipo_recurso_id" ref="demo_mant_tipo_recurso_recarga"/>
+        </record>
+        <record id="demo_mant_tipo_recurso_acceso" model="upopark.tipo_recurso">
+            <field name="name">DEMO_MANT_ACCESO</field>
+            <field name="nombre">Barrera de acceso</field>
+            <field name="descripcion">Tipo de recurso ficticio de mantenimiento.</field>
+        </record>
+        <record id="demo_mant_recurso_acceso" model="upopark.recurso">
+            <field name="codigo">B-03</field>
+            <field name="nombre">Barrera B-03</field>
+            <field name="organizacion_id" ref="demo_mant_organizacion"/>
+            <field name="tipo_recurso_id" ref="demo_mant_tipo_recurso_acceso"/>
+        </record>
+        <record id="demo_mant_tipo_recurso_sensor" model="upopark.tipo_recurso">
+            <field name="name">DEMO_MANT_SENSOR</field>
+            <field name="nombre">Sensor de ocupación</field>
+            <field name="descripcion">Tipo de recurso ficticio de mantenimiento.</field>
+        </record>
+        <record id="demo_mant_recurso_sensor" model="upopark.recurso">
+            <field name="codigo">S-07</field>
+            <field name="nombre">Sensor S-07</field>
+            <field name="organizacion_id" ref="demo_mant_organizacion"/>
+            <field name="tipo_recurso_id" ref="demo_mant_tipo_recurso_sensor"/>
+        </record>
+        <!-- Caso: Conector C-12 fuera de servicio -->
+        <record id="demo_mant_inc_recarga" model="upopark.incidencia">
+            <field name="strAsunto">Conector C-12 fuera de servicio</field>
+            <field name="strDescripcion">El conector no permite iniciar una sesión de recarga. Se requiere diagnóstico y reparación.</field>
+            <field name="tipo_incidencia_id" ref="demo_mant_tipo_recarga"/>
+            <field name="estado_incidencia_id" ref="demo_mant_estado_revision"/>
+            <field name="contacto_reporta_id" ref="demo_mant_contacto_estudiante"/>
+        </record>
+        <record id="demo_mant_orden_recarga" model="upopark.orden_trabajo">
+            <field name="strAsunto">Revisar conector C-12</field>
+            <field name="incidencia_id" ref="demo_mant_inc_recarga"/>
+            <field name="responsable_id" ref="demo_mant_contacto_tecnico"/>
+            <field name="colaborador_ids" eval="[(6, 0, [ref('demo_mant_contacto_encargado')])]"/>
+            <field name="dtInicioPrevisto" eval="(DateTime.now() + timedelta(hours=-2, minutes=-30)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+        <record id="demo_mant_tarea_recarga_1" model="upopark.tarea">
+            <field name="strNombre">Comprobar error del conector</field>
+            <field name="orden_trabajo_id" ref="demo_mant_orden_recarga"/>
+            <field name="iSecuencia" eval="10"/>
+            <field name="bCompletada" eval="False"/>
+        </record>
+        <record id="demo_mant_tarea_recarga_2" model="upopark.tarea">
+            <field name="strNombre">Verificar inicio de sesión de recarga</field>
+            <field name="orden_trabajo_id" ref="demo_mant_orden_recarga"/>
+            <field name="iSecuencia" eval="20"/>
+            <field name="bCompletada" eval="False"/>
+        </record>
+        <record id="demo_mant_ind_recarga" model="upopark.indisponibilidad">
+            <field name="strMotivo">Conector C-12 fuera de servicio</field>
+            <field name="recurso_id" ref="demo_mant_recurso_recarga"/>
+            <field name="incidencia_id" ref="demo_mant_inc_recarga"/>
+            <field name="dtInicio" eval="(DateTime.now() + timedelta(hours=-3)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="dtFin" eval="False"/>
+        </record>
+        <record id="demo_mant_ins_recarga" model="upopark.inspeccion">
+            <field name="orden_trabajo_id" ref="demo_mant_orden_recarga"/>
+            <field name="indisponibilidad_id" ref="demo_mant_ind_recarga"/>
+            <field name="strObservaciones">Cable en buen estado; persiste el fallo al iniciar la recarga.</field>
+            <field name="inspector_id" ref="demo_mant_contacto_inspectora"/>
+            <field name="dateFechaInspeccion" eval="(DateTime.now() + timedelta(days=0)).strftime('%Y-%m-%d')"/>
+            <field name="resultado_id" ref="demo_mant_resultado_no"/>
+        </record>
+        <record id="demo_mant_punto_recarga_1" model="upopark.elemento_inspeccionado">
+            <field name="inspeccion_id" ref="demo_mant_ins_recarga"/>
+            <field name="strNombre">Estado del cable</field>
+            <field name="iSecuencia" eval="10"/>
+            <field name="selResultado">passed</field>
+        </record>
+        <record id="demo_mant_punto_recarga_2" model="upopark.elemento_inspeccionado">
+            <field name="inspeccion_id" ref="demo_mant_ins_recarga"/>
+            <field name="strNombre">Inicio de sesión de recarga</field>
+            <field name="iSecuencia" eval="20"/>
+            <field name="selResultado">failed</field>
+        </record>
+        <record id="demo_mant_plan_recarga" model="upopark.plan_preventivo">
+            <field name="strCodigo">PREV-C12</field>
+            <field name="strDescripcion">Revisar cableado, conectores y protecciones eléctricas. Comprobar el inicio de una sesión.</field>
+            <field name="recurso_id" ref="demo_mant_recurso_recarga"/>
+        </record>
+        <!-- Caso: Barrera B-03 bloqueada -->
+        <record id="demo_mant_inc_acceso" model="upopark.incidencia">
+            <field name="strAsunto">Barrera B-03 bloqueada</field>
+            <field name="strDescripcion">La barrera no abre tras la autorización. Se comprueba el mecanismo y el sistema de control.</field>
+            <field name="tipo_incidencia_id" ref="demo_mant_tipo_acceso"/>
+            <field name="estado_incidencia_id" ref="demo_mant_estado_resuelta"/>
+            <field name="contacto_reporta_id" ref="demo_mant_contacto_encargado"/>
+        </record>
+        <record id="demo_mant_orden_acceso" model="upopark.orden_trabajo">
+            <field name="strAsunto">Reparar barrera B-03</field>
+            <field name="incidencia_id" ref="demo_mant_inc_acceso"/>
+            <field name="responsable_id" ref="demo_mant_contacto_tecnico"/>
+            <field name="colaborador_ids" eval="[(6, 0, [ref('demo_mant_contacto_encargado')])]"/>
+            <field name="dtInicioPrevisto" eval="(DateTime.now() + timedelta(days=-2, hours=-1, minutes=-30)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+        <record id="demo_mant_tarea_acceso_1" model="upopark.tarea">
+            <field name="strNombre">Revisar mecanismo de apertura</field>
+            <field name="orden_trabajo_id" ref="demo_mant_orden_acceso"/>
+            <field name="iSecuencia" eval="10"/>
+            <field name="bCompletada" eval="True"/>
+        </record>
+        <record id="demo_mant_tarea_acceso_2" model="upopark.tarea">
+            <field name="strNombre">Comprobar señal de autorización</field>
+            <field name="orden_trabajo_id" ref="demo_mant_orden_acceso"/>
+            <field name="iSecuencia" eval="20"/>
+            <field name="bCompletada" eval="True"/>
+        </record>
+        <record id="demo_mant_tarea_acceso_3" model="upopark.tarea">
+            <field name="strNombre">Realizar prueba de apertura y cierre</field>
+            <field name="orden_trabajo_id" ref="demo_mant_orden_acceso"/>
+            <field name="iSecuencia" eval="30"/>
+            <field name="bCompletada" eval="True"/>
+        </record>
+        <record id="demo_mant_ind_acceso" model="upopark.indisponibilidad">
+            <field name="strMotivo">Barrera B-03 bloqueada</field>
+            <field name="recurso_id" ref="demo_mant_recurso_acceso"/>
+            <field name="incidencia_id" ref="demo_mant_inc_acceso"/>
+            <field name="dtInicio" eval="(DateTime.now() + timedelta(days=-2, hours=-2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="dtFin" eval="(DateTime.now() + timedelta(days=-2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+        <record id="demo_mant_ins_acceso" model="upopark.inspeccion">
+            <field name="orden_trabajo_id" ref="demo_mant_orden_acceso"/>
+            <field name="indisponibilidad_id" ref="demo_mant_ind_acceso"/>
+            <field name="strObservaciones">Reparación comprobada. Barrera operativa en las pruebas.</field>
+            <field name="inspector_id" ref="demo_mant_contacto_inspectora"/>
+            <field name="dateFechaInspeccion" eval="(DateTime.now() + timedelta(days=-2)).strftime('%Y-%m-%d')"/>
+            <field name="resultado_id" ref="demo_mant_resultado_si"/>
+        </record>
+        <record id="demo_mant_punto_acceso_1" model="upopark.elemento_inspeccionado">
+            <field name="inspeccion_id" ref="demo_mant_ins_acceso"/>
+            <field name="strNombre">Movimiento de la barrera</field>
+            <field name="iSecuencia" eval="10"/>
+            <field name="selResultado">passed</field>
+        </record>
+        <record id="demo_mant_punto_acceso_2" model="upopark.elemento_inspeccionado">
+            <field name="inspeccion_id" ref="demo_mant_ins_acceso"/>
+            <field name="strNombre">Lectura de autorización</field>
+            <field name="iSecuencia" eval="20"/>
+            <field name="selResultado">passed</field>
+        </record>
+        <record id="demo_mant_punto_acceso_3" model="upopark.elemento_inspeccionado">
+            <field name="inspeccion_id" ref="demo_mant_ins_acceso"/>
+            <field name="strNombre">Cierre seguro</field>
+            <field name="iSecuencia" eval="30"/>
+            <field name="selResultado">passed</field>
+        </record>
+        <record id="demo_mant_plan_acceso" model="upopark.plan_preventivo">
+            <field name="strCodigo">PREV-B03</field>
+            <field name="strDescripcion">Comprobar el mecanismo, los finales de carrera y los dispositivos de seguridad.</field>
+            <field name="recurso_id" ref="demo_mant_recurso_acceso"/>
+        </record>
+        <!-- Caso: Sensor S-07 indica ocupación incorrecta -->
+        <record id="demo_mant_inc_sensor" model="upopark.incidencia">
+            <field name="strAsunto">Sensor S-07 indica ocupación incorrecta</field>
+            <field name="strDescripcion">El sensor marca una plaza libre como ocupada. Se programa una revisión.</field>
+            <field name="tipo_incidencia_id" ref="demo_mant_tipo_sensor"/>
+            <field name="estado_incidencia_id" ref="demo_mant_estado_pendiente"/>
+            <field name="contacto_reporta_id" ref="demo_mant_contacto_encargado"/>
+        </record>
+        <record id="demo_mant_orden_sensor" model="upopark.orden_trabajo">
+            <field name="strAsunto">Diagnosticar sensor S-07</field>
+            <field name="incidencia_id" ref="demo_mant_inc_sensor"/>
+            <field name="responsable_id" ref="demo_mant_contacto_encargado"/>
+            <field name="colaborador_ids" eval="[(6, 0, [ref('demo_mant_contacto_tecnico')])]"/>
+            <field name="dtInicioPrevisto" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+        <record id="demo_mant_tarea_sensor_1" model="upopark.tarea">
+            <field name="strNombre">Comprobar alimentación y conexión</field>
+            <field name="orden_trabajo_id" ref="demo_mant_orden_sensor"/>
+            <field name="iSecuencia" eval="10"/>
+            <field name="bCompletada" eval="False"/>
+        </record>
+        <record id="demo_mant_tarea_sensor_2" model="upopark.tarea">
+            <field name="strNombre">Recalibrar el sensor</field>
+            <field name="orden_trabajo_id" ref="demo_mant_orden_sensor"/>
+            <field name="iSecuencia" eval="20"/>
+            <field name="bCompletada" eval="False"/>
+        </record>
+        <record id="demo_mant_ind_sensor" model="upopark.indisponibilidad">
+            <field name="strMotivo">Sensor S-07 indica ocupación incorrecta</field>
+            <field name="recurso_id" ref="demo_mant_recurso_sensor"/>
+            <field name="incidencia_id" ref="demo_mant_inc_sensor"/>
+            <field name="dtInicio" eval="(DateTime.now() + timedelta(minutes=-40)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="dtFin" eval="False"/>
+        </record>
+        <record id="demo_mant_ins_sensor" model="upopark.inspeccion">
+            <field name="orden_trabajo_id" ref="demo_mant_orden_sensor"/>
+            <field name="indisponibilidad_id" ref="demo_mant_ind_sensor"/>
+            <field name="strObservaciones">Inspección pendiente de realizar.</field>
+        </record>
+        <record id="demo_mant_punto_sensor_1" model="upopark.elemento_inspeccionado">
+            <field name="inspeccion_id" ref="demo_mant_ins_sensor"/>
+            <field name="strNombre">Alimentación del sensor</field>
+            <field name="iSecuencia" eval="10"/>
+            <field name="selResultado">pending</field>
+        </record>
+        <record id="demo_mant_punto_sensor_2" model="upopark.elemento_inspeccionado">
+            <field name="inspeccion_id" ref="demo_mant_ins_sensor"/>
+            <field name="strNombre">Detección de vehículo</field>
+            <field name="iSecuencia" eval="20"/>
+            <field name="selResultado">pending</field>
+        </record>
+        <record id="demo_mant_plan_sensor" model="upopark.plan_preventivo">
+            <field name="strCodigo">PREV-S07</field>
+            <field name="strDescripcion">Revisar la alimentación, la conectividad y la calibración del sensor.</field>
+            <field name="recurso_id" ref="demo_mant_recurso_sensor"/>
+        </record>
+    </data>
+</odoo>
