@@ -11,8 +11,7 @@
     <menuitem id="menu_mantenimiento_tipo_incidencia" name="Tipos de incidencia" parent="menu_mantenimiento_catalogs" action="action_mantenimiento_tipo_incidencia" sequence="10"/>
     <menuitem id="menu_mantenimiento_estado_incidencia" name="Estados de incidencia" parent="menu_mantenimiento_catalogs" action="action_mantenimiento_estado_incidencia" sequence="20"/>
     <menuitem id="menu_mantenimiento_resultado" name="Resultados de inspección" parent="menu_mantenimiento_catalogs" action="action_mantenimiento_resultado" sequence="30"/>
-    <menuitem id="menu_mantenimiento_owl" name="Paneles OWL" parent="menu_mantenimiento_root" sequence="90" groups="upopark.group_mantenimiento_agent"/>
-    <menuitem id="menu_owl_mantenimiento_incidencia" name="Panel de incidencias" parent="menu_mantenimiento_owl" action="action_owl_mantenimiento_incidencia" sequence="10" groups="upopark.group_mantenimiento_agent"/>
+    <menuitem id="menu_mantenimiento_owl" name="Mantenimiento" parent="menu_paneles_owl" sequence="90" groups="upopark.group_mantenimiento_agent"/>    <menuitem id="menu_owl_mantenimiento_incidencia" name="Panel de incidencias" parent="menu_mantenimiento_owl" action="action_owl_mantenimiento_incidencia" sequence="10" groups="upopark.group_mantenimiento_agent"/>
     <menuitem id="menu_owl_mantenimiento_orden_trabajo" name="Gestor de órdenes de trabajo" parent="menu_mantenimiento_owl" action="action_owl_mantenimiento_orden_trabajo" sequence="20" groups="upopark.group_mantenimiento_agent"/>
     <menuitem id="menu_owl_mantenimiento_inspeccion" name="Panel de inspecciones" parent="menu_mantenimiento_owl" action="action_owl_mantenimiento_inspeccion" sequence="30" groups="upopark.group_mantenimiento_agent"/>
     <menuitem id="menu_owl_mantenimiento_indisponibilidad" name="Control de indisponibilidades" parent="menu_mantenimiento_owl" action="action_owl_mantenimiento_indisponibilidad" sequence="40" groups="upopark.group_mantenimiento_agent"/>
