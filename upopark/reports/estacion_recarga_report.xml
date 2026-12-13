@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_estacion_recarga_upopark" model="ir.actions.report">
+        <field name="name">Ficha Técnica de Estación EV</field>
+        <field name="model">upopark.estacion_recarga</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upopark.report_estacion_recarga_template</field>
+        <field name="report_file">upopark.report_estacion_recarga_template</field>
+        <field name="print_report_name">'Estacion_EV_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_upopark_estacion_recarga"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_estacion_recarga_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <style>
+                        .ev-report { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1e293b; }
+                        .ev-header { background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%); color: #ffffff; padding: 24px; border-radius: 8px; margin-bottom: 24px; }
+                        .ev-header h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 0.5px; }
+                        .ev-header p { margin: 6px 0 0 0; font-size: 13px; color: #cbd5e1; }
+                        .ev-kpi-grid { width: 100%; border-collapse: separate; border-spacing: 12px 0; margin-bottom: 24px; }
+                        .ev-kpi-card { background: #f8fafc; border: 1px solid #e2e8f0; border-top: 4px solid #2563eb; border-radius: 6px; padding: 14px; text-align: center; width: 33.3%; }
+                        .ev-kpi-label { font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: bold; }
+                        .ev-kpi-value { font-size: 22px; font-weight: 700; color: #0f172a; margin-top: 6px; }
+                        .ev-badge-ok { background: #dcfce7; color: #166534; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+                        .ev-badge-warn { background: #fee2e2; color: #991b1b; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+                        .ev-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+                        .ev-table th { background: #1e293b; color: #ffffff; padding: 10px 12px; text-align: left; font-size: 12px; text-transform: uppercase; }
+                        .ev-table td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
+                        .ev-table tr:nth-child(even) { background: #f8fafc; }
+                        .ev-footer-note { margin-top: 28px; padding: 12px 16px; background: #eff6ff; border-left: 4px solid #2563eb; font-size: 12px; color: #1e3a8a; }
+                    </style>
+
+                    <div class="page ev-report">
+                        <div class="ev-header">
+                            <h1>INFORME DE INFRAESTRUCTURA DE RECARGA EV: <span t-field="o.name"/></h1>
+                            <p>Universidad Pablo de Olavide · Sistema Inteligente de Movilidad UpoPark</p>
+                        </div>
+
+                        <table class="ev-kpi-grid">
+                            <tr>
+                                <td class="ev-kpi-card">
+                                    <div class="ev-kpi-label">Estado Operativo</div>
+                                    <div class="ev-kpi-value">
+                                        <span t-if="o.estado == 'operativa'" class="ev-badge-ok">OPERATIVA</span>
+                                        <span t-if="o.estado != 'operativa'" class="ev-badge-warn">MANTENIMIENTO</span>
+                                    </div>
+                                </td>
+                                <td class="ev-kpi-card">
+                                    <div class="ev-kpi-label">Conectores Instalados</div>
+                                    <div class="ev-kpi-value"><span t-field="o.num_conectores"/></div>
+                                </td>
+                                <td class="ev-kpi-card">
+                                    <div class="ev-kpi-label">Potencia Total</div>
+                                    <div class="ev-kpi-value"><span t-field="o.potencia_total_kw"/> kW</div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <h3 style="font-size: 16px; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                            Desglose Técnico de Conectores Asociados
+                        </h3>
+
+                        <table class="ev-table">
+                            <thead>
+                                <tr>
+                                    <th>ID Conector</th>
+                                    <th>Tipo</th>
+                                    <th>Fabricante</th>
+                                    <th style="text-align: right;">Potencia Máx.</th>
+                                    <th style="text-align: center;">Sesiones</th>
+                                    <th style="text-align: right;">Energía Suministrada</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-if="not o.conector_ids">
+                                    <td colspan="6" style="text-align: center; color: #64748b;">No hay conectores registrados en esta estación.</td>
+                                </tr>
+                                <tr t-foreach="o.conector_ids" t-as="con">
+                                    <td><strong><span t-field="con.name"/></strong></td>
+                                    <td><span t-field="con.tipo_conector_id.nombre"/></td>
+                                    <td><span t-field="con.fabricante_hardware_id.nombre"/></td>
+                                    <td style="text-align: right;"><span t-field="con.potencia_kw"/> kW</td>
+                                    <td style="text-align: center;"><span t-field="con.num_sesiones"/></td>
+                                    <td style="text-align: right;"><strong><span t-field="con.energia_total_kw"/> kWh</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="ev-footer-note">
+                            Documento generado automáticamente por el módulo <strong>UpoPark</strong> para auditoría técnica y control de infraestructura eléctrica del campus.
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
