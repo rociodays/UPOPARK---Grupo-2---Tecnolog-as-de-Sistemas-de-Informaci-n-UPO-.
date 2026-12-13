@@ -15,6 +15,7 @@
         'reports/vehiculo_report.xml',
         'reports/cargo_report.xml',
         'reports/estacion_recarga_report.xml',
+        'reports/sancion_report.xml',
         'views/festivo_views.xml',
         'views/evento_campus_views.xml',
         'views/entidad_bancaria_views.xml',

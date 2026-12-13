@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.EventoCampusComponente">
+        <div class="o_action p-4 bg-light h-100 overflow-auto">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h2 class="text-primary fw-bold mb-0">Agenda Institucional: Festivos y Eventos Campus</h2>
+                    <p class="text-muted mb-0">Control de jornadas no lectivas y eventos con impacto en ocupación</p>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" t-on-click="() => this.abrirModal('evento')">+ Nuevo Evento</button>
+                    <button class="btn btn-outline-primary" t-on-click="() => this.abrirModal('festivo')">+ Nuevo Festivo</button>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Buscar evento o festivo..." t-ref="search-input" t-on-keyup="buscar"/>
+                        <button class="btn btn-outline-primary" t-on-click="buscar">Buscar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-white fw-bold text-primary">Eventos del Campus</div>
+                        <div class="card-body p-0">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Evento</th>
+                                        <th>Inicio</th>
+                                        <th>Fin</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="state.eventos" t-as="ev" t-key="ev.id">
+                                        <td class="fw-bold" t-esc="ev.name"/>
+                                        <td t-esc="ev.fecha_inicio || ev.fecha || '-'"/>
+                                        <td t-esc="ev.fecha_fin || '-'"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-white fw-bold text-danger">Días Festivos Oficiales</div>
+                        <div class="card-body p-0">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Festividad</th>
+                                        <th class="text-end">Fecha</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="state.festivos" t-as="fes" t-key="fes.id">
+                                        <td class="fw-bold" t-esc="fes.name"/>
+                                        <td class="text-end"><span class="badge bg-danger-subtle text-danger" t-esc="fes.fecha || fes.fecha_inicio || '-'"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div t-if="state.showModal" class="modal d-block" style="background: rgba(0,0,0,0.5);">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" t-esc="state.tipoAlta === 'evento' ? 'Registrar Evento en Campus' : 'Registrar Día Festivo'"/>
+                            <button type="button" class="btn-close" t-on-click="() => state.showModal = false"/>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label class="form-label">Denominación</label>
+                                <input type="text" class="form-control" placeholder="Ej. Congreso Ingeniería / Día de Andalucía" t-model="state.nombre"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Fecha</label>
+                                <input type="date" class="form-control" t-model="state.fecha"/>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" t-on-click="() => state.showModal = false">Cancelar</button>
+                            <button class="btn btn-primary" t-on-click="guardarRegistro">Guardar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

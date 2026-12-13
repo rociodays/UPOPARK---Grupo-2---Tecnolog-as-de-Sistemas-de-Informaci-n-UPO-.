@@ -55,6 +55,31 @@
     <field name="tag">owl.action_AlegacionComponente_js</field>
   </record>
 
+  <record id="action_owl_evento_campus" model="ir.actions.client">
+    <field name="name">OWL · Agenda Campus y Festivos</field>
+    <field name="tag">owl.action_EventoCampusComponente_js</field>
+  </record>
+
+  <record id="action_owl_sancion" model="ir.actions.client">
+    <field name="name">OWL · Control de Sanciones</field>
+    <field name="tag">owl.action_SancionComponente_js</field>
+  </record>
+
+  <record id="action_owl_descuento_asignado" model="ir.actions.client">
+    <field name="name">OWL · Descuentos Asignados</field>
+    <field name="tag">owl.action_DescuentoAsignadoComponente_js</field>
+  </record>
+
+  <record id="action_owl_metodo_pago" model="ir.actions.client">
+    <field name="name">OWL · Métodos de Pago</field>
+    <field name="tag">owl.action_MetodoPagoComponente_js</field>
+  </record>
+
+  <record id="action_owl_plazo_pago" model="ir.actions.client">
+    <field name="name">OWL · Plazos y Vencimientos</field>
+    <field name="tag">owl.action_PlazoPagoComponente_js</field>
+  </record>
+
   <!-- =================================================================== -->
   <!-- MENÚ PRINCIPAL Y PANELES INTERACTIVOS OWL                           -->
   <!-- =================================================================== -->
