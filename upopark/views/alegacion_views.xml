@@ -31,10 +31,48 @@
     </field>
   </record>
 
+  <record id="upopark_alegacion_search_view" model="ir.ui.view">
+    <field name="name">upopark.alegacion.search</field>
+    <field name="model">upopark.alegacion</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="usuario_id"/>
+        <filter name="pendientes" string="Pendientes" domain="[('estado', '=', 'pendiente')]"/>
+        <filter name="resueltas" string="Resueltas" domain="[('estado', '=', 'resuelta')]"/>
+        <group expand="0" string="Agrupar por">
+          <filter name="group_estado" string="Estado" context="{'group_by': 'estado'}"/>
+          <filter name="group_usuario" string="Usuario" context="{'group_by': 'usuario_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="upopark_alegacion_graph_view" model="ir.ui.view">
+    <field name="name">upopark.alegacion.graph</field>
+    <field name="model">upopark.alegacion</field>
+    <field name="arch" type="xml">
+      <graph string="Alegaciones por Estado" type="pie">
+        <field name="estado"/>
+      </graph>
+    </field>
+  </record>
+
+  <record id="upopark_alegacion_calendar_view" model="ir.ui.view">
+    <field name="name">upopark.alegacion.calendar</field>
+    <field name="model">upopark.alegacion</field>
+    <field name="arch" type="xml">
+      <calendar string="Registro de Alegaciones" date_start="create_date" color="estado" mode="month">
+        <field name="name"/>
+        <field name="usuario_id"/>
+      </calendar>
+    </field>
+  </record>
+
   <record id="alegacion_list_action" model="ir.actions.act_window">
     <field name="name">Alegaciones</field>
     <field name="res_model">upopark.alegacion</field>
-    <field name="view_mode">list,form</field>
+    <field name="view_mode">list,form,graph,calendar</field>
     <field name="help" type="html">
       <p class="o_view_nocontent_smiling_face">Create the first claim</p>
     </field>

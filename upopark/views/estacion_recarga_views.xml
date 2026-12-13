@@ -32,10 +32,47 @@
     </field>
   </record>
 
+  <record id="upopark_estacion_recarga_search_view" model="ir.ui.view">
+    <field name="name">upopark.estacion_recarga.search</field>
+    <field name="model">upopark.estacion_recarga</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <filter name="operativas" string="Operativas" domain="[('estado', '=', 'operativa')]"/>
+        <filter name="mantenimiento" string="En Mantenimiento" domain="[('estado', '=', 'mantenimiento')]"/>
+        <group expand="0" string="Agrupar por">
+          <filter name="group_estado" string="Estado" context="{'group_by': 'estado'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="upopark_estacion_recarga_graph_view" model="ir.ui.view">
+    <field name="name">upopark.estacion_recarga.graph</field>
+    <field name="model">upopark.estacion_recarga</field>
+    <field name="arch" type="xml">
+      <graph string="Potencia por Estación" type="bar">
+        <field name="name"/>
+        <field name="potencia_total_kw" type="measure"/>
+      </graph>
+    </field>
+  </record>
+
+  <record id="upopark_estacion_recarga_calendar_view" model="ir.ui.view">
+    <field name="name">upopark.estacion_recarga.calendar</field>
+    <field name="model">upopark.estacion_recarga</field>
+    <field name="arch" type="xml">
+      <calendar string="Alta de Estaciones" date_start="create_date" color="estado" mode="month">
+        <field name="name"/>
+        <field name="potencia_total_kw"/>
+      </calendar>
+    </field>
+  </record>
+
   <record id="estacionrecarga_list_action" model="ir.actions.act_window">
     <field name="name">Estaciones de Recarga</field>
     <field name="res_model">upopark.estacion_recarga</field>
-    <field name="view_mode">list,form</field>
+    <field name="view_mode">list,form,graph,calendar</field>
     <field name="help" type="html">
       <p class="o_view_nocontent_smiling_face">Create the first charging station</p>
     </field>
