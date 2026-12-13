@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 
 class MarcaVehiculo(models.Model):
     _name = 'upopark.marca_vehiculo'
@@ -25,3 +26,53 @@ class MarcaVehiculo(models.Model):
     def _compute_total_vehiculos(self):
         for record in self:
             record.total_vehiculos = len(record.vehiculo_ids)
+
+    @api.constrains('name')
+    def _check_name_no_vacio(self):
+        for record in self:
+            if not (record.name or "").strip():
+                raise ValidationError('El campo nombre de la marca no puede estar vacío.')
+
+    @api.constrains('name')
+    def _check_name_longitud(self):
+        for record in self:
+            if len(record.name or "") > 100:
+                raise ValidationError('El campo nombre de la marca no puede superar 100 caracteres.')
+
+    @api.constrains('codigo')
+    def _check_codigo_no_vacio(self):
+        for record in self:
+            if not (record.codigo or "").strip():
+                raise ValidationError('El campo código no puede estar vacío.')
+
+    @api.constrains('codigo')
+    def _check_formato_codigo(self):
+        for record in self:
+            if len(record.codigo or "") > 20 or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in (record.codigo or "")):
+                raise ValidationError('El código de marca debe tener como máximo 20 caracteres y no contener espacios ni caracteres de control.')
+
+    @api.constrains('pais_origen')
+    def _check_pais_origen_longitud(self):
+        for record in self:
+            if record.pais_origen and (not record.pais_origen.strip() or len(record.pais_origen.strip()) > 100):
+                raise ValidationError('El campo país de origen, si se informa, debe tener entre 1 y 100 caracteres.')
+
+    @api.model
+    def actualizar_pais_origen(self, registro_id, nuevo_valor):
+        registro = self.browse(registro_id).exists()
+        if not registro:
+            raise ValidationError('El registro de marca de vehículo no existe.')
+        registro.ensure_one()
+        return registro.write({'pais_origen': nuevo_valor})
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_if_en_uso(self):
+        for record in self:
+            if record.sudo().with_context(active_test=False).vehiculo_ids:
+                raise ValidationError('No se puede eliminar el registro de marca de vehículo porque tiene registros asociados.')
+
+    @api.model
+    def obtener_sin_uso(self):
+        return self.with_context(active_test=False).search_read(
+            [('vehiculo_ids', '=', False)], ['name', 'total_vehiculos']
+        )

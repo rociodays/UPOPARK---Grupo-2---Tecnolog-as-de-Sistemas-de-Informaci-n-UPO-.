@@ -343,4 +343,10 @@
   <menuitem name="Estados Reserva OWL" id="estado_reserva_menu_owl" parent="cfg_general" groups="upopark.group_upopark_manager" action="action_owl_EstadoReservaComponente_js"/>
   <menuitem id="estado_estancia_menu" name="Estados de Estancia" parent="cfg_general" action="estado_estancia_list_action" sequence="30"/>
   <menuitem id="menu_prioridad" name="Prioridades" parent="cfg_general" action="prioridad_list_action" sequence="40"/>
+
+  <menuitem name="Monedas OWL" id="moneda_menu_owl" parent="cfg_finanzas" groups="upopark.group_upopark_manager" action="action_owl_MonedaComponente_js"/>
+  <menuitem name="Catálogo Vehículos OWL" id="catalogo_vehiculo_menu_owl" parent="cfg_vehiculos" groups="upopark.group_upopark_manager" action="action_owl_CatalogoVehiculoComponente_js"/>
+  <menuitem name="Conectores y Recursos OWL" id="tipo_conector_recurso_menu_owl" parent="cfg_recarga" groups="upopark.group_upopark_manager" action="action_owl_TipoConectorRecursoComponente_js"/>
+  <menuitem name="Estados Infraestructura EV OWL" id="estado_infraestructura_menu_owl" parent="cfg_recarga" groups="upopark.group_upopark_manager" action="action_owl_EstadoInfraestructuraEVComponente_js"/>
+  <menuitem name="Estados Acceso y Estancias OWL" id="estado_operativo_menu_owl" parent="cfg_recarga" groups="upopark.group_upopark_manager" action="action_owl_EstadoOperativoParkingComponente_js"/>
 </odoo>

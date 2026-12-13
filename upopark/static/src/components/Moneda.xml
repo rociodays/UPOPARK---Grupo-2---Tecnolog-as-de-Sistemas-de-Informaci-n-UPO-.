@@ -8,10 +8,12 @@
             <div class="row g-4">
                 <div class="col-lg-7">
                     <div class="card shadow-sm border-0">
-                        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                        <div class="card-header bg-white">
                             <span class="fw-bold">Monedas Registradas</span>
-                            <div class="input-group w-50">
-                                <input type="text" class="form-control form-control-sm" placeholder="Ej. GBP, USD..." t-model="state.nuevaMoneda"/>
+                            <div class="input-group mt-2">
+                                <input type="text" class="form-control form-control-sm" placeholder="Código ISO" maxlength="3" t-model="state.nuevaMoneda"/>
+                                <input type="text" class="form-control form-control-sm" placeholder="Nombre" t-model="state.nuevoNombre"/>
+                                <input type="text" class="form-control form-control-sm" placeholder="Símbolo" t-model="state.nuevoSimbolo"/>
                                 <button class="btn btn-sm btn-primary" t-on-click="crearMoneda">+ Añadir</button>
                             </div>
                         </div>
@@ -20,15 +22,17 @@
                                 <thead class="table-light">
                                     <tr>
                                         <th>ID</th>
-                                        <th>Denominación / Código</th>
-                                        <th class="text-end">Estado</th>
+                                        <th>Código</th>
+                                        <th>Nombre</th>
+                                        <th>Símbolo</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr t-foreach="state.monedas" t-as="mon" t-key="mon.id">
                                         <td t-esc="mon.id"/>
-                                        <td class="fw-bold" t-esc="mon.display_name || mon.name || mon.nombre"/>
-                                        <td class="text-end"><span class="badge bg-success">Activa</span></td>
+                                        <td class="fw-bold" t-esc="mon.name"/>
+                                        <td t-esc="mon.nombre"/>
+                                        <td t-esc="mon.simbolo"/>
                                     </tr>
                                 </tbody>
                             </table>

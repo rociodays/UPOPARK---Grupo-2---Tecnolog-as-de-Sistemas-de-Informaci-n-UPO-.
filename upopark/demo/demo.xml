@@ -118,4 +118,26 @@
   <record id="demo_cargo_1" model="upopark.cargo"><field name="referencia">CAR-0001</field><field name="importe">4.90</field><field name="tipo_servicio_cargo_id" ref="demo_tsc_recarga"/><field name="linea_cargo_id" ref="demo_linea_1"/><field name="estado_cargo_id" ref="demo_ec_pendiente"/><field name="contacto_id" ref="demo_contacto_2"/></record>
   <record id="demo_cargo_2" model="upopark.cargo"><field name="referencia">CAR-0002</field><field name="importe">10.50</field><field name="tipo_servicio_cargo_id" ref="demo_tsc_recarga"/><field name="linea_cargo_id" ref="demo_linea_2"/><field name="estado_cargo_id" ref="demo_ec_pendiente"/><field name="contacto_id" ref="demo_contacto_1"/></record>
   <record id="demo_cargo_3" model="upopark.cargo"><field name="referencia">CAR-0003</field><field name="importe">1.50</field><field name="tipo_servicio_cargo_id" ref="demo_tsc_parking"/><field name="linea_cargo_id" ref="demo_linea_3"/><field name="estado_cargo_id" ref="demo_ec_pagado"/><field name="contacto_id" ref="demo_contacto_3"/></record>
+
+  <record id="demo_econ_libre" model="upopark.estado_conector"><field name="name">LIBRE</field><field name="descripcion">Conector disponible para iniciar una recarga</field></record>
+  <record id="demo_econ_ocupado" model="upopark.estado_conector"><field name="name">OCUPADO</field><field name="descripcion">Conector en uso</field></record>
+  <record id="demo_econ_averiado" model="upopark.estado_conector"><field name="name">AVERIADO</field><field name="descripcion">Conector fuera de servicio</field></record>
+
+  <record id="demo_eest_operativa" model="upopark.estado_estacion_recarga"><field name="name">OPERATIVA</field><field name="descripcion">Estación disponible</field></record>
+  <record id="demo_eest_mantenimiento" model="upopark.estado_estacion_recarga"><field name="name">MANTENIMIENTO</field><field name="descripcion">Estación en mantenimiento</field></record>
+
+  <record id="demo_epa_abierto" model="upopark.estado_punto_acceso"><field name="name">ABIERTO</field><field name="descripcion">Acceso habilitado</field></record>
+  <record id="demo_epa_cerrado" model="upopark.estado_punto_acceso"><field name="name">CERRADO</field><field name="descripcion">Acceso cerrado temporalmente</field></record>
+  <record id="demo_epa_bloqueado" model="upopark.estado_punto_acceso"><field name="name">BLOQUEADO</field><field name="descripcion">Acceso bloqueado por incidencia</field></record>
+
+  <record id="demo_eestancia_curso" model="upopark.estado_estancia"><field name="name">EN CURSO</field><field name="descripcion">Estancia activa</field></record>
+  <record id="demo_eestancia_finalizada" model="upopark.estado_estancia"><field name="name">FINALIZADA</field><field name="descripcion">Estancia completada</field></record>
+
+  <record id="demo_tc_tipo2" model="upopark.tipo_conector"><field name="name">TIPO2</field><field name="nombre">Mennekes</field><field name="corriente">ca</field></record>
+  <record id="demo_tc_ccs2" model="upopark.tipo_conector"><field name="name">CCS2</field><field name="nombre">CCS Combo 2</field><field name="corriente">cc</field></record>
+  <record id="demo_tc_chademo" model="upopark.tipo_conector"><field name="name">CHADEMO</field><field name="nombre">CHAdeMO</field><field name="corriente">cc</field></record>
+
+  <record id="demo_tr_plaza" model="upopark.tipo_recurso"><field name="name">PLAZA</field><field name="nombre">Plaza de aparcamiento</field><field name="descripcion">Espacio de estacionamiento</field></record>
+  <record id="demo_tr_recarga" model="upopark.tipo_recurso"><field name="name">RECARGA</field><field name="nombre">Punto de recarga</field><field name="descripcion">Recarga de vehículos eléctricos</field></record>
+  <record id="demo_tr_acceso" model="upopark.tipo_recurso"><field name="name">ACCESO</field><field name="nombre">Punto de acceso</field><field name="descripcion">Control de entrada y salida</field></record>
 </odoo>

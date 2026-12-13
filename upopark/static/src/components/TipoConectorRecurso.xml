@@ -8,10 +8,16 @@
             <div class="row g-4">
                 <div class="col-lg-6">
                     <div class="card shadow-sm border-0">
-                        <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+                        <div class="card-header bg-white fw-bold">
                             <span>Tipos de Conector EV</span>
-                            <div class="input-group w-50">
-                                <input type="text" class="form-control form-control-sm" placeholder="Ej. CCS2, Mennekes..." t-model="state.nuevoConector"/>
+                            <div class="input-group mt-2">
+                                <input type="text" class="form-control form-control-sm" placeholder="Código" t-model="state.nuevoConector"/>
+                                <input type="text" class="form-control form-control-sm" placeholder="Nombre" t-model="state.nuevoNombreConector"/>
+                                <select class="form-select form-select-sm" t-model="state.nuevaCorriente">
+                                    <option value="">Corriente</option>
+                                    <option value="ca">Alterna (CA)</option>
+                                    <option value="cc">Continua (CC)</option>
+                                </select>
                                 <button class="btn btn-sm btn-primary" t-on-click="crearConector">+ Crear</button>
                             </div>
                         </div>
@@ -19,14 +25,18 @@
                             <table class="table table-striped mb-0">
                                 <thead class="table-light">
                                     <tr>
-                                        <th>Estándar de Conector</th>
-                                        <th class="text-end">Homologación</th>
+                                        <th>Código</th>
+                                        <th>Nombre</th>
+                                        <th class="text-end">Corriente</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr t-foreach="state.tiposConector" t-as="tc" t-key="tc.id">
-                                        <td class="fw-bold" t-esc="tc.display_name || tc.name || tc.nombre"/>
-                                        <td class="text-end"><span class="badge bg-primary">IEC 62196</span></td>
+                                        <td class="fw-bold" t-esc="tc.name"/>
+                                        <td t-esc="tc.nombre"/>
+                                        <td class="text-end">
+                                            <span class="badge bg-primary" t-esc="tc.corriente === 'ca' ? 'CA' : 'CC'"/>
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -36,10 +46,11 @@
 
                 <div class="col-lg-6">
                     <div class="card shadow-sm border-0">
-                        <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+                        <div class="card-header bg-white fw-bold">
                             <span>Tipos de Recurso del Campus</span>
-                            <div class="input-group w-50">
-                                <input type="text" class="form-control form-control-sm" placeholder="Ej. Plaza Movilidad Reducida..." t-model="state.nuevoRecurso"/>
+                            <div class="input-group mt-2">
+                                <input type="text" class="form-control form-control-sm" placeholder="Código" t-model="state.nuevoRecurso"/>
+                                <input type="text" class="form-control form-control-sm" placeholder="Nombre" t-model="state.nuevoNombreRecurso"/>
                                 <button class="btn btn-sm btn-success" t-on-click="crearRecurso">+ Crear</button>
                             </div>
                         </div>
@@ -47,14 +58,18 @@
                             <table class="table table-striped mb-0">
                                 <thead class="table-light">
                                     <tr>
-                                        <th>Categoría de Recurso</th>
-                                        <th class="text-end">Estado</th>
+                                        <th>Código</th>
+                                        <th>Nombre</th>
+                                        <th class="text-end">Total recursos</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr t-foreach="state.tiposRecurso" t-as="tr" t-key="tr.id">
-                                        <td class="fw-bold" t-esc="tr.display_name || tr.name || tr.nombre"/>
-                                        <td class="text-end"><span class="badge bg-success">Disponible</span></td>
+                                        <td class="fw-bold" t-esc="tr.name"/>
+                                        <td t-esc="tr.nombre"/>
+                                        <td class="text-end">
+                                            <span class="badge bg-success" t-esc="tr.total_recursos"/>
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>

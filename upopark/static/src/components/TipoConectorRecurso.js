@@ -10,45 +10,88 @@ export class TipoConectorRecursoComponente extends Component {
     setup() {
         this.orm = useService("orm");
         this.notification = useService("notification");
-        this.fieldMap = { conector: "name", recurso: "name" };
+
         this.state = useState({
             tiposConector: [],
             tiposRecurso: [],
             nuevoConector: "",
+            nuevoNombreConector: "",
+            nuevaCorriente: "",
             nuevoRecurso: "",
+            nuevoNombreRecurso: "",
         });
 
         onWillStart(async () => {
-            const fc = await this.orm.call("upopark.tipo_conector", "fields_get", [], { attributes: ["string"] });
-            if (fc.nombre && !fc.name) this.fieldMap.conector = "nombre";
-            const fr = await this.orm.call("upopark.tipo_recurso", "fields_get", [], { attributes: ["string"] });
-            if (fr.nombre && !fr.name) this.fieldMap.recurso = "nombre";
             await this.cargarDatos();
         });
     }
 
     async cargarDatos() {
-        this.state.tiposConector = await this.orm.searchRead("upopark.tipo_conector", [], []);
-        this.state.tiposRecurso = await this.orm.searchRead("upopark.tipo_recurso", [], []);
+        this.state.tiposConector = await this.orm.searchRead(
+            "upopark.tipo_conector", [],
+            ["name", "nombre", "corriente"]
+        );
+
+        this.state.tiposRecurso = await this.orm.searchRead(
+            "upopark.tipo_recurso", [],
+            ["name", "nombre", "total_recursos"]
+        );
     }
 
     async crearConector() {
-        if (!this.state.nuevoConector.trim()) return;
+        if (!this.state.nuevoConector.trim()
+            || !this.state.nuevoNombreConector.trim()
+            || !["ca", "cc"].includes(this.state.nuevaCorriente)) {
+
+            this.notification.add(
+                "Rellena todos los campos del conector.",
+                { type: "warning" }
+            );
+            return;
+        }
+
         await this.orm.create("upopark.tipo_conector", [{
-            [this.fieldMap.conector]: this.state.nuevoConector.trim(),
+            name: this.state.nuevoConector.trim().toUpperCase(),
+            nombre: this.state.nuevoNombreConector.trim(),
+            corriente: this.state.nuevaCorriente,
         }]);
-        this.notification.add("Tipo de conector añadido.", { type: "success" });
+
+        this.notification.add(
+            "Tipo de conector añadido.",
+            { type: "success" }
+        );
+
         this.state.nuevoConector = "";
+        this.state.nuevoNombreConector = "";
+        this.state.nuevaCorriente = "";
+
         await this.cargarDatos();
     }
 
     async crearRecurso() {
-        if (!this.state.nuevoRecurso.trim()) return;
+        if (!this.state.nuevoRecurso.trim()
+            || !this.state.nuevoNombreRecurso.trim()) {
+
+            this.notification.add(
+                "Rellena todos los campos del recurso.",
+                { type: "warning" }
+            );
+            return;
+        }
+
         await this.orm.create("upopark.tipo_recurso", [{
-            [this.fieldMap.recurso]: this.state.nuevoRecurso.trim(),
+            name: this.state.nuevoRecurso.trim().toUpperCase(),
+            nombre: this.state.nuevoNombreRecurso.trim(),
         }]);
-        this.notification.add("Tipo de recurso añadido.", { type: "success" });
+
+        this.notification.add(
+            "Tipo de recurso añadido.",
+            { type: "success" }
+        );
+
         this.state.nuevoRecurso = "";
+        this.state.nuevoNombreRecurso = "";
+
         await this.cargarDatos();
     }
 }
