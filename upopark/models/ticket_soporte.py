@@ -37,3 +37,55 @@ class TicketSoporte(models.Model):
         for record in self:
             if record.referencia and len(record.referencia) < 3:
                 raise ValidationError('La referencia debe tener al menos 3 caracteres.')
+
+    @api.constrains('asunto')
+    def _check_asunto_longitud(self):
+        for record in self:
+            if record.asunto and len(record.asunto) < 5:
+                raise ValidationError('El asunto debe tener al menos 5 caracteres.')
+
+    @api.constrains('descripcion')
+    def _check_descripcion_longitud(self):
+        for record in self:
+            if record.descripcion and len(record.descripcion) < 10:
+                raise ValidationError('La descripción debe tener al menos 10 caracteres.')
+
+    @api.constrains('fecha_creacion')
+    def _check_fecha_no_futura(self):
+        for record in self:
+            if record.fecha_creacion and record.fecha_creacion > fields.Datetime.now():
+                raise ValidationError('La fecha no puede ser futura.')
+
+    @api.constrains('contacto_id', 'mensaje_ids')
+    def _check_contacto_con_mensajes(self):
+        for record in self:
+            if record.mensaje_ids and not record.contacto_id:
+                raise ValidationError('Debes asignar un contacto si hay mensajes.')
+
+    @api.model
+    def cambiar_prioridad_ticket(self, ticket_id, prioridad_id):
+        ticket = self.browse(ticket_id)
+        if ticket.exists():
+            ticket.write({'prioridad_id': prioridad_id})
+
+    @api.model
+    def eliminar_ticket_seguro(self, ticket_id):
+        ticket = self.browse(ticket_id)
+        if not ticket.exists():
+            raise ValidationError('El ticket no existe.')
+        if ticket.mensaje_ids:
+            raise ValidationError('No puedes eliminar un ticket con mensajes.')
+        ticket.unlink()
+
+    @api.model
+    def obtener_ultimo_mensaje(self, ticket_id):
+        ticket = self.browse(ticket_id)
+        if ticket.mensaje_ids:
+            return ticket.mensaje_ids.sorted('fecha_hora', reverse=True)[0].texto
+        return "Sin mensajes"
+
+    @api.model
+    def cambiar_asunto_ticket(self, ticket_id, nuevo_asunto):
+        ticket = self.browse(ticket_id)
+        if ticket.exists():
+            ticket.write({'asunto': nuevo_asunto})

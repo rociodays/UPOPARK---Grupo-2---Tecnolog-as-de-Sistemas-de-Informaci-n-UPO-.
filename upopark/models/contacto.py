@@ -50,3 +50,50 @@ class Contacto(models.Model):
         for record in self:
             if record.num_doc and len(record.num_doc) < 5:
                 raise ValidationError('El número de documento debe tener al menos 5 caracteres.')
+
+    @api.constrains('telefono')
+    def _check_telefono(self):
+        for record in self:
+            if record.telefono and not record.telefono.isdigit():
+                raise ValidationError('El teléfono solo debe contener números.')
+
+    @api.constrains('nombre')
+    def _check_nombre_vacio(self):
+        for record in self:
+            if record.nombre and not record.nombre.strip():
+                raise ValidationError('El nombre no puede estar en blanco.')
+
+    @api.constrains('correo')
+    def _check_correo_minusculas(self):
+        for record in self:
+            if record.correo and record.correo != record.correo.lower():
+                raise ValidationError('El correo debe estar en minúsculas.')
+
+    @api.model
+    def cambiar_correo(self, contacto_id, nuevo_correo):
+        contacto = self.browse(contacto_id)
+        if not contacto.exists():
+            raise ValidationError('El contacto no existe.')
+        contacto.write({'correo': nuevo_correo})
+
+    @api.model
+    def eliminar_contacto_seguro(self, contacto_id):
+        contacto = self.browse(contacto_id)
+        if not contacto.exists():
+            raise ValidationError('El contacto no existe.')
+        if contacto.reserva_ids or contacto.vehiculo_ids:
+            raise ValidationError('No se puede eliminar: tiene vehículos o reservas asociadas.')
+        contacto.unlink()
+
+    @api.model
+    def obtener_matriculas_contacto(self, contacto_id):
+        contacto = self.browse(contacto_id)
+        if contacto.exists():
+            return contacto.vehiculo_ids.mapped('name')
+        return []
+
+    @api.model
+    def cambiar_nombre_contacto(self, contacto_id, nuevo_nombre):
+        contacto = self.browse(contacto_id)
+        if contacto.exists():
+            contacto.write({'nombre': nuevo_nombre})

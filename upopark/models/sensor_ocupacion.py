@@ -37,4 +37,55 @@ class SensorOcupacion(models.Model):
     def _check_ult_conex(self):
         for record in self:
             if record.ult_conex and record.ult_conex > fields.Datetime.now():
-                raise ValidationError('La última conexión no puede ser una fecha futura.')
+                raise ValidationError('La última conexión no puede ser futura.')
+
+    @api.constrains('cod_ext')
+    def _check_cod_ext_longitud(self):
+        for record in self:
+            if record.cod_ext and len(record.cod_ext) < 3:
+                raise ValidationError('El código externo debe tener al menos 3 caracteres.')
+
+    @api.constrains('cod_ext')
+    def _check_cod_ext_alfanumerico(self):
+        for record in self:
+            if record.cod_ext and not record.cod_ext.replace('-', '').isalnum():
+                raise ValidationError('El código solo debe contener letras, números y guiones.')
+
+    @api.constrains('ult_conex')
+    def _check_ult_conex_antigua(self):
+        from datetime import timedelta
+        for record in self:
+            if record.ult_conex and record.ult_conex < (fields.Datetime.now() - timedelta(days=365)):
+                raise ValidationError('La fecha de conexión es demasiado antigua (más de 1 año).')
+
+    @api.constrains('estado_sensor_id', 'ult_conex')
+    def _check_estado_y_conexion(self):
+        for record in self:
+            if record.estado_sensor_id and not record.ult_conex:
+                raise ValidationError('Si el sensor tiene estado, debe registrar última conexión.')
+
+    @api.model
+    def cambiar_estado_sensor(self, sensor_id, estado_id):
+        sensor = self.browse(sensor_id)
+        if sensor.exists():
+            sensor.write({'estado_sensor_id': estado_id})
+
+    @api.model
+    def eliminar_sensor_seguro(self, sensor_id):
+        sensor = self.browse(sensor_id)
+        if not sensor.exists():
+            raise ValidationError('El sensor no existe.')
+        if sensor.estancia_id:
+            raise ValidationError('No puedes eliminar un sensor vinculado a una estancia.')
+        sensor.unlink()
+
+    @api.model
+    def obtener_dias_inactivo(self, sensor_id):
+        sensor = self.browse(sensor_id)
+        return sensor.dias_inactivo if sensor.exists() else 0
+
+    @api.model
+    def desvincular_estancia(self, sensor_id):
+        sensor = self.browse(sensor_id)
+        if sensor.exists():
+            sensor.write({'estancia_id': False})

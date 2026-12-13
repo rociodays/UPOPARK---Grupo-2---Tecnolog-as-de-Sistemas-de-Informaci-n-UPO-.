@@ -176,6 +176,48 @@ class UpoParkController(http.Controller):
             json.dumps(datos, ensure_ascii=False),
             headers=[('Content-Type', 'application/json; charset=utf-8')]
         )
+    @http.route('/upopark/api/tickets', type='http', auth='public', methods=['GET'], csrf=False)
+    def api_tickets_json(self, **kw):
+        tickets = request.env['upopark.ticket_soporte'].sudo().search([])
+        resultado = [{
+            'referencia': t.referencia,
+            'asunto': t.asunto,
+            'prioridad': t.prioridad_id.nombre if t.prioridad_id else False,
+            'num_mensajes': t.num_mensajes,
+        } for t in tickets]
+        return request.make_response(
+            json.dumps(resultado, ensure_ascii=False),
+            headers=[('Content-Type', 'application/json; charset=utf-8')]
+        )
+
+    @http.route('/upopark/api/sensores', type='http', auth='public', methods=['GET'], csrf=False)
+    def api_sensores_json(self, **kw):
+        sensores = request.env['upopark.sensor_ocupacion'].sudo().search([])
+        resultado = [{
+            'codigo_externo': s.cod_ext,
+            'estado': s.estado_sensor_id.nombre if s.estado_sensor_id else False,
+            'dias_inactivo': s.dias_inactivo,
+            'estancia': s.estancia_id.referencia if s.estancia_id else False,
+        } for s in sensores]
+        return request.make_response(
+            json.dumps(resultado, ensure_ascii=False),
+            headers=[('Content-Type', 'application/json; charset=utf-8')]
+        )
+
+    @http.route('/upopark/panel_soporte', type='http', auth='user', website=False)
+    def panel_soporte_html(self, **kw):
+        tickets = request.env['upopark.ticket_soporte'].sudo().search([], limit=10)
+        filas = ''.join(
+            f"<tr><td>{t.referencia}</td><td>{t.asunto}</td>"
+            f"<td>{t.prioridad_id.nombre or '-'}</td><td>{t.num_mensajes}</td></tr>"
+            for t in tickets
+        )
+        return (
+            "<h2>Panel de Soporte - UPOPARK</h2>"
+            "<table border='1' cellpadding='6'>"
+            "<tr><th>Referencia</th><th>Asunto</th><th>Prioridad</th><th>Nº Mensajes</th></tr>"
+            f"{filas or '<tr><td colspan=\"4\">No hay tickets registrados</td></tr>'}</table>"
+        )
 
     @http.route('/upopark/pagos/metodos/<string:dni>', type='http', auth='user', website=False)
     def metodos_pago_usuario(self, dni, **kw):
