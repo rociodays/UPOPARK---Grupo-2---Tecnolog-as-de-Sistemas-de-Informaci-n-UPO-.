@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_sancion_upopark" model="ir.actions.report">
+        <field name="name">Notificación Oficial de Sanción</field>
+        <field name="model">upopark.sancion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upopark.report_sancion_template</field>
+        <field name="report_file">upopark.report_sancion_template</field>
+        <field name="print_report_name">'Sancion_UpoPark_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_upopark_sancion"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_sancion_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <style>
+                        .san-doc { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1e293b; }
+                        .san-banner { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); color: #ffffff; padding: 22px 26px; border-radius: 8px; margin-bottom: 22px; }
+                        .san-banner h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: 0.4px; }
+                        .san-banner p { margin: 6px 0 0 0; font-size: 13px; color: #fecaca; }
+                        .san-grid { width: 100%; border-collapse: separate; border-spacing: 12px 0; margin-bottom: 22px; }
+                        .san-box { background: #f8fafc; border: 1px solid #e2e8f0; border-top: 4px solid #b91c1c; border-radius: 6px; padding: 14px; text-align: center; width: 33.3%; }
+                        .san-box-lbl { font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: bold; }
+                        .san-box-val { font-size: 20px; font-weight: 700; color: #0f172a; margin-top: 6px; }
+                        .san-detail { width: 100%; border-collapse: collapse; margin-top: 10px; }
+                        .san-detail th { background: #1e293b; color: #ffffff; padding: 10px 12px; text-align: left; font-size: 12px; width: 32%; text-transform: uppercase; }
+                        .san-detail td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-size: 13px; background: #ffffff; }
+                        .san-legal { margin-top: 26px; padding: 14px 16px; background: #fef2f2; border-left: 4px solid #dc2626; font-size: 12px; color: #7f1d1d; line-height: 1.5; }
+                    </style>
+
+                    <div class="page san-doc">
+                        <div class="san-banner">
+                            <h1>EXPEDIENTE SANCIONADOR UPO-PARK: <span t-field="o.name"/></h1>
+                            <p>Universidad Pablo de Olavide · Régimen Disciplinario de Movilidad y Estacionamiento</p>
+                        </div>
+
+                        <table class="san-grid">
+                            <tr>
+                                <td class="san-box">
+                                    <div class="san-box-lbl">Estado del Expediente</div>
+                                    <div class="san-box-val" style="text-transform: uppercase;"><span t-field="o.estado"/></div>
+                                </td>
+                                <td class="san-box">
+                                    <div class="san-box-lbl">Fecha de Infracción</div>
+                                    <div class="san-box-val"><span t-field="o.fecha"/></div>
+                                </td>
+                                <td class="san-box">
+                                    <div class="san-box-lbl">Cuantía Sanción</div>
+                                    <div class="san-box-val"><span t-field="o.importe"/> €</div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <h3 style="font-size: 15px; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                            Datos de la Resolución y Sujeto Responsable
+                        </h3>
+
+                        <table class="san-detail">
+                            <tr>
+                                <th>Usuario Infractor</th>
+                                <td><strong><span t-field="o.usuario_id.display_name"/></strong></td>
+                            </tr>
+                            <tr>
+                                <th>Tipificación de Infracción</th>
+                                <td><span t-field="o.tipo_infraccion_id.display_name"/></td>
+                            </tr>
+                            <tr>
+                                <th>Sanción Aplicable</th>
+                                <td><span t-field="o.tipo_sancion_id.display_name"/></td>
+                            </tr>
+                            <tr>
+                                <th>Observaciones Técnicas</th>
+                                <td><span t-field="o.observaciones"/></td>
+                            </tr>
+                        </table>
+
+                        <div class="san-legal">
+                            <strong>Información sobre plazos y alegaciones:</strong> El interesado dispone de los plazos reglamentarios establecidos en el sistema UpoPark para efectuar el abono a través de su método de pago vinculado o formular escrito de alegación telemática.
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
