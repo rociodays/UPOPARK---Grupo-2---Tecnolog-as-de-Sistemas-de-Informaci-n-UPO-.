@@ -1,3 +1,4 @@
+
 <odoo>
     <record id="upopark_tipo_conector_form_view" model="ir.ui.view">
         <field name="name">upopark.tipo_conector.form</field>
@@ -20,6 +21,7 @@
             </form>
         </field>
     </record>
+
     <record id="upopark_tipo_conector_list_view" model="ir.ui.view">
         <field name="name">upopark.tipo_conector.list</field>
         <field name="model">upopark.tipo_conector</field>
@@ -32,9 +34,58 @@
             </list>
         </field>
     </record>
+
+    <record id="upopark_tipo_conector_graph_view" model="ir.ui.view">
+        <field name="name">upopark.tipo_conector.graph</field>
+        <field name="model">upopark.tipo_conector</field>
+        <field name="arch" type="xml">
+            <graph string="Conectores por tipo" type="bar">
+                <field name="name" type="row"/>
+                <field name="total_conectores" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="upopark_tipo_conector_search_view" model="ir.ui.view">
+        <field name="name">upopark.tipo_conector.search</field>
+        <field name="model">upopark.tipo_conector</field>
+        <field name="arch" type="xml">
+            <search string="Buscar tipos de conectores">
+                <field name="name"/>
+                <field name="nombre"/>
+                <field name="corriente"/>
+
+                <filter name="corriente_alterna"
+                        string="Corriente alterna"
+                        domain="[('corriente', '=', 'ca')]"/>
+
+                <filter name="corriente_continua"
+                        string="Corriente continua"
+                        domain="[('corriente', '=', 'cc')]"/>
+
+                <separator/>
+
+                <filter name="con_conectores"
+                        string="Con conectores"
+                        domain="[('total_conectores', '>', 0)]"/>
+
+                <filter name="sin_conectores"
+                        string="Sin conectores"
+                        domain="[('total_conectores', '=', 0)]"/>
+
+                <group expand="0" string="Agrupar por">
+                    <filter name="agrupar_corriente"
+                            string="Tipo de corriente"
+                            context="{'group_by': 'corriente'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="tipo_conector_list_action" model="ir.actions.act_window">
         <field name="name">Tipos de Conectores</field>
         <field name="res_model">upopark.tipo_conector</field>
-        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="upopark_tipo_conector_search_view"/>
+        <field name="view_mode">list,form,graph</field>
     </record>
 </odoo>

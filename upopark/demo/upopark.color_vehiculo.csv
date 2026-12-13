@@ -1,9 +1,9 @@
 id,name,descripcion
-color_blanco,blanco,"Pintura exterior de color blanco estandar"
-color_negro,negro,"Pintura exterior de color negro metalizado"
+demo_color_blanco,blanco,"Pintura exterior de color blanco estandar"
+demo_color_negro,negro,"Pintura exterior de color negro metalizado"
 color_gris,gris,"Pintura exterior de color gris plata o grafito"
 color_azul,azul,"Pintura exterior de color azul marino o celeste"
-color_rojo,rojo,"Pintura exterior de color rojo solido o metalizado"
+demo_color_rojo,rojo,"Pintura exterior de color rojo solido o metalizado"
 color_verde,verde,"Pintura exterior de color verde oscuro o claro"
 color_amarillo,amarillo,"Pintura exterior de color amarillo visible"
 color_otro,otro,"Otros colores o acabados especiales de carroceria"

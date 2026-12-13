@@ -1,3 +1,4 @@
+
 <odoo>
     <record id="upopark_estado_estacion_recarga_form_view" model="ir.ui.view">
         <field name="name">upopark.estado_estacion_recarga.form</field>
@@ -19,6 +20,7 @@
             </form>
         </field>
     </record>
+
     <record id="upopark_estado_estacion_recarga_list_view" model="ir.ui.view">
         <field name="name">upopark.estado_estacion_recarga.list</field>
         <field name="model">upopark.estado_estacion_recarga</field>
@@ -30,9 +32,47 @@
             </list>
         </field>
     </record>
+
+    <record id="upopark_estado_estacion_recarga_graph_view" model="ir.ui.view">
+        <field name="name">upopark.estado_estacion_recarga.graph</field>
+        <field name="model">upopark.estado_estacion_recarga</field>
+        <field name="arch" type="xml">
+            <graph string="Estaciones de recarga por estado" type="pie">
+                <field name="name" type="row"/>
+                <field name="total_estaciones" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="upopark_estado_estacion_recarga_search_view" model="ir.ui.view">
+        <field name="name">upopark.estado_estacion_recarga.search</field>
+        <field name="model">upopark.estado_estacion_recarga</field>
+        <field name="arch" type="xml">
+            <search string="Buscar estados de estaciones de recarga">
+                <field name="name"/>
+                <field name="descripcion"/>
+
+                <filter name="con_estaciones"
+                        string="Con estaciones"
+                        domain="[('total_estaciones', '>', 0)]"/>
+
+                <filter name="sin_estaciones"
+                        string="Sin estaciones"
+                        domain="[('total_estaciones', '=', 0)]"/>
+
+                <group expand="0" string="Agrupar por">
+                    <filter name="agrupar_estado"
+                            string="Estado"
+                            context="{'group_by': 'name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="estado_estacion_recarga_list_action" model="ir.actions.act_window">
         <field name="name">Estados Estaciones Recarga</field>
         <field name="res_model">upopark.estado_estacion_recarga</field>
-        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="upopark_estado_estacion_recarga_search_view"/>
+        <field name="view_mode">list,form,graph</field>
     </record>
 </odoo>

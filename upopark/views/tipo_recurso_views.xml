@@ -1,3 +1,4 @@
+
 <odoo>
     <record id="upopark_tipo_recurso_form_view" model="ir.ui.view">
         <field name="name">upopark.tipo_recurso.form</field>
@@ -20,6 +21,7 @@
             </form>
         </field>
     </record>
+
     <record id="upopark_tipo_recurso_list_view" model="ir.ui.view">
         <field name="name">upopark.tipo_recurso.list</field>
         <field name="model">upopark.tipo_recurso</field>
@@ -31,9 +33,48 @@
             </list>
         </field>
     </record>
+
+    <record id="upopark_tipo_recurso_graph_view" model="ir.ui.view">
+        <field name="name">upopark.tipo_recurso.graph</field>
+        <field name="model">upopark.tipo_recurso</field>
+        <field name="arch" type="xml">
+            <graph string="Recursos por tipo" type="bar">
+                <field name="nombre" type="row"/>
+                <field name="total_recursos" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="upopark_tipo_recurso_search_view" model="ir.ui.view">
+        <field name="name">upopark.tipo_recurso.search</field>
+        <field name="model">upopark.tipo_recurso</field>
+        <field name="arch" type="xml">
+            <search string="Buscar tipos de recurso">
+                <field name="name"/>
+                <field name="nombre"/>
+                <field name="descripcion"/>
+
+                <filter name="con_recursos"
+                        string="Con recursos"
+                        domain="[('total_recursos', '>', 0)]"/>
+
+                <filter name="sin_recursos"
+                        string="Sin recursos"
+                        domain="[('total_recursos', '=', 0)]"/>
+
+                <group expand="0" string="Agrupar por">
+                    <filter name="agrupar_nombre"
+                            string="Nombre"
+                            context="{'group_by': 'nombre'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="tipo_recurso_list_action" model="ir.actions.act_window">
         <field name="name">Tipos de Recurso</field>
         <field name="res_model">upopark.tipo_recurso</field>
-        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="upopark_tipo_recurso_search_view"/>
+        <field name="view_mode">list,form,graph</field>
     </record>
 </odoo>

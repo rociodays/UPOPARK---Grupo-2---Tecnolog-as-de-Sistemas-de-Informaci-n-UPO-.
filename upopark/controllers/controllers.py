@@ -124,3 +124,64 @@ class UpoParkController(http.Controller):
             json.dumps(datos, ensure_ascii=False),
             headers=[('Content-Type', 'application/json; charset=utf-8')]
         )
+
+    @http.route('/upopark/catalogos-movilidad', type='http', auth='public', website=False)
+    def catalogos_movilidad_web(self, **kw):
+        marcas = request.env['upopark.marca_vehiculo'].sudo().search([])
+        combustibles = request.env['upopark.tipo_combustible'].sudo().search([])
+        etiquetas = request.env['upopark.etiqueta_ambiental'].sudo().search([])
+        conectores = request.env['upopark.tipo_conector'].sudo().search([])
+
+        def lista_html(registros):
+            return ''.join(f"<li>{r.display_name}</li>" for r in registros) or "<li>Sin registros</li>"
+
+        return (
+            "<h2>Catálogos Técnicos de Movilidad - UpoPark</h2>"
+            "<div style='display:flex; gap:24px; font-family:sans-serif; flex-wrap:wrap;'>"
+            f"<div><h4>Marcas de Vehículo</h4><ul>{lista_html(marcas)}</ul></div>"
+            f"<div><h4>Tipos de Combustible</h4><ul>{lista_html(combustibles)}</ul></div>"
+            f"<div><h4>Etiquetas Ambientales</h4><ul>{lista_html(etiquetas)}</ul></div>"
+            f"<div><h4>Tipos de Conector EV</h4><ul>{lista_html(conectores)}</ul></div>"
+            "</div>"
+        )
+
+    @http.route('/upopark/api/monedas', type='http', auth='public', methods=['GET'], csrf=False)
+    def api_monedas_json(self, **kw):
+        monedas = request.env['upopark.moneda'].sudo().search([])
+        datos = [{
+            'id': m.id,
+            'nombre': m.display_name,
+            'simbolo': getattr(m, 'simbolo', '') or getattr(m, 'codigo', '') or '€',
+        } for m in monedas]
+        return request.make_response(
+            json.dumps(datos, ensure_ascii=False),
+            headers=[('Content-Type', 'application/json; charset=utf-8')]
+        )
+
+    @http.route('/upopark/api/estados-sistema', type='http', auth='public', methods=['GET'], csrf=False)
+    def api_estados_sistema_json(self, **kw):
+        datos = {
+            'estados_punto_acceso': [r.display_name for r in
+                                     request.env['upopark.estado_punto_acceso'].sudo().search([])],
+            'estados_estancia': [r.display_name for r in request.env['upopark.estado_estancia'].sudo().search([])],
+            'estados_conector': [r.display_name for r in request.env['upopark.estado_conector'].sudo().search([])],
+            'estados_estacion_recarga': [r.display_name for r in
+                                         request.env['upopark.estado_estacion_recarga'].sudo().search([])],
+        }
+        return request.make_response(
+            json.dumps(datos, ensure_ascii=False),
+            headers=[('Content-Type', 'application/json; charset=utf-8')]
+        )
+
+    @http.route('/upopark/api/tipos-recurso', type='http', auth='public', methods=['GET'], csrf=False)
+    def api_tipos_recurso_json(self, **kw):
+        recursos = request.env['upopark.tipo_recurso'].sudo().search([])
+        datos = [{
+            'id': tr.id,
+            'nombre': tr.display_name,
+            'descripcion': getattr(tr, 'descripcion', '') or '',
+        } for tr in recursos]
+        return request.make_response(
+            json.dumps(datos, ensure_ascii=False),
+            headers=[('Content-Type', 'application/json; charset=utf-8')]
+        )

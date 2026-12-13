@@ -1,3 +1,4 @@
+
 <odoo>
     <record id="upopark_moneda_form_view" model="ir.ui.view">
         <field name="name">upopark.moneda.form</field>
@@ -22,6 +23,7 @@
             </form>
         </field>
     </record>
+
     <record id="upopark_moneda_list_view" model="ir.ui.view">
         <field name="name">upopark.moneda.list</field>
         <field name="model">upopark.moneda</field>
@@ -36,9 +38,48 @@
             </list>
         </field>
     </record>
+
+    <record id="upopark_moneda_graph_view" model="ir.ui.view">
+        <field name="name">upopark.moneda.graph</field>
+        <field name="model">upopark.moneda</field>
+        <field name="arch" type="xml">
+            <graph string="Tarifas por moneda" type="bar">
+                <field name="name" type="row"/>
+                <field name="total_tarifas" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="upopark_moneda_search_view" model="ir.ui.view">
+        <field name="name">upopark.moneda.search</field>
+        <field name="model">upopark.moneda</field>
+        <field name="arch" type="xml">
+            <search string="Buscar monedas">
+                <field name="name"/>
+                <field name="nombre"/>
+                <field name="simbolo"/>
+
+                <filter name="con_tarifas"
+                        string="Con tarifas"
+                        domain="[('total_tarifas', '>', 0)]"/>
+
+                <filter name="sin_tarifas"
+                        string="Sin tarifas"
+                        domain="[('total_tarifas', '=', 0)]"/>
+
+                <group expand="0" string="Agrupar por">
+                    <filter name="agrupar_redondeo"
+                            string="Redondeo"
+                            context="{'group_by': 'redondeo'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="moneda_list_action" model="ir.actions.act_window">
         <field name="name">Monedas</field>
         <field name="res_model">upopark.moneda</field>
-        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="upopark_moneda_search_view"/>
+        <field name="view_mode">list,form,graph</field>
     </record>
 </odoo>

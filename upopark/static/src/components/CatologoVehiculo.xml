@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.CatalogoVehiculoComponente">
+        <div class="o_action p-4 bg-light h-100 overflow-auto">
+            <h2 class="text-primary fw-bold mb-1">Catálogo Maestro de Flota y Sostenibilidad</h2>
+            <p class="text-muted mb-4">Administración unificada de marcas de vehículo, motorizaciones y distintivos ambientales DGT</p>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-header bg-white fw-bold text-primary">Marcas de Vehículo</div>
+                        <div class="card-body">
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control form-control-sm" placeholder="Ej. Tesla, Toyota..." t-model="state.nuevaMarca"/>
+                                <button class="btn btn-sm btn-primary" t-on-click="() => this.anadirRegistro('marca')">+</button>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                                <li t-foreach="state.marcas" t-as="m" t-key="m.id" class="list-group-item px-0 fw-semibold"
+                                    t-esc="m.display_name || m.name || m.nombre"/>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-header bg-white fw-bold text-success">Tipos de Combustible</div>
+                        <div class="card-body">
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control form-control-sm" placeholder="Ej. Eléctrico 100%, Híbrido..." t-model="state.nuevoCombustible"/>
+                                <button class="btn btn-sm btn-success" t-on-click="() => this.anadirRegistro('combustible')">+</button>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                                <li t-foreach="state.combustibles" t-as="c" t-key="c.id" class="list-group-item px-0 fw-semibold"
+                                    t-esc="c.display_name || c.name || c.nombre"/>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-header bg-white fw-bold text-info">Etiquetas Ambientales DGT</div>
+                        <div class="card-body">
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control form-control-sm" placeholder="Ej. 0 Emisiones, ECO..." t-model="state.nuevaEtiqueta"/>
+                                <button class="btn btn-sm btn-info text-white" t-on-click="() => this.anadirRegistro('etiqueta')">+</button>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                                <li t-foreach="state.etiquetas" t-as="e" t-key="e.id" class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                                    <span class="fw-semibold" t-esc="e.display_name || e.name || e.nombre"/>
+                                    <span class="badge bg-info text-dark">DGT</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

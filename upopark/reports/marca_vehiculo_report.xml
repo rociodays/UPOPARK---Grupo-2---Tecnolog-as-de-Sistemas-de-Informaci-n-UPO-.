@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_marca_vehiculo_upopark" model="ir.actions.report">
+        <field name="name">Ficha Homologada de Marca de Vehículo</field>
+        <field name="model">upopark.marca_vehiculo</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upopark.report_marca_vehiculo_template</field>
+        <field name="report_file">upopark.report_marca_vehiculo_template</field>
+        <field name="print_report_name">'Marca_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_upopark_marca_vehiculo"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_marca_vehiculo_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <style>
+                        .mv-doc { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1e293b; }
+                        .mv-header { background: linear-gradient(135deg, #064e3b 0%, #059669 100%); color: #ffffff; padding: 24px; border-radius: 8px; margin-bottom: 24px; }
+                        .mv-header h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 0.5px; }
+                        .mv-header p { margin: 6px 0 0 0; font-size: 13px; color: #a7f3d0; }
+                        .mv-cards { width: 100%; border-collapse: separate; border-spacing: 12px 0; margin-bottom: 24px; }
+                        .mv-card { background: #f8fafc; border: 1px solid #e2e8f0; border-top: 4px solid #059669; border-radius: 6px; padding: 14px; text-align: center; width: 33.3%; }
+                        .mv-card-lbl { font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: bold; }
+                        .mv-card-val { font-size: 20px; font-weight: 700; color: #0f172a; margin-top: 6px; }
+                        .mv-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+                        .mv-table th { background: #0f172a; color: #ffffff; padding: 10px 12px; text-align: left; font-size: 12px; text-transform: uppercase; }
+                        .mv-table td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
+                        .mv-table tr:nth-child(even) { background: #f8fafc; }
+                        .mv-note { margin-top: 26px; padding: 14px 16px; background: #ecfdf5; border-left: 4px solid #059669; font-size: 12px; color: #065f46; }
+                    </style>
+
+                    <div class="page mv-doc">
+                        <div class="mv-header">
+                            <h1>FICHA DE FABRICANTE HOMOLOGADO: <span t-field="o.name"/></h1>
+                            <p>Universidad Pablo de Olavide · Registro Maestro de Flota UpoPark</p>
+                        </div>
+
+                        <table class="mv-cards">
+                            <tr>
+                                <td class="mv-card">
+                                    <div class="mv-card-lbl">Código Fabricante</div>
+                                    <div class="mv-card-val"><span t-esc="o.codigo or ('MAR-' + str(o.id))"/></div>
+                                </td>
+                                <td class="mv-card">
+                                    <div class="mv-card-lbl">País de Origen</div>
+                                    <div class="mv-card-val"><span t-esc="o.pais_origen or 'No especificado'"/></div>
+                                </td>
+                                <td class="mv-card">
+                                    <div class="mv-card-lbl">Vehículos Registrados</div>
+                                    <div class="mv-card-val" style="color: #059669;"><span t-field="o.total_vehiculos"/></div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <h3 style="font-size: 16px; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                            Vehículos Censados de esta Marca en el Campus
+                        </h3>
+
+                        <table class="mv-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 15%;">#</th>
+                                    <th>Identificación del Vehículo</th>
+                                    <th style="width: 30%;">Fecha de Registro</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-if="not o.vehiculo_ids">
+                                    <td colspan="3" style="text-align: center; color: #64748b;">No hay vehículos registrados actualmente bajo esta marca.</td>
+                                </tr>
+                                <tr t-foreach="o.vehiculo_ids" t-as="veh">
+                                    <td><span t-esc="veh_index + 1"/></td>
+                                    <td><strong><span t-esc="veh.display_name"/></strong></td>
+                                    <td><span t-field="veh.create_date"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="mv-note">
+                            Certificación interna generada por <strong>UpoPark</strong> para el control de flota autorizada en los aparcamientos del campus.
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

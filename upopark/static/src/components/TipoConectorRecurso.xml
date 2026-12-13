@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.TipoConectorRecursoComponente">
+        <div class="o_action p-4 bg-light h-100 overflow-auto">
+            <h2 class="text-primary fw-bold mb-1">Tipologías Técnicas: Conectores EV y Recursos</h2>
+            <p class="text-muted mb-4">Definición de estándares de toma eléctrica y categorías de recursos del campus</p>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+                            <span>Tipos de Conector EV</span>
+                            <div class="input-group w-50">
+                                <input type="text" class="form-control form-control-sm" placeholder="Ej. CCS2, Mennekes..." t-model="state.nuevoConector"/>
+                                <button class="btn btn-sm btn-primary" t-on-click="crearConector">+ Crear</button>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <table class="table table-striped mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Estándar de Conector</th>
+                                        <th class="text-end">Homologación</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="state.tiposConector" t-as="tc" t-key="tc.id">
+                                        <td class="fw-bold" t-esc="tc.display_name || tc.name || tc.nombre"/>
+                                        <td class="text-end"><span class="badge bg-primary">IEC 62196</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+                            <span>Tipos de Recurso del Campus</span>
+                            <div class="input-group w-50">
+                                <input type="text" class="form-control form-control-sm" placeholder="Ej. Plaza Movilidad Reducida..." t-model="state.nuevoRecurso"/>
+                                <button class="btn btn-sm btn-success" t-on-click="crearRecurso">+ Crear</button>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <table class="table table-striped mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Categoría de Recurso</th>
+                                        <th class="text-end">Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="state.tiposRecurso" t-as="tr" t-key="tr.id">
+                                        <td class="fw-bold" t-esc="tr.display_name || tr.name || tr.nombre"/>
+                                        <td class="text-end"><span class="badge bg-success">Disponible</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
