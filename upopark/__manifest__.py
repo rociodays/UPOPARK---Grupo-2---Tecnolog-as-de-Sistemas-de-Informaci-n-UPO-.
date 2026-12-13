@@ -118,6 +118,7 @@
         'demo/upopark.reserva.csv',
         'demo/upopark.historial_reserva.csv',
         'demo/upopark.cancelacion_reserva.csv',
+        'demo/mantenimiento_demo.xml',
         
     ],
     'assets': {
