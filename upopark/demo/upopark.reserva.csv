@@ -1,0 +1,4 @@
+id,name,fecha_inicio,fecha_fin,vehiculo_id/id,estado_reserva_id/id,politica_reserva_id/id,contacto_id/id,plaza_id/id
+reserva_1,RES-2027-001,"2027-01-15 08:00:00","2027-01-15 14:00:00",vehiculo_1,demo_er_confirmada,politica_estandar,demo_contacto_1,demo_plaza_n04
+reserva_2,RES-2027-002,"2027-01-20 09:00:00","2027-01-22 18:00:00",vehiculo_2,demo_er_borrador,politica_personal,demo_contacto_2,demo_plaza_n01
+reserva_3,RES-2027-003,"2027-02-05 10:00:00","2027-02-05 16:00:00",vehiculo_3,demo_er_activa,politica_estandar,demo_contacto_3,demo_plaza_s05

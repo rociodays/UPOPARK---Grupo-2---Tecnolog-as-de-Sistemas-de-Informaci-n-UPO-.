@@ -1,0 +1,6 @@
+id,name,descripcion
+estado_borrador,borrador,"Reserva creada en estado borrador pendiente de confirmacion"
+estado_confirmada,confirmada,"Reserva confirmada y plaza asignada para el horario solicitado"
+estado_activa,activa,"Reserva actualmente en curso con el vehiculo en el aparcamiento"
+estado_finalizada,finalizada,"Reserva completada y finalizada tras la salida del vehiculo"
+estado_cancelada,cancelada,"Reserva anulada antes o durante el periodo previsto"

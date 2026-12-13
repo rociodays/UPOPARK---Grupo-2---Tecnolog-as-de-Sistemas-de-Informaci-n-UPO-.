@@ -1,0 +1,4 @@
+id,name,pais_matricula,numero_puertas,tiene_remolque,color_vehiculo_id/id,tipo_vehiculo_id/id,tipo_combustible_id/id,contacto_id/id
+vehiculo_1,1122BBB,ES,5,False,color_gris,demo_tvh_coche,demo_comb_gasolina,demo_contacto_1
+vehiculo_2,3344CCC,ES,0,False,color_azul,demo_tvh_moto,demo_comb_diesel,demo_contacto_2
+vehiculo_3,5566DDD,PT,3,True,color_verde,tipo_camion,demo_comb_electrico,demo_contacto_3

@@ -1,0 +1,6 @@
+id,name,descripcion
+tipo_coche,coche,"Vehiculo turismo convencional de hasta cinco plazas"
+tipo_moto,moto,"Motocicleta o ciclomotor de dos o tres ruedas"
+tipo_furgoneta,furgoneta,"Vehiculo comercial ligero destinado al transporte de carga"
+tipo_camion,camion,"Vehiculo pesado de transporte de mercancias de gran tonelaje"
+tipo_autobus,autobus,"Vehiculo de transporte colectivo de pasajeros de gran capacidad"

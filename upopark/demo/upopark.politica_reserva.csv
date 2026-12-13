@@ -1,0 +1,4 @@
+id,name,nombre,dias_antelacion,duracion_maxima,antelacion_cancelacion
+politica_estandar,POL-EST,"Politica General Estudiantes",7,3,1
+politica_personal,POL-PDI,"Politica Personal Docente e Investigador",30,15,2
+politica_larga,POL-LAR,"Politica Estancias Prolongadas",60,30,5

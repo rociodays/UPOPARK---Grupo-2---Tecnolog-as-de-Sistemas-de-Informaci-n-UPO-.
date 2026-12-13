@@ -1,0 +1,5 @@
+id,name,descripcion
+motivo_impago,impago,"Restriccion de acceso por impago de cargos o tarifas pendientes"
+motivo_sancion,sancion,"Restriccion aplicada por sancion disciplinaria o infraccion grave"
+motivo_no_autorizado,no_autorizado,"Vehiculo no autorizado para estacionar en el recinto universitario"
+motivo_otro,otro,"Otros motivos operativos o administrativos de seguridad"
