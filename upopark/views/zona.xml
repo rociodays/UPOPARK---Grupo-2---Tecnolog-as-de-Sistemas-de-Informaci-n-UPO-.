@@ -3,12 +3,16 @@
     <field name="name">upopark.zona.form</field>
     <field name="model">upopark.zona</field>
     <field name="arch" type="xml">
-      <form string="Instructor">
+      <form string="Zona">
+        <header>
+          <button name="action_print_class" string="Imprimir Zona (PDF)" type="object" class="btn-primary" />
+        </header>
         <sheet layout="auto">
           <group>
             <field name="nombre" />
             <field name="codigo" />
             <field name="zona_nivel_acceso"  />
+            <field name="num_aparcamientos"  />
             <field name="zona_aparcamiento"  />
           </group>
         </sheet>
@@ -24,6 +28,7 @@
             <field name="nombre" />
             <field name="codigo" />
             <field name="zona_nivel_acceso"  />
+            <field name="num_aparcamientos"  />
             <field name="zona_aparcamiento"  />
       </list>
     </field>
@@ -35,6 +40,18 @@
     <field name="view_mode">list,form</field>
     <field name="help" type="html">
       <p class="o_view_nocontent_smiling_face">Crea la primera zona</p>
+    </field>
+  </record>
+
+  <record id="zona_search_view" model="ir.ui.view">
+    <field name="name">upopark.zona.search</field>
+    <field name="model">upopark.zona</field>
+    <field name="arch" type="xml">
+      <search>
+        <group>
+          <filter name="group_by_nivel" string="Nivel de Acceso" context="{'group_by':'zona_nivel_acceso'}" />
+        </group>
+      </search>
     </field>
   </record>
 </odoo>

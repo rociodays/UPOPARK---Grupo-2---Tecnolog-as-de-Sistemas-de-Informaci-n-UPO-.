@@ -41,4 +41,14 @@
       <p class="o_view_nocontent_smiling_face">Crea el primer bloqueo de plaza</p>
     </field>
   </record>
+
+    <record id="bloqueo_plaza_calendar_view" model="ir.ui.view">
+        <field name="name">upopark.bloqueo_plaza.calendar</field>
+        <field name="model">upopark.bloqueo_plaza</field>
+        <field name="arch" type="xml">
+            <calendar string="Inicio Bloqueos" color="activo" date_start="inicio" date_stop="fin">
+                <field name="referencia"/>
+            </calendar>
+         </field>
+    </record>
 </odoo>

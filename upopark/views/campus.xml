@@ -3,7 +3,10 @@
     <field name="name">upopark.campus.form</field>
     <field name="model">upopark.campus</field>
     <field name="arch" type="xml">
-      <form string="Instructor">
+      <form string="Campus">
+        <header>
+          <button name="action_print_class" string="Imprimir Campus (PDF)" type="object" class="btn-primary" />
+        </header>
         <sheet layout="auto">
           <group>
             <field name="nombre" />
@@ -11,6 +14,7 @@
             <field name="direccion" />
             <field name="latitud" />
             <field name="longitud" />
+            <field name="num_aparcamientos" />
             <field name="campus_organizacion"  />
             <field name="campus_aparcamiento"  />
           </group>
@@ -29,6 +33,7 @@
             <field name="direccion" />
             <field name="latitud" />
             <field name="longitud" />
+            <field name="num_aparcamientos" />
             <field name="campus_organizacion"  />
             <field name="campus_aparcamiento"  />
       </list>

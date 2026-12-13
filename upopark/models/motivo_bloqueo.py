@@ -8,3 +8,7 @@ class MotivoBloqueo(models.Model):
     descripcion = fields.Char(string='Descripción', size=60, required=True)
 
     bloqueo_plaza_ids = fields.One2many('upopark.bloqueo_plaza', 'bloqueo_plaza_motivo_bloqueo', string='Bloqueos')
+
+    _sql_constraints = [
+        ('motivo_unique', 'UNIQUE(motivo)', 'El motivo debe ser único.'),
+    ]

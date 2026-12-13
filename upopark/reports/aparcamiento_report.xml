@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upopark_aparcamiento_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+
+                    <div class="page">
+                        <!-- HEADER PRINCIPAL -->
+                        <div class="row" style="font-size: 28px; margin-bottom: 25px;">
+                            <span style="font-weight: bold; text-decoration: underline; color: #2c3e50;">INFORME DE APARCAMIENTO</span>
+                        </div>
+
+                        <!-- NOMBRE CENTRAL -->
+                        <div class="row mb-4">
+                            <div class="col-xs-12 text-center">
+                                <h1 style="margin: 0; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); color: #000000">
+                                    <span t-field="doc.nombre"/>
+                                </h1>
+                            </div>
+                        </div>
+            
+                        <!-- CARDS INFORMACIÓN -->
+                        <div class="row">
+                            <div class="col-md-6 col-xs-12 mb-4">
+                                <div style="padding: 25px; background: #f8f9fa; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+                                    <h4 style="color: #495057; margin-bottom: 20px; border-bottom: 3px solid #007bff; padding-bottom: 10px;">
+                                        📊 INFORMACIÓN GENERAL
+                                    </h4>
+                                    <div class="row">
+                                        <div>
+                                            <p style="margin-bottom: 12px;"><strong> Código:</strong> <span style="font-weight: bold; color: #2c3e50; margin-bottom: 12px;" t-field="doc.codigo"/></p>
+                                            <p  t-if="doc.activo==True" style="margin-bottom: 12px;"><strong> Aparcamiento en estado activo</strong></p>
+                                            <p  t-if="doc.activo==False" style="margin-bottom: 12px;"><strong> Aparcamiento en estado inactivo:</strong></p>
+                                            <p style="margin-bottom: 12px;"><strong> Capacidad:</strong> <span style="font-weight: bold; color: #2c3e50; margin-bottom: 12px;" t-field="doc.capacidad"/></p>
+                                            <p style="margin-bottom: 12px;"><strong> Campus:</strong> <span style="color: #3498db; margin-bottom: 12px;" t-field="doc.aparcamiento_campus.nombre"/></p>
+                                            <p style="margin-bottom: 12px;"><strong> Zona:</strong> <span style="color: #3498db; margin-bottom: 12px;" t-field="doc.aparcamiento_zona.nombre"/></p>
+                                            <p style="margin-bottom: 12px;"><strong> Material:</strong> <span style="color: #3498db; margin-bottom: 12px;" t-field="doc.material_pavimento_id.material"/></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

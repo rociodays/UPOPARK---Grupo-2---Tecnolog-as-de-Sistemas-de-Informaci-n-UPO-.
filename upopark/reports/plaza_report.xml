@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upopark_plaza_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <p><strong>Código: </strong> <span t-esc="doc.codigo" /></p>
+                        <p><strong>Longitud: </strong> <span t-esc="doc.longitud" /></p>
+                        <p><strong>Anchura: </strong> <span t-esc="doc.anchura" /></p>
+                        <p><strong>Aparcamiento: </strong> <span t-esc="doc.plaza_aparcamiento.nombre" /></p>
+                        <p><strong>Tipo plaza id: </strong> <span t-esc="doc.tipo_plaza_id.nombre" /></p>
+                        <p><strong>Plaza estado plaza: </strong> <span t-esc="doc.plaza_estado_plaza.estado" /></p>
+                    </div>
+
+                    <div class="page">
+                        <!-- HEADER PRINCIPAL -->
+                        <div class="row" style="font-size: 28px; margin-bottom: 25px;">
+                            <span style="font-weight: bold; text-decoration: underline; color: #2c3e50;">INFORME DE PLAZA: </span><span t-field="doc.codigo"/>
+                        </div>
+
+                        <!-- CARDS INFORMACIÓN -->
+                        <div class="row">
+                            <div class="col-md-6 col-xs-12 mb-4">
+                                <div style="padding: 25px; background: #f8f9fa; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+                                    <h4 style="color: #495057; margin-bottom: 20px; border-bottom: 3px solid #007bff; padding-bottom: 10px;">
+                                        📊 INFORMACIÓN GENERAL
+                                    </h4>
+                                    <div class="row">
+                                        <div>
+                                            <p  t-if="doc.plaza_bloqueo_plaza" style="margin-bottom: 12px;"><strong> PLAZA BLOQUEADA</strong></p>
+                                            <p style="margin-bottom: 12px;"><strong> Aparcamiento:</strong> <span style="font-weight: bold; color: #2c3e50; margin-bottom: 12px;" t-field="doc.plaza_aparcamiento.nombre"/></p>
+                                            <p style="margin-bottom: 12px;"><strong> Longitud:</strong> <span style="color: #3498db; margin-bottom: 12px;" t-field="doc.longitud"/></p>
+                                            <p style="margin-bottom: 12px;"><strong> Anchura:</strong> <span style="color: #3498db; margin-bottom: 12px;" t-field="doc.anchura"/></p>
+                                            <p style="margin-bottom: 12px;"><strong> Tipo plaza id:</strong> <span style="color: #3498db; margin-bottom: 12px;" t-field="doc.tipo_plaza_id.nombre"/></p>
+                                            <p style="margin-bottom: 12px;"><strong> Plaza estado plaza:</strong> <span style="color: #3498db; margin-bottom: 12px;" t-field="doc.plaza_estado_plaza.estado"/></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                    </t>
+            </t>
+        </t>
+    </template>
+</odoo>

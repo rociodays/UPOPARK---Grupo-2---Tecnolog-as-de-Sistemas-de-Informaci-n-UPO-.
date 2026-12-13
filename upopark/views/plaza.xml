@@ -4,6 +4,11 @@
     <field name="model">upopark.plaza</field>
     <field name="arch" type="xml">
       <form string="Plaza">
+        <header>
+          <button name="action_print_class" string="Imprimir Plaza (PDF)" type="object" class="btn-primary" />
+          <button name="btn_eliminarBloqueo" string="Eliminar Bloqueo" type="object" class="oe_highlight"/>
+          <button name="btn_eliminarConector" string="Eliminar Sensor" type="object" class="oe_highlight"/>
+        </header>
         <sheet>
           <group>
             <field name="codigo"/>
@@ -16,6 +21,8 @@
             <field name="plaza_sensor_ocupacion"/>
             <field name="plaza_estado_conservacion"/>
             <field name="tipo_plaza_id"/>
+
+
           </group>
         </sheet>
       </form>

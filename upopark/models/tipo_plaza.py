@@ -11,3 +11,8 @@ class TipoPlaza(models.Model):
 
     plaza_ids = fields.One2many('upopark.plaza', 'tipo_plaza_id', string='Plazas')
     tipo_plaza_organizacion = fields.Many2one('upopark.organizacion', string='Organización')
+
+    _sql_constraints = [
+        ('nombre_unique', 'UNIQUE(nombre)', 'El nombre debe ser único.'),
+        ('codigo_unique', 'UNIQUE(codigo)', 'El codigo debe ser único.'),
+    ]

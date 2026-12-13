@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upopark_campus_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 t-esc="doc.nombre" />
+                        <p><strong>Código: </strong> <span t-esc="doc.codigo" /></p>
+                        <p><strong>Dirección: </strong> <span t-esc="doc.direccion" /></p>
+                        <p><strong>Latitud: </strong> <span t-esc="doc.latitud" /></p>
+                        <p><strong>Longitud: </strong> <span t-esc="doc.longitud" /></p>
+                        <p><strong>Aparcamientos: </strong> <span t-esc="doc.num_aparcamientos" /></p>
+                        <p><strong>Organizacion: </strong> <span t-esc="doc.campus_organizacion.name" /></p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

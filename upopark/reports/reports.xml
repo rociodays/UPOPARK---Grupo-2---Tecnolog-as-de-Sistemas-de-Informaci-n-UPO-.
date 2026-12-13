@@ -29,4 +29,53 @@
         <field name="binding_model_id" ref="model_upopark_cargo" />
         <field name="binding_type">report</field>
     </record>
+
+
+    <record id="action_upopark_aparcamiento_report" model="ir.actions.report">
+        <field name="name">Informe aparcamiento</field>
+        <field name="model">upopark.aparcamiento</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upopark.upopark_aparcamiento_template</field>
+        <field name="print_report_name">'Aparcamiento - %s' % (object.nombre)</field>
+        <field name="attachment_use">False</field>
+        <field name="attachment" eval="False"/>
+        <field name="binding_model_id" ref="model_upopark_aparcamiento"/>
+        <field name="binding_type">report</field>
+    </record>
+
+      <record id="action_upopark_plaza_report" model="ir.actions.report">
+        <field name="name">Informe plaza</field>
+        <field name="model">upopark.plaza</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upopark.upopark_plaza_template</field>
+        <field name="print_report_name">'Plaza - %s' % (object.codigo)</field>
+        <field name="attachment_use">False</field>
+        <field name="attachment" eval="False"/>
+        <field name="binding_model_id" ref="model_upopark_plaza"/>
+        <field name="binding_type">report</field>
+      </record>
+
+      <record id="action_upopark_zona_report" model="ir.actions.report">
+        <field name="name">Informe zona</field>
+        <field name="model">upopark.zona</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upopark.upopark_zona_template</field>
+        <field name="print_report_name">'Zona - %s' % (object.nombre)</field>
+        <field name="attachment_use">False</field>
+        <field name="attachment" eval="False"/>
+        <field name="binding_model_id" ref="model_upopark_zona"/>
+        <field name="binding_type">report</field>
+      </record>
+
+      <record id="action_upopark_campus_report" model="ir.actions.report">
+        <field name="name">Informe campus</field>
+        <field name="model">upopark.campus</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upopark.upopark_campus_template</field>
+        <field name="print_report_name">'Campus - %s' % (object.nombre)</field>
+        <field name="attachment_use">False</field>
+        <field name="attachment" eval="False"/>
+        <field name="binding_model_id" ref="model_upopark_campus"/>
+        <field name="binding_type">report</field>
+      </record>
 </odoo>

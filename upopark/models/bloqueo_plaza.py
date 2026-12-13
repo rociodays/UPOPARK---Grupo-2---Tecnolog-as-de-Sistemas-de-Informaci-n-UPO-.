@@ -11,3 +11,7 @@ class BloqueoPlaza(models.Model):
 
     bloqueo_plaza_plaza = fields.Many2one('upopark.plaza', string='Plaza afectada')
     bloqueo_plaza_motivo_bloqueo = fields.Many2one('upopark.motivo_bloqueo', string='Motivo del bloqueo')
+
+    _sql_constraints = [
+        ('referencia_unique', 'UNIQUE(referencia)', 'La referencia debe ser único.'),
+    ]

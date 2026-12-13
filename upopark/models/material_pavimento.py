@@ -8,3 +8,7 @@ class MaterialPavimento(models.Model):
     descripcion = fields.Char(string='Descripción', size=60, required=True)
 
     aparcamiento_ids = fields.One2many('upopark.aparcamiento', 'material_pavimento_id', string='Aparcamientos')
+
+    _sql_constraints = [
+        ('material', 'UNIQUE(material)', 'El material debe ser único.'),
+    ]
