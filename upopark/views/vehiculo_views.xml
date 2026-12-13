@@ -101,4 +101,9 @@
       <p>Crea el primer vehiculo</p>
     </field>
   </record>
+
+  <record id="action_owl_VehiculoComponente_js" model="ir.actions.client">
+    <field name="name">Consola de Vehiculos</field>
+    <field name="tag">owl.action_VehiculoComponente_js</field>
+  </record>
 </odoo>

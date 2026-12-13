@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.VehiculoComponente" owl="1">
+        <div class="VehiculoComponente-container">
+
+            <div class="row mx-2 mt-3">
+                <div class="col-lg-6 offset-lg-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Buscar por matrícula..." t-ref="search-input" t-on-keyup="searchVehiculos"/>
+                        <button class="btn btn-outline-primary" t-on-click="searchVehiculos">Search</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row m-2">
+                <div class="col">
+                    <table class="table table-striped table-hover border">
+                        <thead>
+                            <tr>
+                                <th scope="col">Matricula</th>
+                                <th scope="col">Pais</th>
+                                <th scope="col">Titular</th>
+                                <th scope="col">Tipo</th>
+                                <th scope="col">Color</th>
+                                <th scope="col" class="text-center">Nº Reservas</th>
+                                <th scope="col" class="text-center">Nº Infracciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="state.vehiculoList" t-as="vehiculo" t-key="vehiculo.id">
+                                <td class="align-middle">
+                                    <span class="fw-bold" t-esc="vehiculo.name"/>
+                                </td>
+                                <td class="align-middle">
+                                    <span t-esc="vehiculo.pais_matricula"/>
+                                </td>
+                                <td class="align-middle">
+                                    <span t-esc="vehiculo.contacto_id ? vehiculo.contacto_id[1] : '-'"/>
+                                </td>
+                                <td class="align-middle">
+                                    <span t-esc="vehiculo.tipo_vehiculo_id ? vehiculo.tipo_vehiculo_id[1] : '-'"/>
+                                </td>
+                                <td class="align-middle">
+                                    <select class="form-select" t-on-change="(e) => this.updateColor(e, vehiculo)">
+                                        <option value="" t-att-selected="!vehiculo.color_vehiculo_id">Sin color</option>
+                                        <t t-foreach="state.colorList" t-as="color" t-key="color.id">
+                                            <option t-att-value="color.id"
+                                                    t-att-selected="vehiculo.color_vehiculo_id and vehiculo.color_vehiculo_id[0] === color.id"
+                                                    t-esc="getNombreColor(color.name)"/>
+                                        </t>
+                                    </select>
+                                </td>
+                                <td class="align-middle text-center">
+                                    <span class="badge bg-primary" t-esc="vehiculo.nReservas"/>
+                                </td>
+                                <td class="align-middle text-center">
+                                    <span t-attf-class="badge #{vehiculo.nInfracciones > 0 ? 'bg-danger' : 'bg-secondary'}" t-esc="vehiculo.nInfracciones"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </t>
+</templates>
