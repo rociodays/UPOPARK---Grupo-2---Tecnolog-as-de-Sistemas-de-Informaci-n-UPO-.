@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <record id="action_report_cargo_upopark" model="ir.actions.report">
+      <field name="name">Justificante de Cargo UpoPark</field>
+      <field name="model">upopark.cargo</field>
+      <field name="report_type">qweb-pdf</field>
+      <field name="report_name">upopark.report_cargo_template</field>
+      <field name="report_file">upopark.report_cargo_template</field>
+      <field name="binding_model_id" ref="model_upopark_cargo"/>
+      <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_cargo_template">
+      <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="o">
+          <t t-call="web.external_layout">
+            <div class="page upopark-report">
+              <div class="upopark-banner">
+                <h2>JUSTIFICANTE DE CARGO - UPOPARK</h2>
+                <div class="upopark-subtitle">Universidad Pablo de Olavide · Gestión de Movilidad y Estacionamiento</div>
+              </div>
+
+              <div class="upopark-summary-box">
+                <table style="width: 100%; border: none;">
+                  <tr>
+                    <td><strong>Referencia:</strong> <span t-field="o.referencia"/></td>
+                    <td><strong>Fecha de Emisión:</strong> <span t-field="o.emision"/></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Titular:</strong> <span t-field="o.contacto_id.nombre"/></td>
+                    <td>
+                      <strong>Estado:</strong>
+                      <span t-if="o.estado_cargo_id.estado == 'pagado'" class="upopark-badge badge-pagado">PAGADO</span>
+                      <span t-if="o.estado_cargo_id.estado != 'pagado'" class="upopark-badge badge-pendiente" t-field="o.estado_cargo_id.estado"/>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+
+              <table class="upopark-table">
+                <thead>
+                  <tr>
+                    <th>Concepto / Línea de Cargo</th>
+                    <th>Tipo de Servicio</th>
+                    <th style="text-align: right;">Importe</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span t-field="o.linea_cargo_id.name"/></td>
+                    <td><span t-field="o.tipo_servicio_cargo_id"/></td>
+                    <td style="text-align: right;"><span t-field="o.importe"/> €</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="upopark-total-box">
+                Total Liquidado: <span t-field="o.importe"/> €
+              </div>
+            </div>
+          </t>
+        </t>
+      </t>
+    </template>
+  </data>
+</odoo>

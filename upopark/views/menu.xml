@@ -1,7 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+  <!-- =================================================================== -->
+  <!-- ACCIONES CLIENTE OWL Y VISTAS FILTRADAS                             -->
+  <!-- =================================================================== -->
+  <record id="action_upopark_operaciones_facturacion_panel" model="ir.actions.client">
+    <field name="name">Control y Facturación</field>
+    <field name="tag">upopark.operaciones_facturacion_panel</field>
+  </record>
+
+  <record id="action_upopark_control_estancias_live" model="ir.actions.client">
+    <field name="name">Monitor Estancias en Vivo (OWL)</field>
+    <field name="tag">upopark.control_estancias_live</field>
+  </record>
+
+  <record id="action_upopark_visor_cargos" model="ir.actions.client">
+    <field name="name">Gestor de Cobros (OWL)</field>
+    <field name="tag">upopark.visor_cargos_pendientes</field>
+  </record>
+
+  <record id="action_upopark_validador_permisos" model="ir.actions.client">
+    <field name="name">Validador de Permisos (OWL)</field>
+    <field name="tag">upopark.validador_permisos_panel</field>
+  </record>
+
+  <record id="action_cargo_pendientes" model="ir.actions.act_window">
+    <field name="name">Cargos Pendientes</field>
+    <field name="res_model">upopark.cargo</field>
+    <field name="view_mode">list,form,graph,pivot,calendar</field>
+    <field name="domain">[('estado_cargo_id.estado', '=', 'pendiente')]</field>
+  </record>
+
+  <!-- =================================================================== -->
+  <!-- MENÚ PRINCIPAL Y PANELES INTERACTIVOS OWL                           -->
+  <!-- =================================================================== -->
   <menuitem id="main_upopark_menu" name="UpoPark" groups="upopark.group_upopark_user"/>
 
+  <menuitem id="menu_upopark_operaciones_facturacion_panel"
+            name="Panel Control y Facturación"
+            parent="main_upopark_menu"
+            action="action_upopark_operaciones_facturacion_panel"
+            sequence="5"/>
+
+  <menuitem id="menu_paneles_owl"
+            name="Paneles en Vivo (OWL)"
+            parent="main_upopark_menu"
+            sequence="6"
+            groups="upopark.group_upopark_user"/>
+  <menuitem id="menu_owl_estancias_live"
+            name="Monitor Estancias en Vivo"
+            parent="menu_paneles_owl"
+            action="action_upopark_control_estancias_live"
+            sequence="10"
+            groups="upopark.group_upopark_user"/>
+  <menuitem id="menu_owl_visor_cargos"
+            name="Gestor de Cobros"
+            parent="menu_paneles_owl"
+            action="action_upopark_visor_cargos"
+            sequence="20"
+            groups="upopark.group_upopark_finance"/>
+  <menuitem id="menu_owl_validador_permisos"
+            name="Validador de Permisos"
+            parent="menu_paneles_owl"
+            action="action_upopark_validador_permisos"
+            sequence="30"
+            groups="upopark.group_upopark_security"/>
+
+  <!-- =================================================================== -->
+  <!-- MI PARKING                                                          -->
+  <!-- =================================================================== -->
   <menuitem id="menu_mi_parking" name="Mi parking" parent="main_upopark_menu" sequence="10" groups="upopark.group_upopark_user"/>
   <menuitem id="vehiculo_menu" name="Vehículos" parent="menu_mi_parking" action="vehiculo_list_action" sequence="10"/>
   <menuitem id="reserva_menu" name="Reservas" parent="menu_mi_parking" action="reserva_list_action" sequence="20"/>
@@ -10,6 +76,9 @@
   <menuitem id="cancelacion_reserva_menu" name="Cancelaciones de Reserva" parent="menu_mi_parking" action="cancelacion_reserva_list_action" sequence="50"/>
   <menuitem id="historial_reserva_menu" name="Historial de Reservas" parent="menu_mi_parking" action="historial_reserva_list_action" sequence="60"/>
 
+  <!-- =================================================================== -->
+  <!-- APARCAMIENTOS Y PLAZAS                                              -->
+  <!-- =================================================================== -->
   <menuitem id="menu_aparcamientos" name="Aparcamientos y plazas" parent="main_upopark_menu" sequence="20" groups="upopark.group_upopark_user"/>
   <menuitem id="aparcamiento_menu" name="Aparcamientos" parent="menu_aparcamientos" action="aparcamiento_list_action" sequence="10"/>
   <menuitem id="plaza_menu" name="Plazas" parent="menu_aparcamientos" action="plaza_list_action" sequence="20"/>
@@ -17,12 +86,18 @@
   <menuitem id="menu_bloqueos_activos" name="Bloqueos activos" parent="menu_aparcamientos" action="action_bloqueo_activos" sequence="40"/>
   <menuitem id="menu_resumen_diario" name="Resúmenes Diarios" parent="menu_aparcamientos" action="resumen_diario_list_action" sequence="50"/>
 
+  <!-- =================================================================== -->
+  <!-- CALENDARIO Y EVENTOS                                                -->
+  <!-- =================================================================== -->
   <menuitem id="menu_operaciones" name="Calendario y eventos" parent="main_upopark_menu" sequence="30" groups="upopark.group_upopark_user"/>
   <menuitem id="menu_calendario" name="Calendarios" parent="menu_operaciones" action="calendario_list_action" sequence="10"/>
   <menuitem id="menu_franja_calendario" name="Franjas de Calendario" parent="menu_operaciones" action="franja_calendario_list_action" sequence="20"/>
   <menuitem id="menu_festivo" name="Festivos" parent="menu_operaciones" action="action_festivo" sequence="30"/>
   <menuitem id="menu_evento_campus" name="Eventos Campus" parent="menu_operaciones" action="action_evento_campus" sequence="40"/>
 
+  <!-- =================================================================== -->
+  <!-- RECARGA E INFRAESTRUCTURA                                           -->
+  <!-- =================================================================== -->
   <menuitem id="menu_infraestructura" name="Recarga e infraestructura" parent="main_upopark_menu" sequence="40" groups="upopark.group_upopark_technical"/>
   <menuitem id="estacionrecarga_menu" name="Estaciones" parent="menu_infraestructura" action="estacionrecarga_list_action" sequence="10"/>
   <menuitem id="conector_menu" name="Conectores" parent="menu_infraestructura" action="conector_list_action" sequence="20"/>
@@ -31,13 +106,19 @@
   <menuitem id="menu_sensor_ocupacion" name="Sensores de Ocupación" parent="menu_infraestructura" action="sensor_ocupacion_list_action" sequence="50"/>
   <menuitem id="menu_recurso" name="Recursos" parent="menu_infraestructura" action="action_recurso" sequence="60"/>
 
+  <!-- =================================================================== -->
+  <!-- FACTURACIÓN                                                         -->
+  <!-- =================================================================== -->
   <menuitem id="menu_financiero" name="Facturación" parent="main_upopark_menu" sequence="50" groups="upopark.group_upopark_finance"/>
   <menuitem id="menu_cargo" name="Cargos" parent="menu_financiero" action="action_cargo" sequence="10"/>
-  <menuitem id="menu_cargos_pendientes" name="Cargos pendientes de pago" parent="menu_financiero" action="action_cargo_pendientes" sequence="20"/>
-  <menuitem id="lineacargo_menu" name="Cargos" parent="menu_financiero" action="lineacargo_list_action" sequence="30"/>
+  <menuitem id="menu_cargo_pendientes" name="Cargos Pendientes" parent="menu_financiero" action="action_cargo_pendientes" sequence="20"/>
+  <menuitem id="lineacargo_menu" name="Líneas de Cargo" parent="menu_financiero" action="lineacargo_list_action" sequence="30"/>
   <menuitem id="tarifa_menu" name="Tarifas" parent="menu_financiero" action="tarifa_list_action" sequence="40"/>
   <menuitem id="menu_descuento_asignado" name="Descuentos Asignados" parent="menu_financiero" action="action_descuento_asignado" sequence="50"/>
 
+  <!-- =================================================================== -->
+  <!-- VIGILANCIA Y SANCIONES                                              -->
+  <!-- =================================================================== -->
   <menuitem id="menu_sanciones" name="Vigilancia y sanciones" parent="main_upopark_menu" sequence="60" groups="upopark.group_upopark_security"/>
   <menuitem id="menu_infraccion" name="Infracciones" parent="menu_sanciones" action="action_infraccion" sequence="10"/>
   <menuitem id="menu_sancion" name="Sanciones" parent="menu_sanciones" action="action_sancion" sequence="20"/>
@@ -47,16 +128,26 @@
   <menuitem id="restriccion_acceso_menu" name="Restricciones de Acceso" parent="menu_sanciones" action="restriccion_acceso_list_action" sequence="60"/>
   <menuitem id="permisodeacceso_menu" name="Permisos de Acceso" parent="menu_sanciones" action="permisodeacceso_list_action" sequence="70"/>
 
+  <!-- =================================================================== -->
+  <!-- PERSONAS Y ORGANIZACIONES                                           -->
+  <!-- =================================================================== -->
   <menuitem id="menu_personas" name="Personas y organizaciones" parent="main_upopark_menu" sequence="70" groups="upopark.group_upopark_security"/>
   <menuitem id="menu_contacto" name="Contactos" parent="menu_personas" action="contacto_list_action" sequence="10"/>
   <menuitem id="usuario_menu" name="Usuarios" parent="menu_personas" action="usuario_list_action" sequence="20" groups="upopark.group_upopark_manager"/>
   <menuitem id="organizacion_menu" name="Organizaciones" parent="menu_personas" action="organizacion_list_action" sequence="30" groups="upopark.group_upopark_manager"/>
 
+  <!-- =================================================================== -->
+  <!-- SOPORTE AL USUARIO                                                  -->
+  <!-- =================================================================== -->
   <menuitem id="menu_soporte_usuario" name="Soporte al usuario" parent="main_upopark_menu" sequence="80" groups="upopark.group_upopark_support"/>
   <menuitem id="menu_ticket_soporte" name="Tickets" parent="menu_soporte_usuario" action="ticket_soporte_list_action" sequence="10"/>
   <menuitem id="menu_mensaje_ticket" name="Mensajes de Ticket" parent="menu_soporte_usuario" action="mensaje_ticket_list_action" sequence="20"/>
 
+  <!-- =================================================================== -->
+  <!-- CONFIGURACIÓN                                                       -->
+  <!-- =================================================================== -->
   <menuitem id="menu_configuracion" name="Configuración" parent="main_upopark_menu" sequence="900" groups="upopark.group_upopark_manager"/>
+
   <menuitem id="cfg_vehiculos" name="Vehículos" parent="menu_configuracion" sequence="10"/>
   <menuitem id="marca_vehiculo_menu" name="Marcas de Vehículos" parent="cfg_vehiculos" action="marca_vehiculo_list_action" sequence="10"/>
   <menuitem id="modelo_vehiculo_menu" name="Modelos de Vehículo" parent="cfg_vehiculos" action="action_modelo_vehiculo" sequence="20"/>
@@ -64,6 +155,7 @@
   <menuitem id="color_vehiculo_menu" name="Colores de Vehículo" parent="cfg_vehiculos" action="color_vehiculo_list_action" sequence="40"/>
   <menuitem id="tipo_combustible_menu" name="Tipos de Combustible" parent="cfg_vehiculos" action="tipo_combustible_list_action" sequence="50"/>
   <menuitem id="etiqueta_ambiental_menu" name="Etiquetas Ambientales" parent="cfg_vehiculos" action="etiqueta_ambiental_list_action" sequence="60"/>
+
   <menuitem id="cfg_parking" name="Parking y plazas" parent="menu_configuracion" sequence="20"/>
   <menuitem id="campus_menu" name="Campus" parent="cfg_parking" action="campus_list_action" sequence="10"/>
   <menuitem id="zona_menu" name="Zonas" parent="cfg_parking" action="zona_list_action" sequence="20"/>
@@ -74,6 +166,7 @@
   <menuitem id="motivo_bloqueo_menu" name="Motivos de Bloqueo" parent="cfg_parking" action="motivo_bloqueo_list_action" sequence="70"/>
   <menuitem id="nivel_acceso_menu" name="Niveles de Acceso" parent="cfg_parking" action="nivel_acceso_list_action" sequence="80"/>
   <menuitem id="menu_estado_sensor" name="Estados de Sensor" parent="cfg_parking" action="estado_sensor_list_action" sequence="90"/>
+
   <menuitem id="cfg_recarga" name="Recarga y accesos" parent="menu_configuracion" sequence="30"/>
   <menuitem id="tipo_conector_menu" name="Tipos de Conectores" parent="cfg_recarga" action="tipo_conector_list_action" sequence="10"/>
   <menuitem id="estado_conector_menu" name="Estados de Conectores" parent="cfg_recarga" action="estado_conector_list_action" sequence="20"/>
@@ -82,6 +175,7 @@
   <menuitem id="tipo_recurso_menu" name="Tipos de Recurso" parent="cfg_recarga" action="tipo_recurso_list_action" sequence="50"/>
   <menuitem id="estado_punto_acceso_menu" name="Estados de Puntos de Acceso" parent="cfg_recarga" action="estado_punto_acceso_list_action" sequence="60"/>
   <menuitem id="menu_estado_permiso" name="Estados de permiso" parent="cfg_recarga" action="action_estado_permiso" sequence="70"/>
+
   <menuitem id="cfg_finanzas" name="Finanzas y tarifas" parent="menu_configuracion" sequence="40"/>
   <menuitem id="menu_entidad_bancaria" name="Entidades Bancarias" parent="cfg_finanzas" action="action_entidad_bancaria" sequence="10"/>
   <menuitem id="menu_metodo_pago" name="Métodos de Pago" parent="cfg_finanzas" action="action_metodo_pago" sequence="20"/>
@@ -92,10 +186,12 @@
   <menuitem id="menu_tipo_servicio_tarifa" name="Tipos de Servicio (Tarifa)" parent="cfg_finanzas" action="action_tipo_servicio_tarifa" sequence="70"/>
   <menuitem id="menu_estado_cargo" name="Estados de cargo" parent="cfg_finanzas" action="action_estado_cargo" sequence="80"/>
   <menuitem id="politica_reserva_menu" name="Políticas de Reserva" parent="cfg_finanzas" action="politica_reserva_list_action" sequence="90"/>
+
   <menuitem id="cfg_sanciones" name="Sanciones y restricciones" parent="menu_configuracion" sequence="50"/>
   <menuitem id="menu_tipo_sancion" name="Tipos de Sanción" parent="cfg_sanciones" action="action_tipo_sancion" sequence="10"/>
   <menuitem id="menu_tipo_infraccion" name="Tipos de Infracción" parent="cfg_sanciones" action="action_tipo_infraccion" sequence="20"/>
   <menuitem id="motivo_restriccion_menu" name="Motivos de Restricción" parent="cfg_sanciones" action="motivo_restriccion_list_action" sequence="30"/>
+
   <menuitem id="cfg_general" name="General y soporte" parent="menu_configuracion" sequence="60"/>
   <menuitem id="menu_tipo_doc" name="Tipos de Documento" parent="cfg_general" action="tipo_doc_list_action" sequence="10"/>
   <menuitem id="estado_reserva_menu" name="Estados de Reserva" parent="cfg_general" action="estado_reserva_list_action" sequence="20"/>

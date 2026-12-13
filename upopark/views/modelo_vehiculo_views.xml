@@ -15,13 +15,17 @@
         <field name="name">upopark.modelo_vehiculo.form</field>
         <field name="model">upopark.modelo_vehiculo</field>
         <field name="arch" type="xml">
-            <form string="Modelo de Vehiculo">
+            <form string="Modelo de Vehículo">
                 <sheet>
                     <group>
                         <field name="nombre_modelo"/>
-                        <field name="vehiculo_ids"/>
                         <field name="descripcion"/>
                     </group>
+                    <notebook>
+                        <page string="Vehículos Asociados">
+                            <field name="vehiculo_ids"/>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
@@ -31,16 +35,38 @@
         <field name="name">upopark.modelo_vehiculo.search</field>
         <field name="model">upopark.modelo_vehiculo</field>
         <field name="arch" type="xml">
-            <search>
+            <search string="Buscar Modelos">
                 <field name="nombre_modelo"/>
-                <field name="vehiculo_ids"/>
+                <field name="descripcion"/>
+                <filter name="con_vehiculos" string="Con Vehículos Registrados" domain="[('vehiculo_ids', '!=', False)]"/>
+                <filter name="sin_vehiculos" string="Sin Vehículos" domain="[('vehiculo_ids', '=', False)]"/>
             </search>
+        </field>
+    </record>
+
+    <record id="view_modelo_vehiculo_graph" model="ir.ui.view">
+        <field name="name">upopark.modelo_vehiculo.graph</field>
+        <field name="model">upopark.modelo_vehiculo</field>
+        <field name="arch" type="xml">
+            <graph string="Modelos de Vehículo" type="bar">
+                <field name="nombre_modelo"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_modelo_vehiculo_calendar" model="ir.ui.view">
+        <field name="name">upopark.modelo_vehiculo.calendar</field>
+        <field name="model">upopark.modelo_vehiculo</field>
+        <field name="arch" type="xml">
+            <calendar string="Registro de Modelos" date_start="create_date" color="nombre_modelo" mode="month">
+                <field name="nombre_modelo"/>
+            </calendar>
         </field>
     </record>
 
     <record id="action_modelo_vehiculo" model="ir.actions.act_window">
         <field name="name">Modelos de Vehículo</field>
         <field name="res_model">upopark.modelo_vehiculo</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,graph,calendar</field>
     </record>
 </odoo>

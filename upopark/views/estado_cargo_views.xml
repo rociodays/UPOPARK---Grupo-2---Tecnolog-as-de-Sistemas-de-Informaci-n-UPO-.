@@ -1,34 +1,66 @@
-<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <record id="upopark_estado_cargo_form_view" model="ir.ui.view">
-    <field name="name">upopark.estado_cargo.form</field>
-    <field name="model">upopark.estado_cargo</field>
-    <field name="arch" type="xml">
-      <form string="Estado de cargo">
-        <sheet>
-          <group>
-            <field name="estado"/>
-            <field name="descripcion"/>
-          </group>
-        </sheet>
-      </form>
-    </field>
-  </record>
+    <record id="upopark_estado_cargo_form_view" model="ir.ui.view">
+        <field name="name">upopark.estado_cargo.form</field>
+        <field name="model">upopark.estado_cargo</field>
+        <field name="arch" type="xml">
+            <form string="Estado de Cargo">
+                <sheet>
+                    <group>
+                        <field name="estado"/>
+                        <field name="descripcion"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
 
-  <record id="upopark_estado_cargo_list_view" model="ir.ui.view">
-    <field name="name">upopark.estado_cargo.list</field>
-    <field name="model">upopark.estado_cargo</field>
-    <field name="arch" type="xml">
-      <list string="Estados de cargo">
-        <field name="estado"/>
-        <field name="descripcion"/>
-      </list>
-    </field>
-  </record>
+    <record id="upopark_estado_cargo_list_view" model="ir.ui.view">
+        <field name="name">upopark.estado_cargo.list</field>
+        <field name="model">upopark.estado_cargo</field>
+        <field name="arch" type="xml">
+            <list string="Estados de Cargo">
+                <field name="estado"/>
+                <field name="descripcion"/>
+            </list>
+        </field>
+    </record>
 
-  <record id="action_estado_cargo" model="ir.actions.act_window">
-    <field name="name">Estados de cargo</field>
-    <field name="res_model">upopark.estado_cargo</field>
-    <field name="view_mode">list,form</field>
-  </record>
+    <record id="upopark_estado_cargo_search_view" model="ir.ui.view">
+        <field name="name">upopark.estado_cargo.search</field>
+        <field name="model">upopark.estado_cargo</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Estados de Cargo">
+                <field name="estado"/>
+                <field name="descripcion"/>
+                <filter name="f_pagado" string="Pagado" domain="[('estado', '=', 'pagado')]"/>
+                <filter name="f_pendiente" string="Pendiente" domain="[('estado', '=', 'pendiente')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="upopark_estado_cargo_graph_view" model="ir.ui.view">
+        <field name="name">upopark.estado_cargo.graph</field>
+        <field name="model">upopark.estado_cargo</field>
+        <field name="arch" type="xml">
+            <graph string="Estados de Cargo" type="bar">
+                <field name="estado"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="upopark_estado_cargo_calendar_view" model="ir.ui.view">
+        <field name="name">upopark.estado_cargo.calendar</field>
+        <field name="model">upopark.estado_cargo</field>
+        <field name="arch" type="xml">
+            <calendar string="Estados de Cargo" date_start="create_date" color="estado" mode="month">
+                <field name="estado"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="action_estado_cargo" model="ir.actions.act_window">
+        <field name="name">Estados de Cargo</field>
+        <field name="res_model">upopark.estado_cargo</field>
+        <field name="view_mode">list,form,graph,calendar</field>
+    </record>
 </odoo>

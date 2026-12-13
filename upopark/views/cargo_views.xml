@@ -3,7 +3,7 @@
         <field name="name">upopark.cargo.list</field>
         <field name="model">upopark.cargo</field>
         <field name="arch" type="xml">
-            <list string="Cargos">
+            <list string="Cargos" decoration-success="estado_cargo_id.estado == 'pagado'" decoration-warning="estado_cargo_id.estado == 'pendiente'">
                 <field name="referencia"/>
                 <field name="emision"/>
                 <field name="contacto_id"/>
@@ -12,6 +12,7 @@
                 <field name="estado_cargo_id"/>
                 <field name="plazo_pago_id"/>
                 <field name="importe" widget="monetary" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
             </list>
         </field>
     </record>
@@ -25,13 +26,17 @@
                     <button name="action_marcar_pagado" string="Marcar Pagado" type="object" class="btn-primary"/>
                     <button name="action_marcar_pendiente" string="Marcar Pendiente" type="object" class="btn-secondary"/>
                     <button name="action_sincronizar_importe" string="Sincronizar con Línea" type="object" class="btn-secondary"/>
+                    <button name="%(action_report_cargo_upopark)d" string="Imprimir Justificante (PDF)" type="action" class="btn-secondary"/>
                 </header>
                 <sheet>
+                    <div class="oe_title">
+                        <h1><field name="referencia" placeholder="CAR-0001"/></h1>
+                    </div>
                     <group>
                         <group>
-                            <field name="referencia"/>
                             <field name="emision"/>
                             <field name="contacto_id"/>
+                            <field name="estado_cargo_id"/>
                         </group>
                         <group>
                             <field name="tipo_servicio_cargo_id"/>
@@ -56,7 +61,9 @@
                             <field name="metodo_pago_ids"/>
                         </page>
                         <page string="Sesión de Carga">
-                            <field name="sesion_carga_id"/>
+                            <group>
+                                <field name="sesion_carga_id"/>
+                            </group>
                         </page>
                     </notebook>
                 </sheet>
@@ -68,11 +75,13 @@
         <field name="name">upopark.cargo.search</field>
         <field name="model">upopark.cargo</field>
         <field name="arch" type="xml">
-            <search>
+            <search string="Buscar Cargos">
                 <field name="referencia"/>
                 <field name="contacto_id"/>
                 <field name="estado_cargo_id"/>
                 <field name="tipo_servicio_cargo_id"/>
+                <filter name="filter_pendientes" string="Pendientes de Pago" domain="[('estado_cargo_id.estado', '=', 'pendiente')]"/>
+                <filter name="filter_pagados" string="Pagados" domain="[('estado_cargo_id.estado', '=', 'pagado')]"/>
                 <group expand="0" string="Agrupar por">
                     <filter name="group_estado" string="Estado" context="{'group_by': 'estado_cargo_id'}"/>
                     <filter name="group_contacto" string="Contacto" context="{'group_by': 'contacto_id'}"/>
@@ -86,7 +95,7 @@
         <field name="name">upopark.cargo.graph</field>
         <field name="model">upopark.cargo</field>
         <field name="arch" type="xml">
-            <graph string="Cargos" type="bar">
+            <graph string="Cargos por Estado" type="bar">
                 <field name="estado_cargo_id"/>
                 <field name="importe" type="measure"/>
             </graph>
@@ -97,7 +106,7 @@
         <field name="name">upopark.cargo.pivot</field>
         <field name="model">upopark.cargo</field>
         <field name="arch" type="xml">
-            <pivot string="Cargos">
+            <pivot string="Análisis de Cargos">
                 <field name="tipo_servicio_cargo_id" type="row"/>
                 <field name="estado_cargo_id" type="col"/>
                 <field name="importe" type="measure"/>
@@ -109,7 +118,7 @@
         <field name="name">upopark.cargo.calendar</field>
         <field name="model">upopark.cargo</field>
         <field name="arch" type="xml">
-            <calendar string="Cargos" date_start="emision" color="estado_cargo_id" mode="month">
+            <calendar string="Calendario de Cargos" date_start="emision" color="estado_cargo_id" mode="month">
                 <field name="referencia"/>
                 <field name="contacto_id"/>
                 <field name="importe"/>

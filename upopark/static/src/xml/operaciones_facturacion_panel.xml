@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <!-- Tarjeta KPI -->
+    <t t-name="upopark.KpiCard">
+        <div class="card shadow-sm border-0 h-100 o_upopark_kpi_card" t-on-click="handleClick">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted small text-uppercase fw-bold" t-esc="props.title"/>
+                    <i t-if="props.icon" t-attf-class="fa #{props.icon} text-muted"/>
+                </div>
+                <div t-attf-class="display-5 fw-bold my-2 #{props.colorClass or 'text-primary'}" t-esc="props.value"/>
+                <div class="small text-muted" t-esc="props.subtitle"/>
+            </div>
+        </div>
+    </t>
+
+    <!-- Panel Principal de Control y Facturación -->
+    <t t-name="upopark.OperacionesFacturacionPanel">
+        <div class="o_action p-4 bg-light h-100 overflow-auto">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-1 text-primary fw-bold">Panel Operativo — Control, Estancias y Facturación</h2>
+                    <p class="text-muted mb-0">Indicadores en tiempo real del bloque de gestión operativa UpoPark</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-success" t-on-click="() => this.abrirClienteOwl('upopark.control_estancias_live', 'Monitor Estancias en Vivo')">
+                        <i class="fa fa-car me-1"/> Monitor Estancias
+                    </button>
+                    <button class="btn btn-outline-warning" t-on-click="() => this.abrirClienteOwl('upopark.visor_cargos_pendientes', 'Gestor de Cobros')">
+                        <i class="fa fa-eur me-1"/> Gestor de Cobros
+                    </button>
+                    <button class="btn btn-outline-info" t-on-click="() => this.abrirClienteOwl('upopark.validador_permisos_panel', 'Validador de Permisos')">
+                        <i class="fa fa-check-square-o me-1"/> Validar Permisos
+                    </button>
+                    <button class="btn btn-primary" t-on-click="cargarIndicadores">
+                        <i class="fa fa-refresh me-1"/> Actualizar
+                    </button>
+                </div>
+            </div>
+
+            <div t-if="state.loading" class="text-center py-5">
+                <span class="text-muted">Cargando métricas...</span>
+            </div>
+
+            <div t-else="" class="row g-3">
+                <div class="col-md-4">
+                    <KpiCard title="'Estancias en Curso'"
+                             value="state.estanciasActivas"
+                             subtitle="'Vehículos actualmente dentro del campus'"
+                             colorClass="'text-success'"
+                             icon="'fa-car'"
+                             onSelect="() => this.abrirModelo('upopark.estancia', 'Estancias Activas', [['salida', '=', false]])"/>
+                </div>
+                <div class="col-md-4">
+                    <KpiCard title="'Cargos Registrados'"
+                             value="state.totalCargos"
+                             subtitle="'Total liquidaciones emitidas'"
+                             colorClass="'text-primary'"
+                             icon="'fa-file-text-o'"
+                             onSelect="() => this.abrirModelo('upopark.cargo', 'Cargos Emitidos')"/>
+                </div>
+                <div class="col-md-4">
+                    <KpiCard title="'Cargos Pendientes'"
+                             value="state.cargosPendientes"
+                             subtitle="'Pendientes de cobro'"
+                             colorClass="'text-warning'"
+                             icon="'fa-clock-o'"
+                             onSelect="() => this.abrirModelo('upopark.cargo', 'Cargos Pendientes', [['estado_cargo_id.estado', '=', 'pendiente']])"/>
+                </div>
+                <div class="col-md-4">
+                    <KpiCard title="'Infracciones'"
+                             value="state.totalInfracciones"
+                             subtitle="'Expedientes registrados por vigilancia'"
+                             colorClass="'text-danger'"
+                             icon="'fa-exclamation-triangle'"
+                             onSelect="() => this.abrirModelo('upopark.infraccion', 'Infracciones')"/>
+                </div>
+                <div class="col-md-4">
+                    <KpiCard title="'Permisos Pendientes'"
+                             value="state.permisosPendientes"
+                             subtitle="'Solicitudes pendientes de validación'"
+                             colorClass="'text-warning'"
+                             icon="'fa-id-badge'"
+                             onSelect="() => this.abrirModelo('upopark.estado_permiso', 'Permisos Pendientes', [['estado', '=', 'pendiente']])"/>
+                </div>
+                <div class="col-md-4">
+                    <KpiCard title="'Resoluciones Dictadas'"
+                             value="state.resolucionesCount"
+                             subtitle="'Alegaciones resueltas'"
+                             colorClass="'text-info'"
+                             icon="'fa-gavel'"
+                             onSelect="() => this.abrirModelo('upopark.resolucion_alegacion', 'Resoluciones de Alegación')"/>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Monitor en Vivo de Estancias -->
+    <t t-name="upopark.ControlEstanciasLive">
+        <div class="o_action p-4 bg-light h-100 overflow-auto">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h2 class="mb-1 text-success fw-bold">
+                        <span class="o_upopark_live_pulse"/>Monitor en Tiempo Real de Estancias Activas
+                    </h2>
+                    <p class="text-muted mb-0">Vehículos actualmente estacionados o recargando en el campus</p>
+                </div>
+                <button class="btn btn-outline-success" t-on-click="cargarEstancias">
+                    <i class="fa fa-refresh me-1"/> Refrescar
+                </button>
+            </div>
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Referencia</th>
+                                <th>Hora Entrada</th>
+                                <th>Tiempo Transcurrido</th>
+                                <th>Conector</th>
+                                <th>Cargo Vinculado</th>
+                                <th class="text-end">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-if="state.estancias.length === 0">
+                                <td colspan="6" class="text-center py-4 text-muted">No hay estancias activas en este momento.</td>
+                            </tr>
+                            <t t-foreach="state.estancias" t-as="est" t-key="est.id">
+                                <tr>
+                                    <td class="fw-bold" t-esc="est.referencia"/>
+                                    <td t-esc="est.entrada"/>
+                                    <td><span class="badge bg-info text-dark"><t t-esc="calcularMinutos(est.entrada)"/> min</span></td>
+                                    <td t-esc="est.conector_id ? est.conector_id[1] : '-'"/>
+                                    <td t-esc="est.cargo_id ? est.cargo_id[1] : '-'"/>
+                                    <td class="text-end">
+                                        <button class="btn btn-sm btn-primary" t-on-click="() => this.registrarSalida(est.id)">
+                                            Registrar Salida Ahora
+                                        </button>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Visor Interactivo de Cargos y Cobros -->
+    <t t-name="upopark.VisorCargosPendientes">
+        <div class="o_action p-4 bg-light h-100 overflow-auto">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h2 class="mb-1 text-primary fw-bold">Gestor Interactivo de Cobros (OWL)</h2>
+                    <p class="text-muted mb-0">Consulta rápida y liquidación directa de cargos</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <input type="text" class="form-control" placeholder="Buscar por referencia o titular..."
+                           t-model="state.filtroTexto"/>
+                    <div class="btn-group">
+                        <button t-attf-class="btn #{state.filtroEstado === 'pendiente' ? 'btn-warning' : 'btn-outline-warning'}"
+                                t-on-click="() => this.cambiarFiltroEstado('pendiente')">Pendientes</button>
+                        <button t-attf-class="btn #{state.filtroEstado === 'pagado' ? 'btn-success' : 'btn-outline-success'}"
+                                t-on-click="() => this.cambiarFiltroEstado('pagado')">Pagados</button>
+                        <button t-attf-class="btn #{state.filtroEstado === 'todos' ? 'btn-secondary' : 'btn-outline-secondary'}"
+                                t-on-click="() => this.cambiarFiltroEstado('todos')">Todos</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-0">
+                    <table class="table table-striped mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Referencia</th>
+                                <th>Titular</th>
+                                <th>Servicio</th>
+                                <th>Emisión</th>
+                                <th>Importe</th>
+                                <th>Estado</th>
+                                <th class="text-end">Operación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="cargosFiltrados" t-as="c" t-key="c.id">
+                                <tr>
+                                    <td class="fw-bold" t-esc="c.referencia"/>
+                                    <td t-esc="c.contacto_id ? c.contacto_id[1] : '-'"/>
+                                    <td t-esc="c.tipo_servicio_cargo_id ? c.tipo_servicio_cargo_id[1] : '-'"/>
+                                    <td t-esc="c.emision"/>
+                                    <td class="fw-bold"><t t-esc="c.importe"/> €</td>
+                                    <td><span class="badge bg-secondary" t-esc="c.estado_cargo_id ? c.estado_cargo_id[1] : '-'"/></td>
+                                    <td class="text-end">
+                                        <button t-if="c.estado_cargo_id and c.estado_cargo_id[1] === 'pendiente'"
+                                                class="btn btn-sm btn-success"
+                                                t-on-click="() => this.cobrarCargo(c.id)">
+                                            Cobrar Ahora
+                                        </button>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Validador Rápido de Permisos -->
+    <t t-name="upopark.ValidadorPermisosPanel">
+        <div class="o_action p-4 bg-light h-100 overflow-auto">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h2 class="mb-1 text-info fw-bold">Consola de Validación de Permisos de Acceso</h2>
+                    <p class="text-muted mb-0">Aprobación o denegación administrativa ágil</p>
+                </div>
+                <button class="btn btn-outline-info" t-on-click="cargarPermisos">
+                    <i class="fa fa-refresh me-1"/> Actualizar
+                </button>
+            </div>
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Permiso</th>
+                                <th>Estado Actual</th>
+                                <th>Observaciones</th>
+                                <th class="text-end">Resolución</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="state.permisos" t-as="p" t-key="p.id">
+                                <tr>
+                                    <td class="fw-bold" t-esc="p.permiso_acceso_id ? p.permiso_acceso_id[1] : '-'"/>
+                                    <td>
+                                        <span t-if="p.estado === 'aprobado'" class="badge bg-success">Aprobado</span>
+                                        <span t-elif="p.estado === 'denegado'" class="badge bg-danger">Denegado</span>
+                                        <span t-else="" class="badge bg-warning text-dark">Pendiente</span>
+                                    </td>
+                                    <td t-esc="p.descripcion or '-'"/>
+                                    <td class="text-end">
+                                        <button t-if="p.estado !== 'aprobado'" class="btn btn-sm btn-success me-1"
+                                                t-on-click="() => this.aprobar(p.id)">Aprobar</button>
+                                        <button t-if="p.estado !== 'denegado'" class="btn btn-sm btn-danger"
+                                                t-on-click="() => this.denegar(p.id)">Denegar</button>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

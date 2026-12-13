@@ -23,9 +23,14 @@
                         <field name="web" widget="url"/>
                     </group>
                     <notebook>
-                        <page string="Conectores">
+                        <page string="Conectores Suministrados">
                             <field name="conector_ids">
-                                <list/>
+                                <list>
+                                    <field name="name"/>
+                                    <field name="estacion_id"/>
+                                    <field name="potencia_kw"/>
+                                    <field name="estado_conector_id"/>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -38,16 +43,39 @@
         <field name="name">upopark.fabricante_hardware.search</field>
         <field name="model">upopark.fabricante_hardware</field>
         <field name="arch" type="xml">
-            <search>
+            <search string="Buscar Fabricantes">
                 <field name="nombre"/>
                 <field name="soporte_tecnico"/>
+                <filter name="con_conectores" string="Con Conectores Activos" domain="[('conector_ids', '!=', False)]"/>
+                <filter name="sin_conectores" string="Sin Conectores" domain="[('conector_ids', '=', False)]"/>
             </search>
+        </field>
+    </record>
+
+    <record id="view_fabricante_hardware_graph" model="ir.ui.view">
+        <field name="name">upopark.fabricante_hardware.graph</field>
+        <field name="model">upopark.fabricante_hardware</field>
+        <field name="arch" type="xml">
+            <graph string="Fabricantes" type="bar">
+                <field name="nombre"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_fabricante_hardware_calendar" model="ir.ui.view">
+        <field name="name">upopark.fabricante_hardware.calendar</field>
+        <field name="model">upopark.fabricante_hardware</field>
+        <field name="arch" type="xml">
+            <calendar string="Alta de Fabricantes" date_start="create_date" color="nombre" mode="month">
+                <field name="nombre"/>
+                <field name="soporte_tecnico"/>
+            </calendar>
         </field>
     </record>
 
     <record id="action_fabricante_hardware" model="ir.actions.act_window">
         <field name="name">Fabricantes de Hardware</field>
         <field name="res_model">upopark.fabricante_hardware</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,graph,calendar</field>
     </record>
 </odoo>

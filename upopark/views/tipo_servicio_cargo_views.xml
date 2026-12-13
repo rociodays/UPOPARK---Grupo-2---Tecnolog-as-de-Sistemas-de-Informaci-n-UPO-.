@@ -21,14 +21,8 @@
                         <field name="descripcion"/>
                     </group>
                     <notebook>
-                        <page string="Cargos">
-                            <field name="cargo_ids">
-                                <list>
-                                    <field name="referencia"/>
-                                    <field name="emision"/>
-                                    <field name="importe" widget="monetary"/>
-                                </list>
-                            </field>
+                        <page string="Cargos Asociados">
+                            <field name="cargo_ids"/>
                         </page>
                     </notebook>
                 </sheet>
@@ -40,16 +34,37 @@
         <field name="name">upopark.tipo_servicio_cargo.search</field>
         <field name="model">upopark.tipo_servicio_cargo</field>
         <field name="arch" type="xml">
-            <search>
+            <search string="Buscar Tipos de Servicio">
                 <field name="tipo"/>
                 <field name="descripcion"/>
+                <filter name="con_cargos" string="Con Cargos" domain="[('cargo_ids', '!=', False)]"/>
             </search>
         </field>
     </record>
 
+    <record id="view_tipo_servicio_cargo_graph" model="ir.ui.view">
+        <field name="name">upopark.tipo_servicio_cargo.graph</field>
+        <field name="model">upopark.tipo_servicio_cargo</field>
+        <field name="arch" type="xml">
+            <graph string="Tipos de Servicio (Cargo)" type="bar">
+                <field name="tipo"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_tipo_servicio_cargo_calendar" model="ir.ui.view">
+        <field name="name">upopark.tipo_servicio_cargo.calendar</field>
+        <field name="model">upopark.tipo_servicio_cargo</field>
+        <field name="arch" type="xml">
+            <calendar string="Tipos de Servicio (Cargo)" date_start="create_date" color="tipo" mode="month">
+                <field name="tipo"/>
+            </calendar>
+        </field>
+    </record>
+
     <record id="action_tipo_servicio_cargo" model="ir.actions.act_window">
-        <field name="name">Tipos de Servicio de Cargo</field>
+        <field name="name">Tipos de Servicio (Cargo)</field>
         <field name="res_model">upopark.tipo_servicio_cargo</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,graph,calendar</field>
     </record>
 </odoo>

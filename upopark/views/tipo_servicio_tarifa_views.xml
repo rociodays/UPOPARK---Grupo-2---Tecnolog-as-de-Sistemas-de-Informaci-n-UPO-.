@@ -21,10 +21,8 @@
                         <field name="descripcion"/>
                     </group>
                     <notebook>
-                        <page string="Tarifas">
-                            <field name="tarifa_ids">
-                                <list/>
-                            </field>
+                        <page string="Tarifas Asociadas">
+                            <field name="tarifa_ids"/>
                         </page>
                     </notebook>
                 </sheet>
@@ -36,16 +34,37 @@
         <field name="name">upopark.tipo_servicio_tarifa.search</field>
         <field name="model">upopark.tipo_servicio_tarifa</field>
         <field name="arch" type="xml">
-            <search>
+            <search string="Buscar Tipos de Tarifa">
                 <field name="tipo"/>
                 <field name="descripcion"/>
+                <filter name="con_tarifas" string="Con Tarifas" domain="[('tarifa_ids', '!=', False)]"/>
             </search>
         </field>
     </record>
 
+    <record id="view_tipo_servicio_tarifa_graph" model="ir.ui.view">
+        <field name="name">upopark.tipo_servicio_tarifa.graph</field>
+        <field name="model">upopark.tipo_servicio_tarifa</field>
+        <field name="arch" type="xml">
+            <graph string="Tipos de Servicio (Tarifa)" type="bar">
+                <field name="tipo"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_tipo_servicio_tarifa_calendar" model="ir.ui.view">
+        <field name="name">upopark.tipo_servicio_tarifa.calendar</field>
+        <field name="model">upopark.tipo_servicio_tarifa</field>
+        <field name="arch" type="xml">
+            <calendar string="Tipos de Servicio (Tarifa)" date_start="create_date" color="tipo" mode="month">
+                <field name="tipo"/>
+            </calendar>
+        </field>
+    </record>
+
     <record id="action_tipo_servicio_tarifa" model="ir.actions.act_window">
-        <field name="name">Tipos de Servicio de Tarifa</field>
+        <field name="name">Tipos de Servicio (Tarifa)</field>
         <field name="res_model">upopark.tipo_servicio_tarifa</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,graph,calendar</field>
     </record>
 </odoo>
