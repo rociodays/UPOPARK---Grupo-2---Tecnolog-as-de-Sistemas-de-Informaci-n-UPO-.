@@ -11,24 +11,37 @@ export class EventoCampusComponente extends Component {
         this.orm = useService("orm");
         this.notification = useService("notification");
         this.searchInput = useRef("search-input");
+        this.festivoNameField = "nombre";
         this.state = useState({
             eventos: [],
             festivos: [],
+            calendarios: [],
             showModal: false,
             tipoAlta: "evento",
             nombre: "",
             fecha: new Date().toISOString().slice(0, 10),
+            calendarioId: "",
         });
 
         onWillStart(async () => {
+            const festivoFields = await this.orm.call("upopark.festivo", "fields_get", [], { attributes: ["string"] });
+            if (festivoFields.name && !festivoFields.nombre) {
+                this.festivoNameField = "name";
+            }
+            this.state.calendarios = await this.orm.searchRead("upopark.calendario", [], []);
             await this.cargarAgenda();
         });
     }
 
     async cargarAgenda(filtro = "") {
-        const domain = filtro ? [["name", "ilike", filtro]] : [];
-        this.state.eventos = await this.orm.searchRead("upopark.evento_campus", domain, []);
-        this.state.festivos = await this.orm.searchRead("upopark.festivo", domain, []);
+        const domainEvento = filtro ? [["nombre", "ilike", filtro]] : [];
+        const domainFestivo = filtro ? [[this.festivoNameField, "ilike", filtro]] : [];
+        this.state.eventos = await this.orm.searchRead(
+            "upopark.evento_campus",
+            domainEvento,
+            ["nombre", "fecha_inicio", "fecha_fin", "calendario_id", "duracion_horas"]
+        );
+        this.state.festivos = await this.orm.searchRead("upopark.festivo", domainFestivo, []);
     }
 
     async buscar() {
@@ -40,6 +53,7 @@ export class EventoCampusComponente extends Component {
         this.state.tipoAlta = tipo;
         this.state.nombre = "";
         this.state.fecha = new Date().toISOString().slice(0, 10);
+        this.state.calendarioId = this.state.calendarios.length ? this.state.calendarios[0].id : "";
         this.state.showModal = true;
     }
 
@@ -49,15 +63,20 @@ export class EventoCampusComponente extends Component {
             return;
         }
         if (this.state.tipoAlta === "evento") {
+            if (!this.state.calendarioId) {
+                this.notification.add("Debes seleccionar un calendario para el evento.", { type: "danger" });
+                return;
+            }
             await this.orm.create("upopark.evento_campus", [{
-                name: this.state.nombre.trim(),
+                nombre: this.state.nombre.trim(),
                 fecha_inicio: `${this.state.fecha} 09:00:00`,
-                fecha_fin: `${this.state.fecha} 20:00:00`,
+                fecha_fin: `${this.state.fecha} 18:00:00`,
+                calendario_id: parseInt(this.state.calendarioId),
             }]);
             this.notification.add("Evento de campus registrado.", { type: "success" });
         } else {
             await this.orm.create("upopark.festivo", [{
-                name: this.state.nombre.trim(),
+                [this.festivoNameField]: this.state.nombre.trim(),
                 fecha: this.state.fecha,
             }]);
             this.notification.add("Día festivo añadido al calendario.", { type: "success" });

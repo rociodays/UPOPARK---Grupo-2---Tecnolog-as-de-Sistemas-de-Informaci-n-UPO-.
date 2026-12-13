@@ -23,7 +23,7 @@
             </div>
 
             <div class="row g-4">
-                <div class="col-lg-7">
+                <div class="col-lg-8">
                     <div class="card shadow-sm border-0">
                         <div class="card-header bg-white fw-bold text-primary">Eventos del Campus</div>
                         <div class="card-body p-0">
@@ -31,15 +31,19 @@
                                 <thead class="table-light">
                                     <tr>
                                         <th>Evento</th>
+                                        <th>Calendario</th>
                                         <th>Inicio</th>
                                         <th>Fin</th>
+                                        <th class="text-end">Duración</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr t-foreach="state.eventos" t-as="ev" t-key="ev.id">
-                                        <td class="fw-bold" t-esc="ev.name"/>
-                                        <td t-esc="ev.fecha_inicio || ev.fecha || '-'"/>
-                                        <td t-esc="ev.fecha_fin || '-'"/>
+                                        <td class="fw-bold" t-esc="ev.nombre"/>
+                                        <td t-esc="ev.calendario_id ? ev.calendario_id[1] : '-'"/>
+                                        <td t-esc="ev.fecha_inicio"/>
+                                        <td t-esc="ev.fecha_fin"/>
+                                        <td class="text-end"><span class="badge bg-info text-dark"><t t-esc="ev.duracion_horas.toFixed(1)"/> h</span></td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -47,7 +51,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-5">
+                <div class="col-lg-4">
                     <div class="card shadow-sm border-0">
                         <div class="card-header bg-white fw-bold text-danger">Días Festivos Oficiales</div>
                         <div class="card-body p-0">
@@ -60,7 +64,7 @@
                                 </thead>
                                 <tbody>
                                     <tr t-foreach="state.festivos" t-as="fes" t-key="fes.id">
-                                        <td class="fw-bold" t-esc="fes.name"/>
+                                        <td class="fw-bold" t-esc="fes.display_name || fes.nombre || fes.name"/>
                                         <td class="text-end"><span class="badge bg-danger-subtle text-danger" t-esc="fes.fecha || fes.fecha_inicio || '-'"/></td>
                                     </tr>
                                 </tbody>
@@ -81,6 +85,14 @@
                             <div class="mb-3">
                                 <label class="form-label">Denominación</label>
                                 <input type="text" class="form-control" placeholder="Ej. Congreso Ingeniería / Día de Andalucía" t-model="state.nombre"/>
+                            </div>
+                            <div t-if="state.tipoAlta === 'evento'" class="mb-3">
+                                <label class="form-label">Calendario Asociado</label>
+                                <select class="form-select" t-model="state.calendarioId">
+                                    <t t-foreach="state.calendarios" t-as="cal" t-key="cal.id">
+                                        <option t-att-value="cal.id" t-esc="cal.display_name || cal.nombre || cal.name"/>
+                                    </t>
+                                </select>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Fecha</label>

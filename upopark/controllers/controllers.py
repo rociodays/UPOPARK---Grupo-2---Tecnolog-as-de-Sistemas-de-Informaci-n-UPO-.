@@ -130,11 +130,11 @@ class UpoParkController(http.Controller):
         festivos = request.env['upopark.festivo'].sudo().search([])
         eventos = request.env['upopark.evento_campus'].sudo().search([])
         filas_festivos = ''.join(
-            f"<tr><td><b>{f.name}</b></td><td>{getattr(f, 'fecha', '-')}</td><td>Festivo Oficial</td></tr>"
+            f"<tr><td><b>{f.display_name}</b></td><td>{getattr(f, 'fecha', '-')}</td><td>Festivo Oficial</td></tr>"
             for f in festivos
         )
         filas_eventos = ''.join(
-            f"<tr><td><b>{e.name}</b></td><td>{getattr(e, 'fecha_inicio', '-')}</td><td>Evento Campus</td></tr>"
+            f"<tr><td><b>{e.nombre}</b></td><td>{e.fecha_inicio}</td><td>Evento Campus ({e.duracion_horas:.1f} h)</td></tr>"
             for e in eventos
         )
         filas = filas_festivos + filas_eventos
@@ -142,10 +142,10 @@ class UpoParkController(http.Controller):
             "<h2>Calendario de Festivos y Eventos del Campus - UpoPark</h2>"
             "<table border='1' cellpadding='8' style='border-collapse:collapse; font-family:sans-serif;'>"
             "<tr style='background:#f1f3f5;'><th>Denominación</th><th>Fecha</th><th>Categoría</th></tr>"
-            f"{filas or '<tr><td colspan=\"3\">No hay festivos ni eventos registrados</td></tr>'}</table>"
+            f"{filas or '<tr><td colspan="3">No hay festivos ni eventos registrados</td></tr>'}</table>"
         )
 
-    @http.route('/upopark/api/sanciones', type='http', auth='public', methods=['GET'], csrf=False)
+@http.route('/upopark/api/sanciones', type='http', auth='public', methods=['GET'], csrf=False)
     def api_sanciones_json(self, **kw):
         sanciones = request.env['upopark.sancion'].sudo().search([])
         datos = [{

@@ -30,8 +30,12 @@
     <field name="name">upopark.evento_campus.search</field>
     <field name="model">upopark.evento_campus</field>
     <field name="arch" type="xml">
-      <search>
-        <field name="name"/>
+      <search string="Buscar Eventos en Campus">
+        <field name="nombre"/>
+        <field name="calendario_id"/>
+        <group expand="0" string="Agrupar por">
+          <filter name="group_calendario" string="Calendario" context="{'group_by': 'calendario_id'}"/>
+        </group>
       </search>
     </field>
   </record>
@@ -40,8 +44,10 @@
     <field name="name">upopark.evento_campus.calendar</field>
     <field name="model">upopark.evento_campus</field>
     <field name="arch" type="xml">
-      <calendar string="Eventos en Campus" date_start="fecha_inicio" date_stop="fecha_fin" mode="month">
-        <field name="name"/>
+      <calendar string="Eventos en Campus" date_start="fecha_inicio" date_stop="fecha_fin" color="calendario_id" mode="month">
+        <field name="nombre"/>
+        <field name="calendario_id"/>
+        <field name="duracion_horas"/>
       </calendar>
     </field>
   </record>
@@ -50,8 +56,9 @@
     <field name="name">upopark.evento_campus.graph</field>
     <field name="model">upopark.evento_campus</field>
     <field name="arch" type="xml">
-      <graph string="Distribución de Eventos" type="pie">
-        <field name="name"/>
+      <graph string="Duración de Eventos en Campus" type="bar">
+        <field name="nombre" type="row"/>
+        <field name="duracion_horas" type="measure"/>
       </graph>
     </field>
   </record>
