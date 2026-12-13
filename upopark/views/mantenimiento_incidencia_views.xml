@@ -10,21 +10,21 @@
                 <field name="estado_incidencia_id"/>
                 <field name="contacto_reporta_id"/>
                 <field name="create_date"/>
+                <field name="iNumeroOrdenes" optional="hide"/>
+                <field name="iNumeroIndisponibilidades" optional="hide"/>
             </list>
         </field>
     </record>
-
     <record id="view_mantenimiento_incidencia_form" model="ir.ui.view">
         <field name="name">upopark.incidencia.form</field>
         <field name="model">upopark.incidencia</field>
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="%(action_mantenimiento_orden_trabajo_new)d" type="action" string="Abrir orden"
-                            context="{'default_incidencia_id': id}" invisible="not id"/>
-                    <button name="%(action_mantenimiento_indisponibilidad_new)d" type="action"
-                            string="Registrar indisponibilidad"
-                            context="{'default_incidencia_id': id}" invisible="not id"/>
+                    <button name="%(action_mantenimiento_orden_trabajo_new)d" type="action" string="Abrir orden" context="{'default_incidencia_id': id}" invisible="not id"/>
+                    <button name="%(action_mantenimiento_indisponibilidad_new)d" type="action" string="Registrar indisponibilidad" context="{'default_incidencia_id': id}" invisible="not id"/>
+                    <button name="action_ver_ordenes" type="object" string="Ver órdenes" invisible="not id"/>
+                    <button name="action_ver_indisponibilidades" type="object" string="Ver indisponibilidades" invisible="not id"/>
                 </header>
                 <sheet>
                     <group>
@@ -34,6 +34,8 @@
                         <field name="estado_incidencia_id" options="{'no_create': True}"/>
                         <field name="contacto_reporta_id" options="{'no_create': True}"/>
                         <field name="strDescripcion"/>
+                        <field name="iNumeroOrdenes" readonly="1"/>
+                        <field name="iNumeroIndisponibilidades" readonly="1"/>
                     </group>
                     <field name="orden_trabajo_ids" readonly="1">
                         <list>
@@ -56,7 +58,6 @@
             </form>
         </field>
     </record>
-
     <record id="view_mantenimiento_incidencia_graph" model="ir.ui.view">
         <field name="name">upopark.incidencia.graph</field>
         <field name="model">upopark.incidencia</field>
@@ -67,7 +68,6 @@
             </graph>
         </field>
     </record>
-
     <record id="view_mantenimiento_incidencia_search" model="ir.ui.view">
         <field name="name">upopark.incidencia.search</field>
         <field name="model">upopark.incidencia</field>
@@ -78,10 +78,14 @@
                 <field name="tipo_incidencia_id"/>
                 <field name="estado_incidencia_id"/>
                 <field name="contacto_reporta_id"/>
+                <filter name="sin_orden" string="Sin órdenes" domain="[('iNumeroOrdenes','=',0)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="por_tipo_incidencia_id" string="Tipo" context="{'group_by': 'tipo_incidencia_id'}"/>
+                    <filter name="por_estado_incidencia_id" string="Estado" context="{'group_by': 'estado_incidencia_id'}"/>
+                </group>
             </search>
         </field>
     </record>
-
     <record id="action_mantenimiento_incidencia" model="ir.actions.act_window">
         <field name="name">Incidencias</field>
         <field name="res_model">upopark.incidencia</field>

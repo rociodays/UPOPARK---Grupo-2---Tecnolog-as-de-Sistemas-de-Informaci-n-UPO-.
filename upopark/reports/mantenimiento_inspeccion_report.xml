@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_upopark_mantenimiento_inspeccion_report" model="ir.actions.report">
+        <field name="name">Informe técnico de inspección</field>
+        <field name="model">upopark.inspeccion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upopark.report_mantenimiento_inspeccion_template</field>
+        <field name="report_file">upopark.report_mantenimiento_inspeccion_template</field>
+        <field name="binding_model_id" ref="model_upopark_inspeccion"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Inspección - %s' % (object.strReferencia)</field>
+        <field name="groups_id" eval="[(4, ref('group_mantenimiento_agent'))]"/>
+    </record>
+    <template id="report_mantenimiento_inspeccion_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page upopark-report">
+                        <style>
+                            .upopark-report {font-family: Arial, sans-serif; font-size: 13px; color: #1f2937;}
+                            .upopark-report .upopark-banner {background:#003366;color:white;padding:18px;margin-bottom:18px;}
+                            .upopark-report .upopark-banner h2 {font-size:21px;margin:0 0 6px;}
+                            .upopark-report .upopark-summary-box {background:#f1f5f9;border-left:4px solid #005599;padding:14px;margin-bottom:16px;}
+                            .upopark-report .upopark-table {width:100%;border-collapse:collapse;}
+                            .upopark-report .upopark-table th {background:#003366;color:white;padding:9px;text-align:left;}
+                            .upopark-report .upopark-table td {border-bottom:1px solid #dbe3eb;padding:9px;}
+                            .upopark-report .upopark-table tr {page-break-inside:avoid;}
+                            .upopark-report .upopark-total-box {background:#e8f1f8;padding:12px;margin:18px 0;font-size:17px;font-weight:bold;color:#003366;}
+                            .upopark-report .observaciones {white-space:pre-wrap;word-wrap:break-word;}
+                        </style>
+                        <div class="upopark-banner">
+                            <h2>INFORME TÉCNICO DE INSPECCIÓN</h2>
+                            <div>UPOPARK · Universidad Pablo de Olavide · Mantenimiento</div>
+                        </div>
+                        <div class="upopark-summary-box">
+                            <p><strong>Referencia: </strong><span t-field="o.strReferencia"/></p>
+                            <p><strong>Orden de trabajo: </strong><span t-field="o.orden_trabajo_id"/></p>
+                            <p><strong>Asunto: </strong><span t-field="o.orden_trabajo_id.strAsunto"/></p>
+                            <p t-if="o.orden_trabajo_id.incidencia_id"><strong>Incidencia: </strong><span t-field="o.orden_trabajo_id.incidencia_id"/></p>
+                            <p t-if="o.indisponibilidad_id"><strong>Indisponibilidad: </strong><span t-field="o.indisponibilidad_id"/> · <span t-field="o.indisponibilidad_id.recurso_id"/></p>
+                            <p><strong>Inspector: </strong><span t-if="o.inspector_id" t-field="o.inspector_id"/><span t-else="">Sin asignar</span></p>
+                            <p><strong>Fecha: </strong><span t-if="o.dateFechaInspeccion" t-field="o.dateFechaInspeccion"/><span t-else="">Pendiente</span></p>
+                            <p><strong>Resultado general: </strong><span t-if="o.resultado_id" t-field="o.resultado_id"/><span t-else="">Sin resultado</span></p>
+                        </div>
+                        <h3>Puntos de comprobación</h3>
+                        <table class="upopark-table">
+                            <thead><tr><th>Secuencia</th><th>Comprobación</th><th>Resultado</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="o.elemento_inspeccionado_ids" t-as="punto">
+                                    <td><span t-field="punto.iSecuencia"/></td><td><span t-field="punto.strNombre"/></td>
+                                    <td><span t-field="punto.selResultado"/></td>
+                                </tr>
+                                <tr t-if="not o.elemento_inspeccionado_ids"><td colspan="3">Sin puntos registrados.</td></tr>
+                            </tbody>
+                        </table>
+                        <div class="upopark-total-box">
+                            Conformidad: <span t-field="o.fPorcentajeConformidad"/> %
+                            · Puntos: <span t-field="o.iNumeroPuntos"/> · Pendientes: <span t-field="o.iPuntosPendientes"/>
+                        </div>
+                        <h3>Observaciones</h3>
+                        <div class="observaciones" t-if="o.strObservaciones" t-field="o.strObservaciones"/>
+                        <p t-else="">Sin observaciones.</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

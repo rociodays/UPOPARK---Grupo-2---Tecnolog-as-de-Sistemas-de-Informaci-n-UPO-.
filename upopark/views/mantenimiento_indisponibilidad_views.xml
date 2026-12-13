@@ -10,6 +10,9 @@
                 <field name="dtInicio"/>
                 <field name="dtFin"/>
                 <field name="incidencia_id"/>
+                <field name="fDuracionHoras"/>
+                <field name="bSinFin"/>
+                <field name="iNumeroInspecciones" optional="hide"/>
             </list>
         </field>
     </record>
@@ -19,9 +22,9 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="%(action_mantenimiento_inspeccion_new)d" type="action"
-                            string="Documentar con inspección" invisible="not id"
-                            context="{'default_indisponibilidad_id': id}"/>
+                    <button name="%(action_mantenimiento_inspeccion_new)d" type="action" string="Documentar con inspección" invisible="not id" context="{'default_indisponibilidad_id': id}"/>
+                    <button name="action_ver_inspecciones" type="object" string="Ver inspecciones" invisible="not id"/>
+                    <button name="action_cerrar_ahora" type="object" string="Registrar fin ahora" invisible="not id or dtFin"/>
                 </header>
                 <sheet>
                     <group>
@@ -31,6 +34,9 @@
                         <field name="dtInicio"/>
                         <field name="dtFin"/>
                         <field name="strMotivo"/>
+                        <field name="fDuracionHoras" readonly="1"/>
+                        <field name="bSinFin" readonly="1"/>
+                        <field name="iNumeroInspecciones" readonly="1"/>
                     </group>
                     <separator string="Inspecciones que documentan esta indisponibilidad"/>
                     <field name="inspeccion_ids" readonly="1">
@@ -58,6 +64,7 @@
                 <separator/>
                 <filter name="con_incidencia" string="Con incidencia" domain="[('incidencia_id', '!=', False)]"/>
                 <filter name="sin_incidencia" string="Sin incidencia" domain="[('incidencia_id', '=', False)]"/>
+                <filter name="cerradas" string="Con fecha de fin" domain="[('dtFin','!=',False)]"/>
                 <group expand="0" string="Agrupar por">
                     <filter name="por_recurso" string="Recurso" context="{'group_by': 'recurso_id'}"/>
                     <filter name="por_incidencia" string="Incidencia" context="{'group_by': 'incidencia_id'}"/>
@@ -69,8 +76,7 @@
         <field name="name">upopark.indisponibilidad.calendar</field>
         <field name="model">upopark.indisponibilidad</field>
         <field name="arch" type="xml">
-            <calendar string="Indisponibilidades" date_start="dtInicio" date_stop="dtFin"
-                      color="recurso_id" quick_create="false" delete="false">
+            <calendar string="Indisponibilidades" date_start="dtInicio" date_stop="dtFin" color="recurso_id" quick_create="false" delete="false">
                 <field name="recurso_id"/>
                 <field name="strMotivo"/>
             </calendar>

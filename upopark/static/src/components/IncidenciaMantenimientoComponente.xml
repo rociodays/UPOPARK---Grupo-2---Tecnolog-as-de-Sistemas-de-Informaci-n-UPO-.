@@ -1,0 +1,51 @@
+<templates xml:space="preserve">
+    <t t-name="owl.IncidenciaMantenimientoComponente">
+        <div class="o_action p-4 bg-light h-100 overflow-auto">
+            <h2 class="text-primary fw-bold">Panel de incidencias</h2>
+            <p class="text-muted">Consulta de averías y registros asociados</p>
+            <div class="d-flex gap-2 mb-3">
+                <input type="text" placeholder="Buscar..." class="form-control w-50" t-ref="search-input"/>
+                <select class="form-select w-auto" t-model="state.filtro" t-att-disabled="state.cargando">
+                    <option value="0">Todos</option>
+                    <option value="1">Sin órdenes</option>
+                </select>
+                <button class="btn btn-outline-primary" t-on-click="buscar" t-att-disabled="state.cargando">Buscar / actualizar</button>
+                <button class="btn btn-primary" t-on-click="abrirListado">Abrir listado completo</button>
+            </div>
+            <p class="text-muted">Se muestran hasta 100 registros. Utiliza el listado completo para consultar todos.</p>
+            <p t-if="state.cargando">Cargando…</p>
+            <div class="card shadow-sm border-0 table-responsive">
+                <table class="table table-striped table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Referencia</th>
+                            <th>Asunto</th>
+                            <th>Tipo</th>
+                            <th>Estado</th>
+                            <th>Órdenes</th>
+                            <th>Indisponibilidades</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="state.registros" t-as="r" t-key="r.id">
+                            <td class="align-middle" t-esc="r.strReferencia || &quot;—&quot;"/>
+                            <td class="align-middle" t-esc="r.strAsunto || &quot;—&quot;"/>
+                            <td class="align-middle" t-esc="r.tipo_incidencia_id ? r.tipo_incidencia_id[1] : &quot;—&quot;"/>
+                            <td class="align-middle" t-esc="r.estado_incidencia_id ? r.estado_incidencia_id[1] : &quot;—&quot;"/>
+                            <td class="align-middle" t-esc="r.iNumeroOrdenes"/>
+                            <td class="align-middle" t-esc="r.iNumeroIndisponibilidades"/>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary" t-on-click="() =&gt; this.abrirRegistro(r)">Abrir</button>
+                                <button class="btn btn-sm btn-outline-secondary ms-1" t-on-click="() =&gt; this.accionRelacionada(r)">Órdenes</button>
+                            </td>
+                        </tr>
+                        <tr t-if="!state.cargando &amp;&amp; !state.registros.length">
+                            <td colspan="7" class="text-center text-muted p-3">No hay registros.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </t>
+</templates>

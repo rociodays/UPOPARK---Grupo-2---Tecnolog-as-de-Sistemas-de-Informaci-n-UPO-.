@@ -6,28 +6,59 @@
             <list>
                 <field name="strNombre"/>
                 <field name="strDescripcion"/>
+                <field name="iNumeroRegistros" optional="hide"/>
+                <field name="bEnUso"/>
             </list>
         </field>
     </record>
-
     <record id="view_mantenimiento_estado_incidencia_form" model="ir.ui.view">
         <field name="name">upopark.estado_incidencia.form</field>
         <field name="model">upopark.estado_incidencia</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_ver_registros" type="object" string="Ver registros asociados" invisible="not id"/>
+                </header>
                 <sheet>
                     <group>
                         <field name="strNombre"/>
                         <field name="strDescripcion"/>
+                        <field name="iNumeroRegistros" readonly="1"/>
+                        <field name="bEnUso" readonly="1"/>
                     </group>
                 </sheet>
             </form>
         </field>
     </record>
-
+    <record id="view_mantenimiento_estado_incidencia_search" model="ir.ui.view">
+        <field name="name">upopark.estado_incidencia.search</field>
+        <field name="model">upopark.estado_incidencia</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="strNombre"/>
+                <field name="strDescripcion"/>
+                <filter name="en_uso" string="En uso" domain="[('bEnUso','=',True)]"/>
+                <filter name="sin_uso" string="Sin uso" domain="[('bEnUso','=',False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="por_bEnUso" string="En uso" context="{'group_by': 'bEnUso'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_mantenimiento_estado_incidencia_graph" model="ir.ui.view">
+        <field name="name">upopark.estado_incidencia.graph</field>
+        <field name="model">upopark.estado_incidencia</field>
+        <field name="arch" type="xml">
+            <graph string="Distribución de registros" type="bar">
+                <field name="bEnUso"/>
+                <field name="iNumeroRegistros" type="measure"/>
+            </graph>
+        </field>
+    </record>
     <record id="action_mantenimiento_estado_incidencia" model="ir.actions.act_window">
         <field name="name">Estados de incidencia</field>
         <field name="res_model">upopark.estado_incidencia</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,graph</field>
+        <field name="search_view_id" ref="view_mantenimiento_estado_incidencia_search"/>
     </record>
 </odoo>

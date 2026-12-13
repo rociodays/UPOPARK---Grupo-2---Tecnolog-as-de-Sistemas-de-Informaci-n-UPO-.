@@ -9,32 +9,39 @@
                 <field name="dtInicioPrevisto"/>
                 <field name="responsable_id"/>
                 <field name="incidencia_id"/>
+                <field name="iNumeroTareas" readonly="1"/>
+                <field name="iNumeroInspecciones" optional="hide"/>
+                <field name="iTareasCompletadas" optional="hide"/>
             </list>
         </field>
     </record>
-
     <record id="view_mantenimiento_orden_trabajo_form" model="ir.ui.view">
         <field name="name">upopark.orden_trabajo.form</field>
         <field name="model">upopark.orden_trabajo</field>
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="%(action_mantenimiento_inspeccion_new)d" type="action"
-                            string="Abrir inspección" context="{'default_orden_trabajo_id': id}"
-                            invisible="not id"/>
+                    <button name="%(action_mantenimiento_inspeccion_new)d" type="action" string="Abrir inspección" context="{'default_orden_trabajo_id': id}" invisible="not id"/>
+                    <button name="action_ver_tareas" type="object" string="Ver tareas" invisible="not id"/>
+                    <button name="action_ver_inspecciones" type="object" string="Ver inspecciones" invisible="not id"/>
                 </header>
                 <sheet>
                     <group>
                         <field name="strReferencia" invisible="not id"/>
+                        <field name="incidencia_id" options="{'no_create': True}"/>
                         <field name="strAsunto"/>
                         <field name="dtInicioPrevisto"/>
                         <field name="responsable_id" options="{'no_create': True}"/>
-                        <field name="incidencia_id" options="{'no_create': True}"/>
+                        <field name="iNumeroTareas" readonly="1"/>
+                        <field name="iNumeroInspecciones" readonly="1"/>
+                        <field name="iTareasCompletadas" readonly="1"/>
+                        <field name="colaborador_ids" widget="many2many_tags" options="{'no_create': True}"/>
                     </group>
                     <field name="tarea_ids">
                         <list editable="bottom" delete="0">
                             <field name="iSecuencia"/>
                             <field name="strNombre"/>
+                            <field name="bCompletada"/>
                         </list>
                     </field>
                     <field name="inspeccion_ids" readonly="1">
@@ -49,25 +56,40 @@
             </form>
         </field>
     </record>
-
     <record id="view_mantenimiento_orden_trabajo_calendar" model="ir.ui.view">
         <field name="name">upopark.orden_trabajo.calendar</field>
         <field name="model">upopark.orden_trabajo</field>
         <field name="arch" type="xml">
-            <calendar string="Órdenes programadas" date_start="dtInicioPrevisto"
-                      color="responsable_id" quick_create="false" delete="false">
+            <calendar string="Órdenes programadas" date_start="dtInicioPrevisto" color="responsable_id" quick_create="false" delete="false">
                 <field name="strAsunto"/>
                 <field name="responsable_id"/>
             </calendar>
         </field>
     </record>
-
+    <record id="view_mantenimiento_orden_trabajo_search" model="ir.ui.view">
+        <field name="name">upopark.orden_trabajo.search</field>
+        <field name="model">upopark.orden_trabajo</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="strReferencia"/>
+                <field name="strAsunto"/>
+                <field name="responsable_id"/>
+                <field name="incidencia_id"/>
+                <filter name="sin_tareas" string="Sin tareas" domain="[('iNumeroTareas','=',0)]"/>
+                <filter name="sin_fecha" string="Sin fecha prevista" domain="[('dtInicioPrevisto','=',False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="por_responsable_id" string="Responsable" context="{'group_by': 'responsable_id'}"/>
+                    <filter name="por_incidencia_id" string="Incidencia" context="{'group_by': 'incidencia_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
     <record id="action_mantenimiento_orden_trabajo" model="ir.actions.act_window">
         <field name="name">Órdenes de trabajo</field>
         <field name="res_model">upopark.orden_trabajo</field>
         <field name="view_mode">list,form,calendar</field>
+        <field name="search_view_id" ref="view_mantenimiento_orden_trabajo_search"/>
     </record>
-
     <record id="action_mantenimiento_orden_trabajo_new" model="ir.actions.act_window">
         <field name="name">Abrir orden de trabajo</field>
         <field name="res_model">upopark.orden_trabajo</field>
