@@ -71,7 +71,9 @@
   <!-- =================================================================== -->
   <menuitem id="menu_mi_parking" name="Mi parking" parent="main_upopark_menu" sequence="10" groups="upopark.group_upopark_user"/>
   <menuitem id="vehiculo_menu" name="Vehículos" parent="menu_mi_parking" action="vehiculo_list_action" sequence="10"/>
+  <menuitem name="Vehiculos OWL" id="vehiculo_menu_owl" parent="menu_mi_parking" groups="upopark.group_upopark_user" action="action_owl_VehiculoComponente_js"/>
   <menuitem id="reserva_menu" name="Reservas" parent="menu_mi_parking" action="reserva_list_action" sequence="20"/>
+  <menuitem name="Reservas OWL" id="reserva_menu_owl" parent="menu_mi_parking" groups="upopark.group_upopark_user" action="action_owl_ReservaComponente_js"/>
   <menuitem id="menu_reservas_en_curso" name="Reservas en curso y futuras" parent="menu_mi_parking" action="action_reserva_en_curso" sequence="30"/>
   <menuitem id="menu_estancia" name="Estancias" parent="menu_mi_parking" action="action_estancia" sequence="40"/>
   <menuitem id="cancelacion_reserva_menu" name="Cancelaciones de Reserva" parent="menu_mi_parking" action="cancelacion_reserva_list_action" sequence="50"/>
