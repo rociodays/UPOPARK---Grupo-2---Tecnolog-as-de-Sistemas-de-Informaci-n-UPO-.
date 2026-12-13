@@ -25,18 +25,20 @@ export class SancionComponente extends Component {
         const texto = this.searchInput.el ? this.searchInput.el.value.trim() : "";
         const domain = [];
         if (texto) {
-            domain.push(["name", "ilike", texto]);
+            domain.push(["contacto_id", "ilike", texto]);
         }
         if (this.state.filtroEstado !== "todos") {
             domain.push(["estado", "=", this.state.filtroEstado]);
         }
-        this.state.sanciones = await this.orm.searchRead("upopark.sancion", domain, []);
+        this.state.sanciones = await this.orm.searchRead(
+            "upopark.sancion",
+            domain,
+            ["tipo_sancion_id", "contacto_id", "fecha_inicio", "fecha_fin", "duracion_dias", "motivos", "estado"]
+        );
     }
 
-    get totalImporte() {
-        return this.state.sanciones
-            .reduce((acc, s) => acc + (s.importe ?? s.cuantia ?? 0), 0)
-            .toFixed(2);
+    get totalDias() {
+        return this.state.sanciones.reduce((acc, s) => acc + (s.duracion_dias || 0), 0);
     }
 
     async cambiarFiltro(estado) {
@@ -44,9 +46,9 @@ export class SancionComponente extends Component {
         await this.cargarSanciones();
     }
 
-    async actualizarEstado(sancion, nuevoEstado) {
-        await this.orm.write("upopark.sancion", [sancion.id], { estado: nuevoEstado });
-        this.notification.add(`Sanción ${sancion.name} actualizada a ${nuevoEstado.toUpperCase()}.`, { type: "success" });
+    async ejecutarAccion(sancion, metodo, etiqueta) {
+        await this.orm.call("upopark.sancion", metodo, [[sancion.id]]);
+        this.notification.add(`Sanción #${sancion.id} marcada como ${etiqueta}.`, { type: "success" });
         await this.cargarSanciones();
     }
 }

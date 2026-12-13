@@ -41,14 +41,18 @@
     <field name="name">upopark.sancion.search</field>
     <field name="model">upopark.sancion</field>
     <field name="arch" type="xml">
-      <search>
-        <field name="name"/>
-        <field name="usuario_id"/>
-        <filter name="pendientes" string="Pendientes de Pago" domain="[('estado', '=', 'pendiente')]"/>
-        <filter name="pagadas" string="Pagadas" domain="[('estado', '=', 'pagada')]"/>
+      <search string="Buscar Sanciones">
+        <field name="contacto_id"/>
+        <field name="tipo_sancion_id"/>
+        <field name="motivos"/>
+        <filter name="pendientes" string="Pendientes" domain="[('estado', '=', 'pendiente')]"/>
+        <filter name="activas" string="Activas" domain="[('estado', '=', 'activa')]"/>
+        <filter name="cumplidas" string="Cumplidas" domain="[('estado', '=', 'cumplida')]"/>
+        <filter name="anuladas" string="Anuladas" domain="[('estado', '=', 'anulada')]"/>
         <group expand="0" string="Agrupar por">
           <filter name="group_estado" string="Estado" context="{'group_by': 'estado'}"/>
-          <filter name="group_infraccion" string="Tipo de Infracción" context="{'group_by': 'tipo_infraccion_id'}"/>
+          <filter name="group_tipo" string="Tipo de Sanción" context="{'group_by': 'tipo_sancion_id'}"/>
+          <filter name="group_contacto" string="Contacto" context="{'group_by': 'contacto_id'}"/>
         </group>
       </search>
     </field>
@@ -58,9 +62,9 @@
     <field name="name">upopark.sancion.graph</field>
     <field name="model">upopark.sancion</field>
     <field name="arch" type="xml">
-      <graph string="Sanciones por Estado e Importe" type="bar">
-        <field name="estado"/>
-        <field name="importe" type="measure"/>
+      <graph string="Duración de Sanciones por Tipo" type="bar">
+        <field name="tipo_sancion_id" type="row"/>
+        <field name="duracion_dias" type="measure"/>
       </graph>
     </field>
   </record>
@@ -69,9 +73,9 @@
     <field name="name">upopark.sancion.calendar</field>
     <field name="model">upopark.sancion</field>
     <field name="arch" type="xml">
-      <calendar string="Calendario de Sanciones" date_start="fecha" color="estado" mode="month">
-        <field name="name"/>
-        <field name="usuario_id"/>
+      <calendar string="Calendario de Sanciones" date_start="fecha_inicio" date_stop="fecha_fin" color="estado" mode="month">
+        <field name="tipo_sancion_id"/>
+        <field name="contacto_id"/>
       </calendar>
     </field>
   </record>

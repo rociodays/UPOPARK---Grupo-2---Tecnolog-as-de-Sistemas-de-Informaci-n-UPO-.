@@ -5,22 +5,24 @@
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <div>
                     <h2 class="text-primary fw-bold mb-0">Control de Sanciones e Infracciones</h2>
-                    <p class="text-muted mb-0">Importe acumulado en vista: <strong class="text-danger"><t t-esc="totalImporte"/> €</strong></p>
+                    <p class="text-muted mb-0">Días acumulados de sanción en vista: <strong class="text-danger"><t t-esc="totalDias"/> días</strong></p>
                 </div>
                 <div class="btn-group">
                     <button t-attf-class="btn #{state.filtroEstado === 'todos' ? 'btn-primary' : 'btn-outline-primary'}"
                             t-on-click="() => this.cambiarFiltro('todos')">Todas</button>
                     <button t-attf-class="btn #{state.filtroEstado === 'pendiente' ? 'btn-warning' : 'btn-outline-warning'}"
                             t-on-click="() => this.cambiarFiltro('pendiente')">Pendientes</button>
-                    <button t-attf-class="btn #{state.filtroEstado === 'pagada' ? 'btn-success' : 'btn-outline-success'}"
-                            t-on-click="() => this.cambiarFiltro('pagada')">Pagadas</button>
+                    <button t-attf-class="btn #{state.filtroEstado === 'activa' ? 'btn-danger' : 'btn-outline-danger'}"
+                            t-on-click="() => this.cambiarFiltro('activa')">Activas</button>
+                    <button t-attf-class="btn #{state.filtroEstado === 'cumplida' ? 'btn-success' : 'btn-outline-success'}"
+                            t-on-click="() => this.cambiarFiltro('cumplida')">Cumplidas</button>
                 </div>
             </div>
 
             <div class="row mb-3">
                 <div class="col-md-6">
                     <div class="input-group">
-                        <input type="text" class="form-control" placeholder="Buscar por expediente (ej. SAN-...)..." t-ref="search-input" t-on-keyup="cargarSanciones"/>
+                        <input type="text" class="form-control" placeholder="Buscar por contacto sancionado..." t-ref="search-input" t-on-keyup="cargarSanciones"/>
                         <button class="btn btn-outline-primary" t-on-click="cargarSanciones">Buscar</button>
                     </div>
                 </div>
@@ -31,34 +33,41 @@
                     <table class="table table-hover mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th>Expediente</th>
-                                <th>Usuario</th>
-                                <th>Tipo Infracción</th>
-                                <th>Tipo Sanción</th>
-                                <th class="text-end">Importe</th>
+                                <th>#</th>
+                                <th>Contacto Sancionado</th>
+                                <th>Tipo de Sanción</th>
+                                <th>Inicio</th>
+                                <th>Fin</th>
+                                <th class="text-center">Duración</th>
                                 <th class="text-center">Estado</th>
                                 <th class="text-end">Gestión</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr t-foreach="state.sanciones" t-as="san" t-key="san.id">
-                                <td class="fw-bold align-middle" t-esc="san.name"/>
-                                <td class="align-middle" t-esc="san.usuario_id ? san.usuario_id[1] : '-'"/>
-                                <td class="align-middle" t-esc="san.tipo_infraccion_id ? san.tipo_infraccion_id[1] : '-'"/>
+                                <td class="fw-bold align-middle" t-esc="san.id"/>
+                                <td class="align-middle" t-esc="san.contacto_id ? san.contacto_id[1] : '-'"/>
                                 <td class="align-middle" t-esc="san.tipo_sancion_id ? san.tipo_sancion_id[1] : '-'"/>
-                                <td class="text-end align-middle fw-bold"><t t-esc="(san.importe ?? san.cuantia ?? 0).toFixed(2)"/> €</td>
+                                <td class="align-middle" t-esc="san.fecha_inicio"/>
+                                <td class="align-middle" t-esc="san.fecha_fin || '-'"/>
+                                <td class="text-center align-middle"><span class="badge bg-secondary"><t t-esc="san.duracion_dias"/> d</span></td>
                                 <td class="text-center align-middle">
                                     <span t-if="san.estado === 'pendiente'" class="badge bg-warning text-dark">Pendiente</span>
-                                    <span t-elif="san.estado === 'pagada'" class="badge bg-success">Pagada</span>
-                                    <span t-else="" class="badge bg-secondary" t-esc="san.estado || 'Registrada'"/>
+                                    <span t-elif="san.estado === 'activa'" class="badge bg-danger">Activa</span>
+                                    <span t-elif="san.estado === 'cumplida'" class="badge bg-success">Cumplida</span>
+                                    <span t-else="" class="badge bg-secondary">Anulada</span>
                                 </td>
                                 <td class="text-end align-middle">
-                                    <button t-if="san.estado === 'pendiente'" class="btn btn-sm btn-success me-1"
-                                            t-on-click="() => this.actualizarEstado(san, 'pagada')">
-                                        Cobrar
+                                    <button t-if="san.estado === 'pendiente'" class="btn btn-sm btn-primary me-1"
+                                            t-on-click="() => this.ejecutarAccion(san, 'btn_activar_sancion', 'ACTIVA')">
+                                        Activar
                                     </button>
-                                    <button t-if="san.estado !== 'anulada'" class="btn btn-sm btn-outline-danger"
-                                            t-on-click="() => this.actualizarEstado(san, 'anulada')">
+                                    <button t-if="san.estado === 'activa'" class="btn btn-sm btn-success me-1"
+                                            t-on-click="() => this.ejecutarAccion(san, 'btn_cumplir_sancion', 'CUMPLIDA')">
+                                        Cumplir
+                                    </button>
+                                    <button t-if="san.estado === 'pendiente' || san.estado === 'activa'" class="btn btn-sm btn-outline-danger"
+                                            t-on-click="() => this.ejecutarAccion(san, 'btn_anular_sancion', 'ANULADA')">
                                         Anular
                                     </button>
                                 </td>

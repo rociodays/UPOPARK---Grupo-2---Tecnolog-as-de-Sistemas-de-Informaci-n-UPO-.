@@ -150,13 +150,13 @@ class UpoParkController(http.Controller):
         sanciones = request.env['upopark.sancion'].sudo().search([])
         datos = [{
             'id': s.id,
-            'codigo': s.name,
-            'fecha': str(getattr(s, 'fecha', '')),
-            'usuario': s.usuario_id.name if getattr(s, 'usuario_id', False) else None,
-            'infraccion': s.tipo_infraccion_id.name if getattr(s, 'tipo_infraccion_id', False) else None,
-            'tipo_sancion': s.tipo_sancion_id.name if getattr(s, 'tipo_sancion_id', False) else None,
-            'importe': getattr(s, 'importe', 0.0),
-            'estado': getattr(s, 'estado', 'pendiente'),
+            'contacto': s.contacto_id.display_name if s.contacto_id else None,
+            'tipo_sancion': s.tipo_sancion_id.display_name if s.tipo_sancion_id else None,
+            'fecha_inicio': str(s.fecha_inicio),
+            'fecha_fin': str(s.fecha_fin) if s.fecha_fin else None,
+            'duracion_dias': s.duracion_dias,
+            'motivos': s.motivos or '',
+            'estado': s.estado,
         } for s in sanciones]
         return request.make_response(
             json.dumps(datos, ensure_ascii=False),

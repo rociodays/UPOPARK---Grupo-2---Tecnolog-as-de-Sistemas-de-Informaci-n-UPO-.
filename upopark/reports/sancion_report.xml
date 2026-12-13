@@ -6,7 +6,7 @@
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">upopark.report_sancion_template</field>
         <field name="report_file">upopark.report_sancion_template</field>
-        <field name="print_report_name">'Sancion_UpoPark_%s' % (object.name)</field>
+        <field name="print_report_name">'Sancion_UpoPark_%s' % (object.id)</field>
         <field name="binding_model_id" ref="model_upopark_sancion"/>
         <field name="binding_type">report</field>
     </record>
@@ -32,7 +32,7 @@
 
                     <div class="page san-doc">
                         <div class="san-banner">
-                            <h1>EXPEDIENTE SANCIONADOR UPO-PARK: <span t-field="o.name"/></h1>
+                            <h1>EXPEDIENTE SANCIONADOR UPO-PARK #<span t-field="o.id"/></h1>
                             <p>Universidad Pablo de Olavide · Régimen Disciplinario de Movilidad y Estacionamiento</p>
                         </div>
 
@@ -43,12 +43,12 @@
                                     <div class="san-box-val" style="text-transform: uppercase;"><span t-field="o.estado"/></div>
                                 </td>
                                 <td class="san-box">
-                                    <div class="san-box-lbl">Fecha de Infracción</div>
-                                    <div class="san-box-val"><span t-field="o.fecha"/></div>
+                                    <div class="san-box-lbl">Fecha de Inicio</div>
+                                    <div class="san-box-val"><span t-field="o.fecha_inicio"/></div>
                                 </td>
                                 <td class="san-box">
-                                    <div class="san-box-lbl">Cuantía Sanción</div>
-                                    <div class="san-box-val"><span t-field="o.importe"/> €</div>
+                                    <div class="san-box-lbl">Duración</div>
+                                    <div class="san-box-val"><span t-field="o.duracion_dias"/> días</div>
                                 </td>
                             </tr>
                         </table>
@@ -59,25 +59,25 @@
 
                         <table class="san-detail">
                             <tr>
-                                <th>Usuario Infractor</th>
-                                <td><strong><span t-field="o.usuario_id.display_name"/></strong></td>
+                                <th>Contacto Sancionado</th>
+                                <td><strong><span t-field="o.contacto_id.display_name"/></strong></td>
                             </tr>
                             <tr>
-                                <th>Tipificación de Infracción</th>
-                                <td><span t-field="o.tipo_infraccion_id.display_name"/></td>
-                            </tr>
-                            <tr>
-                                <th>Sanción Aplicable</th>
+                                <th>Tipo de Sanción</th>
                                 <td><span t-field="o.tipo_sancion_id.display_name"/></td>
                             </tr>
                             <tr>
-                                <th>Observaciones Técnicas</th>
-                                <td><span t-field="o.observaciones"/></td>
+                                <th>Fecha de Finalización</th>
+                                <td><span t-esc="o.fecha_fin or 'Indefinida / En curso'"/></td>
+                            </tr>
+                            <tr>
+                                <th>Motivos de la Sanción</th>
+                                <td><span t-esc="o.motivos or 'Sin observaciones adicionales.'"/></td>
                             </tr>
                         </table>
 
                         <div class="san-legal">
-                            <strong>Información sobre plazos y alegaciones:</strong> El interesado dispone de los plazos reglamentarios establecidos en el sistema UpoPark para efectuar el abono a través de su método de pago vinculado o formular escrito de alegación telemática.
+                            <strong>Información sobre plazos y alegaciones:</strong> El interesado dispone de los plazos reglamentarios establecidos en el sistema UpoPark para regularizar su situación o formular escrito de alegación telemática.
                         </div>
                     </div>
                 </t>
